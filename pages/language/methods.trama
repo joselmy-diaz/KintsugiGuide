@@ -98,6 +98,11 @@ console.log(queue, last, queue.concat([7, 8]));</text>
     </row>
     <separator/>
     <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>at(i), splice(i, n, ...x)</text></column>
+      <column h-auto><text text-sm>El elemento (at(-1), el último; null si no hay); quitar n desde i y poner otros en su sitio: da los quitados.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
       <column w-56 h-auto><text text-sm text-accent select-text>sort(f), reverse()</text></column>
       <column h-auto><text text-sm>Ordenan o invierten en su sitio. Sin función, sort pone números y luego textos.</text></column>
     </row>

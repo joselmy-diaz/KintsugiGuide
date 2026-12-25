@@ -8,33 +8,23 @@
     </row>
     <separator/>
     <row gap-4 h-auto>
-      <column w-72 h-auto><text text-sm text-accent select-text>try/catch, typeof, class</text></column>
-      <column h-auto><text text-sm>Comprobar == null; type(x); una función que devuelve un objeto.</text></column>
+      <column w-72 h-auto><text text-sm text-accent select-text>typeof, class</text></column>
+      <column h-auto><text text-sm>type(x); una función que devuelve un objeto.</text></column>
     </row>
     <separator/>
     <row gap-4 h-auto>
-      <column w-72 h-auto><text text-sm text-accent select-text>Closures por referencia</text></column>
-      <column h-auto><text text-sm>Una global, o un arreglo u objeto compartido.</text></column>
+      <column w-72 h-auto><text text-sm text-accent select-text>finally</text></column>
+      <column h-auto><text text-sm>Ponerlo después del catch.</text></column>
     </row>
     <separator/>
     <row gap-4 h-auto>
-      <column w-72 h-auto><text text-sm text-accent select-text>Índices de texto ("ab"[1])</text></column>
-      <column h-auto><text text-sm>for (c in text) o text.slice(1, 2).</text></column>
+      <column w-72 h-auto><text text-sm text-accent select-text>delete o.k</text></column>
+      <column h-auto><text text-sm>o = o.without("k");</text></column>
     </row>
     <separator/>
     <row gap-4 h-auto>
-      <column w-72 h-auto><text text-sm text-accent select-text>Comparar textos con &lt; y &gt;</text></column>
-      <column h-auto><text text-sm>Ordenar con sort() sin función.</text></column>
-    </row>
-    <separator/>
-    <row gap-4 h-auto>
-      <column w-72 h-auto><text text-sm text-accent select-text>Parámetros con el resto (function f(...xs))</text></column>
-      <column h-auto><text text-sm>Recibir un arreglo: f([1, 2]).</text></column>
-    </row>
-    <separator/>
-    <row gap-4 h-auto>
-      <column w-72 h-auto><text text-sm text-accent select-text>Claves calculadas ({[k]: v})</text></column>
-      <column h-auto><text text-sm>var o = {}; o[k] = v;</text></column>
+      <column w-72 h-auto><text text-sm text-accent select-text>Operadores de bits</text></column>
+      <column h-auto><text text-sm>math.bit_and, bit_or, bit_xor, bit_not, shift_left y shift_right.</text></column>
     </row>
     <separator/>
     <row gap-4 h-auto>

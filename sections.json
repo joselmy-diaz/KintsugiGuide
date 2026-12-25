@@ -42,6 +42,7 @@
         {"file": "daemon", "title": "El demonio", "group": "system"},
         {"file": "modules-apps", "title": "Módulos y apps", "group": "system"},
         {"file": "permissions", "title": "Permisos y estado global", "group": "system"},
+        {"file": "browser-server", "title": "Navegador y servidor", "group": "system"},
         {"file": "security", "title": "Seguridad", "group": "system"},
         {"file": "editor", "title": "Editor (VS Code)", "group": "tools"},
         {"file": "reference", "title": "Referencia rápida", "group": "tools"}

@@ -17,7 +17,7 @@ console.log(s.call_depth_max, s.pending_waiters);</text>
       <text id="output-vm-info" text-sm text-success select-text>1.0.0
 false true false
 true true
-256 0</text>
+5000 0</text>
     </column>
   </column>
   <text text-sm text-muted>vm.info() da {version, api_version, value_model, platform, plugins_dir, in_daemon, jit} (jit: "off", "on" o "always"; ver KINTSUGI_JIT); vm.modules() la lista [{name, plugin, functions}] y vm.functions("fs") las funciones de un plugin [{name, description, args}].</text>
@@ -34,7 +34,7 @@ true true
     <separator/>
     <row gap-4 h-auto>
       <column w-64 h-auto><text text-sm text-accent select-text>call_depth, call_depth_max</text></column>
-      <column h-auto><text text-sm>Las llamadas anidadas y el límite (256).</text></column>
+      <column h-auto><text text-sm>Las llamadas anidadas y el límite (5000).</text></column>
     </row>
     <separator/>
     <row gap-4 h-auto>

@@ -1,0 +1,260 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Navegador y servidor</text>
+  <text text-lg text-muted>Una parte del programa en el navegador, otra en tu máquina, y un login entre las dos.</text>
+  <text text-base>No hay una marca dentro del código que diga «esta función, en el servidor»: lo decide el archivo. site.pz, y lo que importa, corre en el servidor. Cada programa de pages, y lo que importa, se compila y corre en el navegador. Se hablan por HTTP: la página pide y una función de api contesta con un valor, que viaja como JSON.</text>
+  <text text-base>En el servidor, site.pz:</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>!# import &quot;fs&quot;
+!# export site
+
+var site = {
+    title: &quot;My site&quot;,
+    pages: {&quot;/&quot;: &quot;home.pz&quot;},
+    api: {
+        &quot;GET /api/count&quot;: request =&gt; ({files: fs.list(&quot;.&quot;).length})
+    }
+};</text>
+  </column>
+  <text text-base>En el navegador, home.pz:</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>!# import &quot;trama&quot;
+!# import &quot;http&quot;
+
+var state = {files: 0};
+function load() {
+    var answer = await http.get(&quot;/api/count&quot;);
+    if (answer.ok) { state.files = from_json(answer.body).files; }
+}
+function App() {
+    return &lt;ui p-8 gap-4&gt;
+        &lt;text&gt;{&quot;Files on the server: &quot; + state.files}&lt;/text&gt;
+        &lt;button w-auto onClick={load}&gt;Count&lt;/button&gt;
+    &lt;/ui&gt;;
+}
+trama.window(App, {title: &quot;Files&quot;});</text>
+  </column>
+  <text text-base>Se abre con el servidor de KintsugiWed, un proyecto aparte:</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>node KintsugiWed/bin/kintsugi-web.js --site site.pz --open</text>
+  </column>
+  <text text-base>La página recibe un número. Ni la lista de archivos ni el código que la lee salen del servidor.</text>
+  <text text-xl text-accent>Qué va en cada lado</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-muted>Lado</text></column>
+      <column h-auto><text text-sm text-muted>Para qué</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>Navegador (pages)</text></column>
+      <column h-auto><text text-sm>Dibujar y responder a los clics. Tiene trama, http, web, console y math; no tiene fs ni ffi.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>Servidor (site.pz)</text></column>
+      <column h-auto><text text-sm>Datos, permisos, secretos y la validación de verdad. Tiene los plugins de escritorio: fs, ffi, daemon, http...</text></column>
+    </row>
+    <separator/>
+  </column>
+  <column gap-2 h-auto>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Lo que va en una página es público: el bytecode se descarga, con sus textos, lo que importa y el JSON de !# charget. Ahí no va ninguna clave.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Ocultar no es proteger: un if en la página cambia lo que se ve, no lo que se puede pedir. Cada función de api comprueba quién llama.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Las variables de site.pz son las mismas para todos los visitantes. Lo de cada uno va por sesión.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Las funciones de api van de una en una: una lenta hace esperar a las demás.</text></column>
+    </row>
+  </column>
+  <text text-base>Para uso propio, --server app.pz corre el programa entero en tu máquina y el navegador solo enseña su interfaz. Quien entra lo usa con tu usuario: no es para publicar.</text>
+  <text text-xl text-accent>Un login</text>
+  <text text-base>La contraseña se escribe en el navegador y tiene que llegar al servidor para comprobarla; la protege HTTPS. Lo que nunca sale del servidor son los usuarios, los hashes, el código que decide y los datos de los demás. La página solo recibe un token al azar, que no contiene información, y lo que esa persona puede ver.</text>
+  <text text-base>auth.pz, en el servidor, comprueba las contraseñas y guarda las sesiones:</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>!# import &quot;fs&quot;
+!# import &quot;ffi&quot;
+!# export login, logout, user, hash
+
+var USERS = &quot;users.json&quot;;     // [{name, hash}]: nunca la contraseña
+var HOURS = 8, TRIES = 5, PAUSE = 60;
+var crypt_lib = ffi.open(&quot;libcrypt.so.2&quot;);     // libcrypt.so.1 en Debian y Ubuntu
+var crypt = ffi.func(crypt_lib, &quot;crypt&quot;, &quot;string&quot;, [&quot;string&quot;, &quot;string&quot;]);
+var gensalt = ffi.func(crypt_lib, &quot;crypt_gensalt&quot;, &quot;string&quot;, [&quot;string&quot;, &quot;ulong&quot;, &quot;pointer&quot;, &quot;int&quot;]);
+var sessions = [];            // [{token, name, until}]: solo en la memoria del servidor
+var failures = [];            // [{name, count, until}]
+
+function hash(password) { return crypt(password, gensalt(&quot;$y$&quot;, 0, null, 0)); }
+var NOBODY = hash(&quot;nobody&quot;);  // para tardar lo mismo si el usuario no existe
+
+function random_id() { return fs.read(&quot;/proc/sys/kernel/random/uuid&quot;).trim(); }
+
+function login(name, password) {
+    var t = time();
+    failures = failures.filter(f =&gt; f.until &gt; t);
+    var failed = failures.find(f =&gt; f.name == name);
+    if (failed != null &amp;&amp; failed.count &gt;= TRIES) { return null; }
+    if (name.length &gt; 100 || password == &quot;&quot; || password.length &gt; 200) { return null; }
+
+    var found = (fs.json(USERS) ?? []).find(u =&gt; u.name == name);
+    var expected = found?.hash ?? NOBODY;
+    var right = crypt(password, expected) == expected;
+    if (found == null || !right) {
+        if (failed == null) { failures.push({name: name, count: 1, until: t + PAUSE}); }
+        else { failed.count += 1; failed.until = t + PAUSE; }
+        return null;
+    }
+    var token = random_id() + random_id();
+    sessions = sessions.filter(x =&gt; x.until &gt; t);
+    sessions.push({token: token, name: name, until: t + HOURS * 3600});
+    return token;
+}
+function user(header) {
+    var t = time();
+    return sessions.find(x =&gt; &quot;Bearer &quot; + x.token == header &amp;&amp; x.until &gt; t)?.name;
+}
+function logout(header) { sessions = sessions.filter(x =&gt; &quot;Bearer &quot; + x.token != header); }</text>
+  </column>
+  <text text-base>crypt es la función del sistema, y $y$ es yescrypt: un hash lento a propósito y con sal. El token son dos UUID al azar del núcleo de Linux; math.random no vale para secretos.</text>
+  <text text-base>site.pz: cada función privada busca primero la sesión.</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>!# import &quot;fs&quot;
+!# import &quot;./auth.pz&quot; in auth
+!# export site
+
+var REPORTS = &quot;reports.json&quot;;   // al lado de este archivo; no se sirve
+
+function login(request) {
+    var name = &quot;&quot; + (request.json?.name ?? &quot;&quot;);
+    var token = auth.login(name, &quot;&quot; + (request.json?.password ?? &quot;&quot;));
+    if (token == null) { return {status: 401, body: {error: &quot;Wrong name or password&quot;}}; }
+    return {token: token, name: name};
+}
+function logout(request) {
+    auth.logout(request.headers.authorization);
+    return {ok: true};
+}
+function reports(request) {
+    var user = auth.user(request.headers.authorization);
+    if (user == null) { return {status: 401, body: {error: &quot;Log in first&quot;}}; }
+    // Solo los suyos, y solo los campos que la página enseña.
+    return fs.json(REPORTS).filter(r =&gt; r.owner == user).map(r =&gt; ({id: r.id, title: r.title}));
+}
+
+var site = {
+    title: &quot;Private area&quot;,
+    pages: {&quot;/&quot;: &quot;home.pz&quot;},
+    api: {
+        &quot;POST /api/login&quot;: login,
+        &quot;POST /api/logout&quot;: logout,
+        &quot;GET /api/reports&quot;: reports
+    }
+};</text>
+  </column>
+  <text text-base>home.pz: el token vive en una variable y va en la cabecera Authorization.</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>!# import &quot;trama&quot;
+!# import &quot;http&quot;
+
+var state = {name: &quot;&quot;, password: &quot;&quot;, token: &quot;&quot;, error: &quot;&quot;, reports: []};
+
+function login() {
+    var answer = await http.post(&quot;/api/login&quot;, to_json({name: state.name, password: state.password}),
+                                 {headers: {&quot;Content-Type&quot;: &quot;application/json&quot;}});
+    state.password = &quot;&quot;;      // ya no hace falta
+    var data = from_json(answer.body || &quot;null&quot;);
+    if (!answer.ok) { state.error = data?.error ?? &quot;It did not work&quot;; return; }
+    state.error = &quot;&quot;;
+    state.token = data.token;
+    load();
+}
+function load() {
+    var answer = await http.get(&quot;/api/reports&quot;, {headers: {&quot;Authorization&quot;: &quot;Bearer &quot; + state.token}});
+    if (answer.ok) { state.reports = from_json(answer.body); }
+    else { state.token = &quot;&quot;; state.error = &quot;Log in again&quot;; }
+}
+function logout() {
+    await http.post(&quot;/api/logout&quot;, &quot;&quot;, {headers: {&quot;Authorization&quot;: &quot;Bearer &quot; + state.token}});
+    state.token = &quot;&quot;;
+    state.reports = [];
+}
+
+function Login() {
+    return &lt;column w-80 h-auto gap-3&gt;
+        &lt;text as=&quot;h1&quot; text-2xl&gt;Log in&lt;/text&gt;
+        &lt;input id=&quot;name&quot; bind={state.name} placeholder=&quot;Name&quot; w-full/&gt;
+        &lt;input id=&quot;password&quot; type=&quot;password&quot; bind={state.password} placeholder=&quot;Password&quot; w-full onSubmit={login}/&gt;
+        &lt;button id=&quot;login&quot; w-full onClick={login}&gt;Log in&lt;/button&gt;
+        {state.error != &quot;&quot; &amp;&amp; &lt;text text-danger&gt;{state.error}&lt;/text&gt;}
+    &lt;/column&gt;;
+}
+function Reports() {
+    return &lt;column w-80 h-auto gap-3&gt;
+        &lt;text as=&quot;h1&quot; text-2xl&gt;{&quot;Reports of &quot; + state.name}&lt;/text&gt;
+        {state.reports.map(r =&gt; &lt;text&gt;{r.title}&lt;/text&gt;)}
+        &lt;button id=&quot;logout&quot; w-full onClick={logout}&gt;Log out&lt;/button&gt;
+    &lt;/column&gt;;
+}
+function App() {
+    return &lt;ui p-8 center bg-canvas&gt;{state.token == &quot;&quot; ? &lt;Login/&gt; : &lt;Reports/&gt;}&lt;/ui&gt;;
+}
+trama.window(App, {title: &quot;Private area&quot;});</text>
+  </column>
+  <text text-base>Los usuarios se crean a mano en el servidor, con add_user.pz:</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>!# import &quot;fs&quot;
+!# import &quot;./auth.pz&quot; in auth
+
+var name = args()[0] ?? &quot;&quot;;
+var password = console.input(&quot;Password: &quot;, {hidden: true}) ?? &quot;&quot;;
+if (name == &quot;&quot; || password.length &lt; 10) {
+    console.log(&quot;usage: kintsugictl add_user.pz -- NAME   (a password of 10 characters or more)&quot;);
+    exit(1);
+}
+var users = (fs.exists(&quot;users.json&quot;) ? fs.json(&quot;users.json&quot;) : null) ?? [];
+users = users.filter(u =&gt; u.name != name);
+users.push({name: name, hash: auth.hash(password)});
+fs.write(&quot;users.json&quot;, users);
+console.log(&quot;Saved&quot;, name);</text>
+  </column>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>echo &#x27;[{&quot;id&quot;: 1, &quot;title&quot;: &quot;Sales&quot;, &quot;owner&quot;: &quot;ana&quot;, &quot;cost&quot;: 900}]&#x27; &gt; reports.json
+kintsugictl add_user.pz -- ana
+chmod 600 users.json reports.json</text>
+  </column>
+  <text text-base>ana ve «Sales», pero cost no llega a su navegador.</text>
+  <text text-xl text-accent>Antes de publicarlo</text>
+  <column gap-2 h-auto>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>HTTPS, siempre: el servidor habla HTTP y solo escucha en 127.0.0.1. Pon public: true y domains: [&quot;example.com&quot;] en site, y delante un proxy con HTTPS (Caddy, nginx) que conserve la cabecera Host y limite las peticiones por IP.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>No escribas la contraseña ni el token con console.log ni los pongas en una dirección.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Recargar o ir a otra página obliga a entrar otra vez, porque el token está en una variable. Para moverte sin perderlo, trama.go dentro de la misma página.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Las cookies HttpOnly todavía no sirven para esto: el servidor quita la cookie antes de llamar a la función de api.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Las sesiones se cierran al reiniciar el servidor o al cambiar un .pz.</text></column>
+    </row>
+  </column>
+  <row bg-primary/15 border-primary rounded-lg p-3 gap-3 h-auto>
+    <column w-auto h-auto><text text-sm text-primary>Nota</text></column>
+    <column h-auto><text text-sm>El servidor importa site.pz con el nombre s: no llames s a un parámetro ni a una variable en site.pz o en lo que importa. En Debian y Ubuntu, la biblioteca es libcrypt.so.1.</text></column>
+  </row>
+</ui>

@@ -109,8 +109,29 @@ console.log(found);</text>
     </column>
   </column>
   <text text-sm text-muted>Valen en todos los bucles y solo afectan al más interno. Dentro de un switch, break sale del switch.</text>
+  <text text-xl text-accent>Errores: try, catch y throw</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-control-try" text-sm select-text>function price(item) {
+    if (!item.has("price")) throw "no price for " + item.name;
+    return item.price;
+}
+for (item in [{name: "tea", price: 3}, {name: "salt"}]) {
+    try { console.log(price(item)); }
+    catch (e) { console.log(e.message, "line", e.line); }
+}
+try { console.log([1, 2][9]); } catch { console.log("outside"); }</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-control-try" text-sm text-success select-text>3
+no price for salt line 2
+outside</text>
+    </column>
+  </column>
+  <text text-sm text-muted>e tiene message, file, line, function y trace; lo lanzado con throw está en e.value (un objeto llega tal cual). Sin catch, throw acaba lo que se ejecuta. Lo que se llama más tarde, como un onclick, necesita su propio try.</text>
   <row bg-primary/15 border-primary rounded-lg p-3 gap-3 h-auto>
     <column w-auto h-auto><text text-sm text-primary>Nota</text></column>
-    <column h-auto><text text-sm>Con una sola sentencia, if, else, while y for no necesitan llaves: if (n == 0) return; No hay try/catch: comprueba == null.</text></column>
+    <column h-auto><text text-sm>Con una sola sentencia, if, else, while y for no necesitan llaves: if (n == 0) return;</text></column>
   </row>
 </ui>
