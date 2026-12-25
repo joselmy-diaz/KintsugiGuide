@@ -1,0 +1,218 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Ventanas y capas</text>
+  <text text-lg text-muted>Paneles encima del resto que se abren, se arrastran, crecen y se van con movimiento.</text>
+  <text text-base>Todo lo de esta página se mueve con muelles: sin transition ni ease, ya lo hace con uno. Primero, qué son.</text>
+
+  <text text-xl text-accent>Muelles</text>
+  <text text-base>Una curva siempre tarda lo mismo y, si la interrumpes, arranca parada. Un muelle es física: sale con la velocidad que lleva, frena solo y, si cambias el destino a mitad, sigue desde donde va sin pararse. Es lo que hace que una interfaz parezca viva. Hay tres: ease-spring llega sin pasarse (para casi todo), ease-snappy rebota un poco (ventanas, botones) y ease-bouncy rebota (para llamar la atención).</text>
+  <text text-base>Con un muelle, duration es lo que tarda en llegar, más o menos (sin ella, 450 ms): la cola se acaba sola. Pasa el ratón deprisa por encima y fuera: no salta nunca.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-animations-springs" p-6 gap-4 h-auto>
+      <row h-auto gap-6>
+        <rect size-16 rounded-xl bg-primary hover:scale-125 transition-transform ease-spring/>
+        <rect size-16 rounded-xl bg-accent hover:scale-125 transition-transform ease-snappy/>
+        <rect size-16 rounded-xl bg-success hover:scale-125 hover:-rotate-12 transition-transform ease-bouncy duration-600/>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-animations-springs" text-sm select-text>&lt;row h-auto gap-6&gt;
+  &lt;rect size-16 rounded-xl bg-primary hover:scale-125 transition-transform ease-spring/&gt;
+  &lt;rect size-16 rounded-xl bg-accent hover:scale-125 transition-transform ease-snappy/&gt;
+  &lt;rect size-16 rounded-xl bg-success hover:scale-125 hover:-rotate-12 transition-transform ease-bouncy duration-600/&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>El muelle da lo mismo a 60 que a 144 fotogramas por segundo: Trama usa la solución exacta, no pasos.</text>
+
+  <text text-xl text-accent>Encima de lo demás: absolute y fixed</text>
+  <text text-base>Una ventana, un menú o un aviso van encima del resto sin empujar a nadie. absolute lo pone dentro de su padre; fixed, en la ventana entera. top-N, right-N, bottom-N y left-N dicen a qué distancia de cada borde; inset-0, en los cuatro (ocupa todo: un fondo oscuro). anchor-center lo centra. z-N decide quién va encima.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-animations-layers" p-6 gap-4 h-auto>
+      <row h-[140] rounded-xl bg-canvas border>
+        <rect absolute top-3 right-3 size-6 rounded-full color="danger"/>
+        <column absolute anchor-center w-auto h-auto px-4 py-3 rounded-xl bg-surface border shadow-lg><text text-sm>En el centro</text></column>
+        <column absolute bottom-3 left-3 w-auto h-auto px-3 py-1 rounded-md bg-primary><text text-xs text-white>Abajo a la izquierda</text></column>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-animations-layers" text-sm select-text>&lt;row h-[140] rounded-xl bg-canvas border&gt;
+  &lt;rect absolute top-3 right-3 size-6 rounded-full color="danger"/&gt;
+  &lt;column absolute anchor-center w-auto h-auto px-4 py-3 rounded-xl bg-surface border shadow-lg&gt;&lt;text text-sm&gt;En el centro&lt;/text&gt;&lt;/column&gt;
+  &lt;column absolute bottom-3 left-3 w-auto h-auto px-3 py-1 rounded-md bg-primary&gt;&lt;text text-xs text-white&gt;Abajo a la izquierda&lt;/text&gt;&lt;/column&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Sin w- ni h-, se ajusta a lo que tiene dentro. Lo que está encima se queda con el ratón: lo de debajo no se entera.</text>
+
+  <text text-xl text-accent>Arrastrar</text>
+  <text text-base>drag hace que se pueda coger y mover con el ratón: va pegado al puntero, y al soltarlo sigue un poco con su impulso y se queda dentro de su sitio (la ventana para fixed, el padre para absolute), con un muelle. drag-x y drag-y lo limitan a un eje. Si dentro hay un drag-handle, solo se coge por ahí (la barra de una ventana). Los botones y los campos de dentro no lo mueven.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-animations-drag" p-6 gap-4 h-auto>
+      <row h-[180] rounded-xl bg-canvas border>
+        <column absolute top-4 left-4 w-56 h-auto rounded-xl bg-surface border shadow-xl drag clip>
+          <row h-auto px-3 py-2 bg-primary/15 drag-handle><text text-sm>Cógeme por aquí</text></row>
+          <column h-auto p-3><text text-xs text-muted>Suéltala lejos: vuelve dentro.</text></column>
+        </column>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-animations-drag" text-sm select-text>&lt;row h-[180] rounded-xl bg-canvas border&gt;
+  &lt;column absolute top-4 left-4 w-56 h-auto rounded-xl bg-surface border shadow-xl drag clip&gt;
+    &lt;row h-auto px-3 py-2 bg-primary/15 drag-handle&gt;&lt;text text-sm&gt;Cógeme por aquí&lt;/text&gt;&lt;/row&gt;
+    &lt;column h-auto p-3&gt;&lt;text text-xs text-muted&gt;Suéltala lejos: vuelve dentro.&lt;/text&gt;&lt;/column&gt;
+  &lt;/column&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Lo movido se recuerda por elemento (su id) hasta cambiar de página: una ventana que se cierra y se vuelve a abrir sale donde la dejaron. clip recorta lo de dentro con sus esquinas.</text>
+
+  <text text-xl text-accent>Cambiar el tamaño</text>
+  <text text-base>Con resize, al poner el ratón en la esquina de abajo a la derecha el cursor cambia a las flechas de agrandar; arrastrando, el elemento crece o encoge con el ratón y lo de dentro se vuelve a colocar. El borde derecho cambia solo el ancho y el de abajo solo el alto. resize-x y resize-y dejan solo uno de los dos bordes.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-windows-resize" p-6 gap-4 h-auto>
+      <column w-[240] h-[120] rounded-xl bg-surface border shadow-lg resize clip>
+        <row h-auto px-3 py-2 bg-primary/15><text text-sm>Panel</text></row>
+        <column h-auto p-3><text text-xs text-muted>Agárrame por la esquina de abajo a la derecha.</text></column>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-windows-resize" text-sm select-text>&lt;column w-[240] h-[120] rounded-xl bg-surface border shadow-lg resize clip&gt;
+  &lt;row h-auto px-3 py-2 bg-primary/15&gt;&lt;text text-sm&gt;Panel&lt;/text&gt;&lt;/row&gt;
+  &lt;column h-auto p-3&gt;&lt;text text-xs text-muted&gt;Agárrame por la esquina de abajo a la derecha.&lt;/text&gt;&lt;/column&gt;
+&lt;/column&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>La zona de agarre mide 10 px desde el borde. No baja de 24 px ni pasa del borde de la ventana, y el tamaño se recuerda como lo movido con drag. Junto con drag es una ventana completa: por la esquina crece y por el resto se mueve. Al soltar llega onresize; en un script, el evento trae width y height.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="result-windows-resize-script" p-6 gap-4 h-auto>
+      <column w-[200] h-[100] rounded-lg bg-surface border center>
+        <text text-sm>200 × 100</text>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="script-windows-resize-script" text-sm select-text>!# import "trama"
+var size = "200 × 100";
+
+function App() {
+    return &lt;column p-6&gt;
+        &lt;column w-[200] h-[100] rounded-lg bg-surface border center resize
+                onresize={(e) =&gt; { size = math.round(e.width) + " × " + math.round(e.height); }}&gt;
+            &lt;text text-sm&gt;{size}&lt;/text&gt;
+        &lt;/column&gt;
+    &lt;/column&gt;;
+}
+
+trama.window(App, {width: 360, height: 240});</text>
+    </column>
+  </column>
+
+  <text text-xl text-accent>El layout se mueve solo</text>
+  <text text-base>Cambiar el tamaño o el sitio de un elemento en el layout (otro ancho, uno nuevo que lo empuja, uno que se quita de su lado) es de golpe. Con layout, va hasta su nuevo sitio y tamaño con un muelle, y es de verdad: lo de dentro se vuelve a colocar en cada fotograma, no se estira. layout-position y layout-size animan solo una de las dos cosas.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="result-animations-layout" p-6 gap-4 h-auto>
+      <column h-auto gap-2>
+        <row h-auto gap-2>
+          <column w-24 h-12 rounded-lg bg-primary/>
+          <column w-24 h-12 rounded-lg bg-surface border/>
+        </row>
+        <button w-auto px-3 py-1 rounded-md bg-surface border>Grow</button>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="script-animations-layout" text-sm select-text>!# import "trama"
+var big = false;
+
+function App() {
+    return &lt;column p-6 gap-2&gt;
+        &lt;row h-auto gap-2&gt;
+            &lt;column w-24={!big} w-64={big} h-12 rounded-lg bg-primary layout ease-snappy/&gt;
+            &lt;column w-24 h-12 rounded-lg bg-surface border layout/&gt;
+        &lt;/row&gt;
+        &lt;button w-auto px-3 py-1 rounded-md onClick={() =&gt; { big = !big; }}&gt;Grow&lt;/button&gt;
+    &lt;/column&gt;;
+}
+
+trama.window(App, {width: 420, height: 200});</text>
+    </column>
+  </column>
+  <text text-sm text-muted>El segundo cuadro no cambia: lo empuja el primero, y como lleva layout, se desliza en vez de saltar.</text>
+
+  <text text-xl text-accent>Entrar y salir</text>
+  <text text-base>enter-* dice cómo aparece un elemento la primera vez que se dibuja, y exit-* cómo se va cuando deja de estar (un {abierto &amp;&amp; ...} que pasa a false, un elemento que se quita de una lista). Los dos: fade, zoom, pop, slide-up, slide-down, slide-left y slide-right. Sin transition, la entrada es un muelle y la salida, rápida (200 ms); con transition, duration y ease, las suyas.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="result-animations-presence" p-6 gap-4 h-auto>
+      <column h-auto gap-3>
+        <button w-auto px-3 py-1 rounded-md bg-surface border>Toggle</button>
+        <column w-64 h-auto p-4 gap-1 rounded-2xl bg-surface border shadow-xl>
+          <text>Hello</text>
+          <text text-sm text-muted>Comes in with a spring, leaves with a fade.</text>
+        </column>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="script-animations-presence" text-sm select-text>!# import "trama"
+var open = true;
+
+function App() {
+    return &lt;column p-6 gap-3&gt;
+        &lt;button w-auto px-3 py-1 rounded-md onClick={() =&gt; { open = !open; }}&gt;Toggle&lt;/button&gt;
+        {open &amp;&amp; &lt;column id="card" w-64 h-auto p-4 gap-1 rounded-2xl bg-surface border shadow-xl
+                         enter-zoom exit-zoom ease-snappy&gt;
+            &lt;text&gt;Hello&lt;/text&gt;
+            &lt;text text-sm text-muted&gt;Comes in with a spring, leaves with a fade.&lt;/text&gt;
+        &lt;/column&gt;}
+    &lt;/column&gt;;
+}
+
+trama.window(App, {width: 360, height: 220});</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Para salir, Trama guarda lo último que dibujó del elemento y lo anima encima de todo mientras se va: ya no depende del script. Dale un id a cada elemento de una lista: así se va el que quitaste y no el último.</text>
+
+  <text text-xl text-accent>Expandir</text>
+  <text text-base>enter-expand hace que un elemento nuevo crezca desde alto 0 hasta el suyo (enter-expand-x, desde ancho 0), y lo de debajo se aparta poco a poco: un acordeón, un panel que se despliega. Recorta lo de dentro mientras crece.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="result-animations-expand" p-6 gap-4 h-auto>
+      <column w-72 h-auto gap-2>
+        <button w-auto px-3 py-1 rounded-md bg-surface border>+ Details</button>
+        <column h-auto p-3 gap-1 rounded-lg bg-surface border>
+          <text text-sm>Size: 12 MB</text>
+          <text text-sm>Modified: today</text>
+        </column>
+        <row h-auto p-3 rounded-lg bg-primary/15><text text-sm>Below</text></row>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="script-animations-expand" text-sm select-text>!# import "trama"
+var details = false;
+
+function App() {
+    return &lt;column w-72 p-6 gap-2&gt;
+        &lt;button w-auto px-3 py-1 rounded-md onClick={() =&gt; { details = !details; }}&gt;
+            {details ? "– Details" : "+ Details"}
+        &lt;/button&gt;
+        {details &amp;&amp; &lt;column h-auto p-3 gap-1 rounded-lg bg-surface border enter-expand ease-snappy&gt;
+            &lt;text text-sm&gt;Size: 12 MB&lt;/text&gt;
+            &lt;text text-sm&gt;Modified: today&lt;/text&gt;
+        &lt;/column&gt;}
+        &lt;row h-auto p-3 rounded-lg bg-primary/15 layout&gt;&lt;text text-sm&gt;Below&lt;/text&gt;&lt;/row&gt;
+    &lt;/column&gt;;
+}
+
+trama.window(App, {width: 360, height: 260});</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Diálogos: modal</text>
+  <text text-base>Con modal en un &lt;row&gt;, &lt;column&gt; o &lt;grid&gt;, el tabulador no sale de él mientras se dibuja. Si se abre con el teclado, el foco va a lo primero de dentro y, al cerrarlo, vuelve a donde estaba. Escape llama a onClose. Si hay varios, manda el de más arriba.</text>
+  <column bg-surface border rounded-lg p-4 h-auto>
+    <text text-sm font-mono select-text>{open &amp;&amp; &lt;column fixed inset-0 bg-black/50 z-10 onClick={() =&gt; { open = false; }}/&gt;}
+{open &amp;&amp; &lt;column modal fixed anchor-center w-80 h-auto p-6 gap-3 bg-surface z-11
+                 onClose={() =&gt; { open = false; }}&gt;
+    &lt;text&gt;Delete the file?&lt;/text&gt;
+    &lt;button onClick={remove}&gt;Delete&lt;/button&gt;
+&lt;/column&gt;}</text>
+  </column>
+  <text text-base>modal no tapa lo de detrás para el ratón: de eso se encarga el fondo (el primer column).</text>
+  <text text-sm text-muted>Un ejemplo con todo junto (ventanas que se abren, se arrastran y cambian de tamaño, una lista y un diálogo): Trama/examples/interfaces/windows.pz.</text>
+
+</ui>

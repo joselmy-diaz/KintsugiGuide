@@ -1,0 +1,156 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Proyectos</text>
+  <text text-lg text-muted>kintsugictl init crea un proyecto listo para ejecutar.</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>kintsugictl init my-app            # crea la carpeta con la estructura base
+kintsugictl init my-app --module   # también modules/notes.pz
+kintsugictl init                   # en la carpeta actual
+
+cd my-app
+kintsugictl main.pz                # una ventana con una lista de tareas</text>
+  </column>
+  <text text-base>init nunca sobrescribe: si alguno de sus archivos ya existe, no crea nada y dice cuáles son. El título de la app es el nombre de la carpeta.</text>
+  <text text-xl text-accent>La estructura</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-muted>Ruta</text></column>
+      <column h-auto><text text-sm text-muted>Qué va ahí</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-accent select-text>main.pz</text></column>
+      <column h-auto><text text-sm>El punto de entrada: una app con ventana.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-accent select-text>project.pz</text></column>
+      <column h-auto><text text-sm>El nombre, el icono y los archivos de la app; !# connect y !# permission compartidos por todos los .pz.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-accent select-text>lib/</text></column>
+      <column h-auto><text text-sm>Funciones de ayuda: !# import "./lib/format.pz" in fmt.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-accent select-text>components/</text></column>
+      <column h-auto><text text-sm>Componentes de Trama: !# import "./components/cards.pz" in ui.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-accent select-text>modules/</text></column>
+      <column h-auto><text text-sm>Módulos del demonio (datos compartidos): !# connect "./modules/notes.pz" in notes.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-accent select-text>pages/</text></column>
+      <column h-auto><text text-sm>Opcional: documentos .trama para &lt;outlet src="pages/x.trama"&gt;.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-accent select-text>data/</text></column>
+      <column h-auto><text text-sm>JSON y textos: !# charget al compilar o fs.json al ejecutar.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-accent select-text>assets/</text></column>
+      <column h-auto><text text-sm>Imágenes, SVG y video: &lt;image src="assets/logo.svg"/&gt;.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-accent select-text>tools/</text></column>
+      <column h-auto><text text-sm>Scripts de terminal, sin ventana.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-accent select-text>README.md, .gitignore</text></column>
+      <column h-auto><text text-sm>Cómo se ejecuta; *.kbc fuera de git.</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-base>Todas las rutas que escribes en un .pz son relativas a ese archivo, así que el proyecto funciona lo ejecutes desde donde lo ejecutes. Desde tools/, los datos están en ../data.</text>
+  <text text-xl text-accent>El main.pz que genera</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>!# app
+!# import "./lib/format.pz" in fmt
+!# import "./components/cards.pz" in ui
+!# charget "./data/config.json" in config
+
+var tasks = config.tasks.map(text =&gt; ({text: text, done: false}));
+function toggle(i) { tasks[i].done = !tasks[i].done; }
+
+function Task({task, i}) {
+    return &lt;row p-3 gap-3 rounded-lg items-center h-auto
+                background={task.done ? "secondary" : "canvas"}
+                onClick={() =&gt; toggle(i)}&gt;
+        &lt;text text-base&gt;{fmt.numbered(i, task.text)}&lt;/text&gt;
+    &lt;/row&gt;;
+}</text>
+  </column>
+  <text text-xl text-accent>data/: charget o fs</text>
+  <column gap-2 h-auto>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>!# charget lee el JSON al compilar: el valor queda dentro del bytecode. Para configuración fija.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>fs.json lo lee al ejecutar: ve los cambios del archivo y puede escribirlo. Para datos que cambian. Los scripts del demonio no tienen fs.</text></column>
+    </row>
+  </column>
+  <text text-xl text-accent>Ejecutar e instalar</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>kintsugictl main.pz              # ejecutar sin instalar
+kintsugictl -d main.pz           # con la información (imports, módulos, project.pz)
+kintsugictl tools/list_data.pz   # una herramienta
+kintsugictl install main.pz      # instalar la app y sus módulos
+kintsugictl run my-app           # abrir la app: se llama como su !# name</text>
+  </column>
+  <text text-xl text-accent>Nombre e icono en el menú</text>
+  <text text-base>Al instalar una app (!# app) aparece en el menú de aplicaciones del escritorio, y al quitarla desaparece. Su nombre y su icono se escriben en project.pz:</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>!# name "My notes"
+!# icon "./assets/logo.svg"</text>
+  </column>
+  <text text-base>El icono es un .svg o un .png, con la ruta relativa a project.pz. Se copia al instalar: si lo cambias, instala la app otra vez. Sin !# name se usa el nombre con el que se instala.</text>
+  <text text-xl text-accent>Archivos de la app instalada</text>
+  <text text-base>Al instalar solo se guarda el código. Las imágenes, temas y datos que la app abre al ejecutar se declaran también en project.pz, y se copian con ella:</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>!# files "./assets", "./themes"</text>
+  </column>
+  <text text-base>Reinstalar o quitar la app borra esa copia: guarda los datos de quien la usa en otra carpeta.</text>
+  <text text-xl text-accent>Cambios mientras desarrollas</text>
+  <text text-base>La app instalada es una copia: no ve lo que cambias en tu carpeta. Con !# dev en project.pz, al instalar se guarda el hash de cada archivo, y run, start y reload los comparan con los de ahora:</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>!# dev "ask"         // pregunta si la reinstala
+!# dev "reinstall"   // la reinstala y la abre
+!# dev "warn"        // solo avisa</text>
+  </column>
+  <text text-base>Cuentan también lo que importa, los archivos de !# files y los módulos conectados por ruta. Los permisos nuevos se preguntan siempre, y si el código tiene errores se abre lo que ya estaba instalado. Instala una vez con !# dev puesto para que empiece a comparar.</text>
+  <text text-xl text-accent>Revisar y probar</text>
+  <text text-base>check compila todos los .pz de una carpeta sin ejecutarlos y junta sus errores y avisos (con --strict, los avisos también cuentan). test ejecuta cada *_test.pz en su propio proceso, sin pantalla y con un plazo. Las dos terminan con 1 si algo falla: valen para integración continua.</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>kintsugictl check                # la carpeta actual
+kintsugictl check --strict lib
+kintsugictl test                 # todos los *_test.pz
+kintsugictl test lib/format_test.pz -v</text>
+  </column>
+  <text text-base>Un archivo de prueba, por ejemplo lib/format_test.pz. Una prueba que falla dice qué esperaba y no para a las demás:</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-projects-test" text-sm select-text>!# import "test" in t
+t.test("adds", () =&gt; {
+    t.equal(1 + 1, 2);
+    t.equal([1, {a: 2}], [1, {a: 2}]);
+    t.near(0.1 + 0.2, 0.3);
+});
+t.test("wrong", () =&gt; { t.equal(2, "2"); });</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-projects-test" text-sm text-success select-text>ok   adds
+FAIL wrong
+     expected "2", got 2</text>
+    </column>
+  </column>
+</ui>

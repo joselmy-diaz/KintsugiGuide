@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- La guía: un libro abierto, reparado con oro. -->
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7d774"/>
+      <stop offset="1" stop-color="#c8932a"/>
+    </linearGradient>
+    <linearGradient id="back" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f3947"/>
+      <stop offset="1" stop-color="#171c23"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#back)"/>
+  <path d="M84 150 Q170 116 256 158 Q342 116 428 150 L428 382 Q342 350 256 392 Q170 350 84 382 Z" fill="url(#gold)"/>
+  <path d="M98 144 Q176 112 250 152 L250 372 Q176 334 98 362 Z" fill="#f3eee2"/>
+  <path d="M414 144 Q336 112 262 152 L262 372 Q336 334 414 362 Z" fill="#e6dfcf"/>
+  <path d="M128 190 Q176 176 220 192 M128 232 Q176 218 220 234 M128 274 Q160 264 190 272" fill="none" stroke="#8a93a0" stroke-width="12" stroke-linecap="round"/>
+  <path d="M414 188 L372 206 L354 246 L312 258 L296 306 L262 326 M354 246 L378 278 L366 340 M372 206 L350 172 L356 128" fill="none" stroke="url(#gold)" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

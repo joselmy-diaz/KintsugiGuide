@@ -1,0 +1,105 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Efectos</text>
+  <text text-lg text-muted>Opacidad y sombras.</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-muted>Utilidad</text></column>
+      <column h-auto><text text-sm text-muted>Atributo</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>opacity-N</text></column>
+      <column h-auto><text text-sm>opacity: de 0 a 100 (opacity-50 = 0.5).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>opacity-[0.35]</text></column>
+      <column h-auto><text text-sm>Un valor exacto entre 0 y 1.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>shadow, shadow-sm, md, lg, xl, 2xl</text></column>
+      <column h-auto><text text-sm>shadow: una sombra hacia abajo, cada vez más grande y difusa.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>shadow-none</text></column>
+      <column h-auto><text text-sm>Sin sombra (por ejemplo, hover:shadow-none).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>shadow-COLOR</text></column>
+      <column h-auto><text text-sm>shadow-color: el color, con su opacidad: shadow-primary/50, shadow-black/60.</text></column>
+    </row>
+    <separator/>
+  </column>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-effects-opacity" p-6 gap-4 h-auto>
+      <row h-auto gap-4>
+        <column w-auto h-auto gap-1><rect size-16 bg-accent rounded-lg opacity-100/><text text-xs text-muted>opacity-100</text></column>
+        <column w-auto h-auto gap-1><rect size-16 bg-accent rounded-lg opacity-75/><text text-xs text-muted>opacity-75</text></column>
+        <column w-auto h-auto gap-1><rect size-16 bg-accent rounded-lg opacity-50/><text text-xs text-muted>opacity-50</text></column>
+        <column w-auto h-auto gap-1><rect size-16 bg-accent rounded-lg opacity-25/><text text-xs text-muted>opacity-25</text></column>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-effects-opacity" text-sm select-text>&lt;row h-auto gap-4&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;rect size-16 bg-accent rounded-lg opacity-100/&gt;&lt;text text-xs text-muted&gt;opacity-100&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;rect size-16 bg-accent rounded-lg opacity-75/&gt;&lt;text text-xs text-muted&gt;opacity-75&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;rect size-16 bg-accent rounded-lg opacity-50/&gt;&lt;text text-xs text-muted&gt;opacity-50&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;rect size-16 bg-accent rounded-lg opacity-25/&gt;&lt;text text-xs text-muted&gt;opacity-25&lt;/text&gt;&lt;/column&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-xl text-accent>En un contenedor</text>
+  <text text-base>La opacidad se aplica también a lo que tiene dentro, como en CSS: es la forma de atenuar una tarjeta entera.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-effects-container" p-6 gap-4 h-auto>
+      <row h-auto gap-4>
+        <column w-56 h-auto p-4 gap-2 bg-surface border rounded-lg>
+          <text text-lg>Active</text>
+          <button w-auto p-2 rounded-md bg-primary>Open</button>
+        </column>
+        <column w-56 h-auto p-4 gap-2 bg-surface border rounded-lg opacity-40>
+          <text text-lg>Disabled</text>
+          <button w-auto p-2 rounded-md bg-primary>Open</button>
+        </column>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-effects-container" text-sm select-text>&lt;row h-auto gap-4&gt;
+  &lt;column w-56 h-auto p-4 gap-2 bg-surface border rounded-lg&gt;
+    &lt;text text-lg&gt;Active&lt;/text&gt;
+    &lt;button w-auto p-2 rounded-md bg-primary&gt;Open&lt;/button&gt;
+  &lt;/column&gt;
+  &lt;column w-56 h-auto p-4 gap-2 bg-surface border rounded-lg opacity-40&gt;
+    &lt;text text-lg&gt;Disabled&lt;/text&gt;
+    &lt;button w-auto p-2 rounded-md bg-primary&gt;Open&lt;/button&gt;
+  &lt;/column&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-base>Con hover: y transition la opacidad también se anima (Estados y transiciones).</text>
+  <text text-xl text-accent>Sombras</text>
+  <text text-base>Como las de Tailwind, algo más marcadas para que se vean en los temas oscuros. Las lleva cualquier caja: contenedores, botones, campos, textos y &lt;rect&gt;.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-effects-shadow" p-6 gap-4 h-auto>
+      <row h-auto gap-6 p-4>
+        <column w-32 h-20 bg-surface rounded-xl shadow-sm center><text>sm</text></column>
+        <column w-32 h-20 bg-surface rounded-xl shadow-lg center><text>lg</text></column>
+        <column w-32 h-20 bg-surface rounded-xl shadow-2xl center><text>2xl</text></column>
+        <column w-32 h-20 bg-surface rounded-xl shadow-xl shadow-primary/50 center><text>primary</text></column>
+        <button w-auto rounded-lg shadow-md hover:shadow-xl>hover:shadow-xl</button>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-effects-shadow" text-sm select-text>&lt;row h-auto gap-6 p-4&gt;
+  &lt;column w-32 h-20 bg-surface rounded-xl shadow-sm center&gt;&lt;text&gt;sm&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-32 h-20 bg-surface rounded-xl shadow-lg center&gt;&lt;text&gt;lg&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-32 h-20 bg-surface rounded-xl shadow-2xl center&gt;&lt;text&gt;2xl&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-32 h-20 bg-surface rounded-xl shadow-xl shadow-primary/50 center&gt;&lt;text&gt;primary&lt;/text&gt;&lt;/column&gt;
+  &lt;button w-auto rounded-lg shadow-md hover:shadow-xl&gt;hover:shadow-xl&lt;/button&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+</ui>

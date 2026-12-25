@@ -1,0 +1,187 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Componentes</text>
+  <text text-lg text-muted>Elementos propios: se definen una vez y se usan como cualquier etiqueta, en los .trama y en los programas.</text>
+  <text text-base>&lt;component name="Nombre"&gt; define un elemento. Su nombre empieza con mayúscula y sus otros atributos son las props, con su valor por defecto. Dentro va un solo elemento raíz; {prop} se cambia por su valor en los textos y en los atributos, y &lt;slot/&gt; es donde van los hijos de quien lo usa.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-components-card" p-6 gap-4 h-auto>
+      <column h-auto gap-3>
+        <component name="Notice" title="Untitled" tone="surface">
+          <column p-4 gap-2 rounded-xl border h-auto background="{tone}">
+            <text text-lg>{title}</text>
+            <slot/>
+          </column>
+        </component>
+        <Notice title="Hello">
+          <text text-base text-muted>Anything inside goes in the slot.</text>
+        </Notice>
+        <Notice title="Primary" tone="primary"/>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-components-card" text-sm select-text>&lt;column h-auto gap-3&gt;
+  &lt;component name="Notice" title="Untitled" tone="surface"&gt;
+    &lt;column p-4 gap-2 rounded-xl border h-auto background="{tone}"&gt;
+      &lt;text text-lg&gt;{title}&lt;/text&gt;
+      &lt;slot/&gt;
+    &lt;/column&gt;
+  &lt;/component&gt;
+  &lt;Notice title="Hello"&gt;
+    &lt;text text-base text-muted&gt;Anything inside goes in the slot.&lt;/text&gt;
+  &lt;/Notice&gt;
+  &lt;Notice title="Primary" tone="primary"/&gt;
+&lt;/column&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>La definición no se dibuja. Se puede poner en cualquier sitio y vale para todo el documento (un nombre, una sola definición).</text>
+  <text text-xl text-accent>Atributos que pasan a la raíz</text>
+  <text text-base>Un atributo del uso que no es una prop va al elemento raíz del componente y gana al suyo; también las utilidades. Así se ajusta un caso sin añadir props.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-components-fallthrough" p-6 gap-4 h-auto>
+      <row h-auto gap-3>
+        <component name="Pill" label="tag">
+          <row w-auto h-auto p-2 rounded-full bg-secondary>
+            <text text-sm>{label}</text>
+          </row>
+        </component>
+        <Pill label="default"/>
+        <Pill label="bigger" p-4 bg-accent/>
+        <Pill label="square" rounded-none/>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-components-fallthrough" text-sm select-text>&lt;row h-auto gap-3&gt;
+  &lt;component name="Pill" label="tag"&gt;
+    &lt;row w-auto h-auto p-2 rounded-full bg-secondary&gt;
+      &lt;text text-sm&gt;{label}&lt;/text&gt;
+    &lt;/row&gt;
+  &lt;/component&gt;
+  &lt;Pill label="default"/&gt;
+  &lt;Pill label="bigger" p-4 bg-accent/&gt;
+  &lt;Pill label="square" rounded-none/&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Componentes que usan otros</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-components-nested" p-6 gap-4 h-auto>
+      <column h-auto gap-3>
+        <component name="Avatar" letter="?">
+          <column size-10 rounded-full bg-primary center>
+            <text>{letter}</text>
+          </column>
+        </component>
+        <component name="User" name-text="Someone" role="Member">
+          <row h-auto gap-3 items-center>
+            <Avatar letter="{name-text}"/>
+            <column w-auto h-auto gap-0>
+              <text>{name-text}</text>
+              <text text-sm text-muted>{role}</text>
+            </column>
+          </row>
+        </component>
+        <User name-text="Ana" role="Admin"/>
+        <User name-text="Luis"/>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-components-nested" text-sm select-text>&lt;column h-auto gap-3&gt;
+  &lt;component name="Avatar" letter="?"&gt;
+    &lt;column size-10 rounded-full bg-primary center&gt;
+      &lt;text&gt;{letter}&lt;/text&gt;
+    &lt;/column&gt;
+  &lt;/component&gt;
+  &lt;component name="User" name-text="Someone" role="Member"&gt;
+    &lt;row h-auto gap-3 items-center&gt;
+      &lt;Avatar letter="{name-text}"/&gt;
+      &lt;column w-auto h-auto gap-0&gt;
+        &lt;text&gt;{name-text}&lt;/text&gt;
+        &lt;text text-sm text-muted&gt;{role}&lt;/text&gt;
+      &lt;/column&gt;
+    &lt;/row&gt;
+  &lt;/component&gt;
+  &lt;User name-text="Ana" role="Admin"/&gt;
+  &lt;User name-text="Luis"/&gt;
+&lt;/column&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Una prop se puede pasar a otro componente ({name-text} va a Avatar). Un componente no se puede usar a sí mismo.</text>
+  <text text-xl text-accent>Un programa que ejecuta un .trama</text>
+  <text text-base>trama.window("app.trama") abre una página .trama desde un programa. La interfaz está en el .trama y el programa pone el estado y lo que hace: en la página, bind y onClick nombran sus variables y funciones, y una etiqueta con mayúscula que la página no define (&lt;Clock/&gt;) es una función suya. La página se vuelve a leer cada vez que cambia una variable del programa. Su &lt;context&gt; no se usa: el estado es del programa. trama.screen("app.trama") hace lo mismo a pantalla completa.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="result-components-window" p-6 gap-4 h-auto>
+      <column h-auto gap-3 p-6>
+        <text text-muted>From the .trama file</text>
+        <text text-2xl>Clicks: 0</text>
+        <button w-auto p-2 rounded-md>Add</button>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="script-components-window" text-sm select-text>!# import "trama"
+var count = 0;
+function add() { count += 1; }
+function Counter(props) { return &lt;text text-2xl&gt;{"Clicks: " + count}&lt;/text&gt;; }
+// En una app de verdad: trama.window("app.trama"), con este marcado en el archivo.
+trama.window("&lt;ui p-6 gap-3&gt;&lt;text text-muted&gt;From the .trama file&lt;/text&gt;&lt;Counter/&gt;&lt;button w-auto p-2 rounded-md onClick=\"add\"&gt;Add&lt;/button&gt;&lt;/ui&gt;",
+             {title: "Counter", width: 360, height: 220});</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Las piezas de un archivo en el programa</text>
+  <text text-base>trama.components(fuente) da las &lt;component&gt; de un .trama como piezas del programa: {Nombre: componente}. Se usan en el código (&lt;ui.Card/&gt;) y también en las páginas que abre el programa, con el mismo nombre (&lt;ui.Card&gt; en app.trama). fuente es la ruta del archivo (relativa al script) o el marcado mismo. Un valor que es {prop} entero pasa tal cual: una función para onClick, un número, otro elemento.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-components-code" text-sm select-text>!# import "trama"
+var ui = trama.components("&lt;component name=\"Hi\" who=\"you\"&gt;&lt;text&gt;Hi, {who}!&lt;/text&gt;&lt;/component&gt;");
+var view = &lt;column&gt;
+    &lt;ui.Hi who="Ana"/&gt;
+    &lt;ui.Hi/&gt;
+&lt;/column&gt;;
+console.log(trama.markup(view));</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-components-code" text-sm text-success select-text>&lt;ui&gt;
+  &lt;column&gt;
+    &lt;text&gt;
+      Hi, Ana!
+    &lt;/text&gt;
+    &lt;text&gt;
+      Hi, you!
+    &lt;/text&gt;
+  &lt;/column&gt;
+&lt;/ui&gt;</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Varias páginas</text>
+  <text text-base>trama.load(fuente, valores) carga una página .trama como parte de la vista: así cada página va en su archivo. Usa lo del programa como trama.window, y valores cambia {nombre} en la página, como las props de un componente.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-components-load" text-sm select-text>!# import "trama"
+function Stat({value}) { return &lt;text&gt;{"stat " + (value + 1)}&lt;/text&gt;; }
+var page = trama.load("&lt;ui gap-2&gt;&lt;text&gt;{count} notes&lt;/text&gt;&lt;Stat value=\"{count}\"/&gt;&lt;/ui&gt;", {count: 3});
+console.log(page.trama, page.children.length);
+console.log(trama.markup(page));</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-components-load" text-sm text-success select-text>column 2
+&lt;ui&gt;
+  &lt;column gap="8"&gt;
+    &lt;text&gt;
+      3 notes
+    &lt;/text&gt;
+    &lt;text&gt;
+      stat 4
+    &lt;/text&gt;
+  &lt;/column&gt;
+&lt;/ui&gt;</text>
+    </column>
+  </column>
+  <text text-base>Trama/examples/interfaces/notes.pz es una app completa: trama.window("notes/app.trama"), una página por archivo en notes/pages/ (trama.load) y sus piezas en notes/parts/ui.trama (trama.components).</text>
+  <row bg-primary/15 border-primary rounded-lg p-3 gap-3 h-auto>
+    <column w-auto h-auto><text text-sm text-primary>Nota</text></column>
+    <column h-auto><text text-sm>Si el programa usa trama.window, trama.load o trama.components, todas sus funciones quedan con nombre: una página las puede nombrar (onClick="guardar", &lt;Reloj/&gt;) sin que el código lo sepa. Una página con piezas del programa (&lt;ui.Card&gt;) no se abre sola: se abre desde él.</text></column>
+  </row>
+  <text text-xl text-accent>Varios elementos sin caja y pasar props</text>
+  <text text-base>En un script, &lt;&gt;...&lt;/&gt; devuelve varios elementos sin meterlos en un contenedor, y {...props} pone los campos de un objeto como atributos: function Box(props) { return &lt;column {...props} p-4/&gt;; }. Si props lleva children y la etiqueta no tiene otros, se usan esos.</text>
+  <text text-base>Lo que va después gana: con &lt;button p-4 bg-surface {...props}/&gt; quien lo usa cambia lo que quiera (&lt;Action p-1 bg-danger/&gt;), también si el componente escribe atributos (padding="16"); los class se suman. Con {...props} al principio manda el componente.</text>
+</ui>

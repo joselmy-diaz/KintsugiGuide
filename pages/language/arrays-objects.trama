@@ -1,0 +1,143 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Arreglos y objetos</text>
+  <text text-lg text-muted>Se cambian en su sitio y se pasan por referencia.</text>
+  <text text-xl text-accent>Arreglos</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-arrays-basic" text-sm select-text>var a = [10, 20, 30];
+a[1] = 99;          // cambia el arreglo en su sitio
+a[3] = 40;          // un índice igual a la longitud añade al final
+a = a + [50];       // + une arreglos (crea uno nuevo)
+a.push(60);
+console.log(a, a.length);
+
+var m = [[1, 2], [3, 4]];
+m[1][0] = 9;
+console.log(m);</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-arrays-basic" text-sm text-success select-text>[10, 99, 30, 40, 50, 60] 6
+[[1, 2], [9, 4]]</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Objetos</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-objects-basic" text-sm select-text>var p = {name: "Ana", sub: {x: 1}};
+p.age = 30;         // añade el campo
+p.sub.x += 5;
+console.log(p);
+console.log(p["name"], p.nothing == null);</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-objects-basic" text-sm text-success select-text>{age: 30, name: Ana, sub: {x: 6}}
+Ana true</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Por referencia</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-arrays-reference" text-sm select-text>var a = [1, 2, 3];
+var b = a;
+b[0] = 0;
+function clear(list) { list.pop(); }
+clear(a);
+console.log(a, "año".length);</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-arrays-reference" text-sm text-success select-text>[0, 2] 3</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Una función puede cambiar el arreglo que recibe. s.length es la longitud de un texto en caracteres.</text>
+  <column gap-2 h-auto>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Un objeto con su propio campo length lo conserva.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Los índices de texto ("ab"[1]) no existen todavía: recorre con for (c in text) o usa slice.</text></column>
+    </row>
+  </column>
+  <text text-xl text-accent>Recorrer</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-arrays-loop" text-sm select-text>var p = {a: 1, b: 2};
+for (key in p) { console.log(key, p[key]); }
+["x", "y"].forEach((v, i) =&gt; console.log(i, v));</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-arrays-loop" text-sm text-success select-text>a 1
+b 2
+0 x
+1 y</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Copiar y unir con ...</text>
+  <text text-base>...x mete los elementos de un arreglo en otro, o los campos de un objeto en otro (gana el último). {a, b} es {a: a, b: b}, y puede quedar una coma al final.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-arrays-spread" text-sm select-text>var task = {title: "Docs", done: false};
+var done = {...task, done: true};
+console.log(task, done);
+console.log([0, ...[1, 2], 3]);
+var title = "x", size = 2;
+console.log({title, size,});</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-arrays-spread" text-sm text-success select-text>{done: false, title: Docs} {done: true, title: Docs}
+[0, 1, 2, 3]
+{size: 2, title: x}</text>
+    </column>
+  </column>
+  <text text-base>En una llamada, ...x pasa cada elemento como un argumento. Vale con funciones, métodos y funciones nativas, y se puede mezclar con argumentos normales.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-arrays-spread-call" text-sm select-text>function area(w, h) { return w * h; }
+var size = [3, 4];
+console.log(area(...size), math.max(1, ...size));
+var all = [0];
+all.push(...size, 5);
+console.log(all);</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-arrays-spread-call" text-sm text-success select-text>12 4
+[0, 3, 4, 5]</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Sacar varios valores</text>
+  <text text-base>var {a, b} = objeto y var [a, b] = arreglo declaran varias variables: con otro nombre (a: x), con un valor si falta (= 1) o con el resto (...rest).</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-arrays-destructure" text-sm select-text>var {title, size: px, color = "red"} = {title: "Docs", size: 12};
+var [first, second, ...rest] = [1, 2, 3, 4];
+console.log(title, px, color);
+console.log(first, second, rest);</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-arrays-destructure" text-sm text-success select-text>Docs 12 red
+1 2 [3, 4]</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Claves y valores</text>
+  <text text-base>keys() y values() de un objeto; flat() de un arreglo de arreglos. Si el objeto tiene un campo con ese nombre, gana el campo.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-arrays-new-methods" text-sm select-text>var ages = {ana: 30, bob: 25};
+console.log(ages.keys().length, ages.values());
+console.log([[1, 2], [3]].flat(), "7".padStart(3, "0"), "ab".padEnd(4, "."));</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-arrays-new-methods" text-sm text-success select-text>2 [30, 25]
+[1, 2, 3] 007 ab..</text>
+    </column>
+  </column>
+</ui>

@@ -1,0 +1,83 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Bienvenida</text>
+  <text text-lg text-muted>Código, interfaz y sistema, unidos con hilo de oro.</text>
+  <text text-base>Kintsugi es un lenguaje de scripts (archivos .pz) con su propio compilador a bytecode y una máquina virtual escrita en C. Las interfaces se escriben dentro del código con Trama, y un demonio del sistema ejecuta scripts instalados y comparte datos entre programas.</text>
+  <text text-base>El kintsugi japonés repara la cerámica rota uniendo las piezas con oro. Aquí el hilo de oro es Trama: une la lógica, la ventana y los datos que varios programas comparten.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-welcome-tasks" text-sm select-text>var tasks = [
+    {title: "Write the parser", done: true},
+    {title: "Draw the window", done: false},
+    {title: "Install the daemon", done: false}
+];
+
+var pending = tasks.filter(t =&gt; !t.done).map(t =&gt; t.title);
+console.log(pending.length + " pending:", pending.join(", "));</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-welcome-tasks" text-sm text-success select-text>2 pending: Draw the window, Install the daemon</text>
+    </column>
+  </column>
+  <text text-base>Guárdalo como hello.pz y ejecútalo con kintsugictl hello.pz. Debajo de cada ejemplo de esta guía está lo que imprime: una prueba los ejecuta todos y comprueba que la salida es la que se muestra. Edit cambia un ejemplo aquí mismo y Run enseña lo que imprime tu versión y si es lo mismo que la página; los de Trama se vuelven a dibujar mientras escribes.</text>
+  <text text-xl text-accent>Qué hay dentro</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-muted>Pieza</text></column>
+      <column h-auto><text text-sm text-muted>Qué hace</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>El lenguaje .pz</text></column>
+      <column h-auto><text text-sm>Sintaxis parecida a JavaScript: variables, funciones, flechas, closures, arreglos, objetos y métodos como map o filter.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>La VM</text></column>
+      <column h-auto><text text-sm>Ejecuta el bytecode: hilos, waiters asíncronos y plugins (console, fs, ffi, vm, parallel, terminal, trama, karakuri, daemon).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>Trama</text></column>
+      <column h-auto><text text-sm>Interfaces declarativas dentro del script, documentos .trama sueltos y TramaWeb para el navegador.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>El demonio</text></column>
+      <column h-auto><text text-sm>Ejecuta scripts instalados, sirve módulos con datos compartidos y controla los permisos con tokens firmados y polkit.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>kintsugictl</text></column>
+      <column h-auto><text text-sm>El cliente: ejecuta, crea proyectos, cambia el tema, instala y muestra el estado del demonio.</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-xl text-accent>Cómo usar esta guía</text>
+  <column gap-2 h-auto>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Arriba eliges el libro: Kintsugi (el lenguaje, la VM y el sistema) o Trama (las interfaces y sus utilidades de estilo).</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>A la izquierda están los apartados del libro, agrupados por tema (en una ventana estrecha, en el botón Menu). El buscador mira el título y el texto de los dos libros, con o sin acentos; Intro abre el primero.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Abajo, las flechas recorren el libro en orden; también Alt + izquierda y Alt + derecha. Al volver a abrir la guía, sigue donde la dejaste.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Los bloques de código se pueden seleccionar y copiar (arrastra y pulsa Ctrl+C).</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Cada página es un documento .trama de la carpeta pages: también se abre sola con kintsugictl pages/language/welcome.trama. Y kintsugictl main.pz -- neural abre la guía en ese apartado.</text></column>
+    </row>
+  </column>
+  <row bg-primary/15 border-primary rounded-lg p-3 gap-3 h-auto>
+    <column w-auto h-auto><text text-sm text-primary>Nota</text></column>
+    <column h-auto><text text-sm>Todo lo que ve quien usa Kintsugi (órdenes, mensajes, API de los scripts) está en inglés. Los nombres en español de antes siguen valiendo como alias: estado, instalar, !# permiso, demonio.leer...</text></column>
+  </row>
+</ui>

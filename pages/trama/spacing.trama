@@ -1,0 +1,125 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Espaciado</text>
+  <text text-lg text-muted>El relleno interior (padding) y el espacio entre hijos (gap).</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-muted>Utilidad</text></column>
+      <column h-auto><text text-sm text-muted>Atributo</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>p-N</text></column>
+      <column h-auto><text text-sm>padding: N × 4 px (p-4 = 16).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>p-0.5, p-1.5, p-2.5</text></column>
+      <column h-auto><text text-sm>Medios pasos: 2, 6 y 10 px.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>p-px</text></column>
+      <column h-auto><text text-sm>1 px.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>p-[18]</text></column>
+      <column h-auto><text text-sm>Un valor exacto en px.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>px-N, py-N</text></column>
+      <column h-auto><text text-sm>Relleno solo a los lados (izquierda y derecha) o arriba y abajo.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>pt-N, pr-N, pb-N, pl-N</text></column>
+      <column h-auto><text text-sm>Un solo lado: padding-top, padding-right, padding-bottom, padding-left. Ganan a p-N.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>gap-N, gap-[18]</text></column>
+      <column h-auto><text text-sm>gap, con la misma escala.</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-xl text-accent>Por lados</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-spacing-sides" p-6 gap-4 h-auto>
+      <row h-auto gap-3 items-center>
+        <text bg-primary/20 text-primary px-3 py-1 rounded-full>px-3 py-1</text>
+        <button w-auto px-8 py-2 rounded-lg>px-8 py-2</button>
+        <column w-auto h-auto pl-8 pt-2 bg-surface rounded-md><text>pl-8 pt-2</text></column>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-spacing-sides" text-sm select-text>&lt;row h-auto gap-3 items-center&gt;
+  &lt;text bg-primary/20 text-primary px-3 py-1 rounded-full&gt;px-3 py-1&lt;/text&gt;
+  &lt;button w-auto px-8 py-2 rounded-lg&gt;px-8 py-2&lt;/button&gt;
+  &lt;column w-auto h-auto pl-8 pt-2 bg-surface rounded-md&gt;&lt;text&gt;pl-8 pt-2&lt;/text&gt;&lt;/column&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Relleno</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-spacing-padding" p-6 gap-4 h-auto>
+      <row h-auto gap-6 items-end>
+        <column w-auto h-auto gap-1><column w-auto h-auto p-1 bg-primary/20 rounded-md><rect size-10 bg-primary rounded/></column><text text-xs text-muted>p-1</text></column>
+        <column w-auto h-auto gap-1><column w-auto h-auto p-2 bg-primary/20 rounded-md><rect size-10 bg-primary rounded/></column><text text-xs text-muted>p-2</text></column>
+        <column w-auto h-auto gap-1><column w-auto h-auto p-4 bg-primary/20 rounded-md><rect size-10 bg-primary rounded/></column><text text-xs text-muted>p-4</text></column>
+        <column w-auto h-auto gap-1><column w-auto h-auto p-8 bg-primary/20 rounded-md><rect size-10 bg-primary rounded/></column><text text-xs text-muted>p-8</text></column>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-spacing-padding" text-sm select-text>&lt;row h-auto gap-6 items-end&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;column w-auto h-auto p-1 bg-primary/20 rounded-md&gt;&lt;rect size-10 bg-primary rounded/&gt;&lt;/column&gt;&lt;text text-xs text-muted&gt;p-1&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;column w-auto h-auto p-2 bg-primary/20 rounded-md&gt;&lt;rect size-10 bg-primary rounded/&gt;&lt;/column&gt;&lt;text text-xs text-muted&gt;p-2&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;column w-auto h-auto p-4 bg-primary/20 rounded-md&gt;&lt;rect size-10 bg-primary rounded/&gt;&lt;/column&gt;&lt;text text-xs text-muted&gt;p-4&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;column w-auto h-auto p-8 bg-primary/20 rounded-md&gt;&lt;rect size-10 bg-primary rounded/&gt;&lt;/column&gt;&lt;text text-xs text-muted&gt;p-8&lt;/text&gt;&lt;/column&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Espacio entre hijos</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-spacing-gap" p-6 gap-4 h-auto>
+      <column h-auto gap-4>
+        <row h-auto gap-1>
+          <rect size-10 bg-accent rounded/>
+          <rect size-10 bg-accent rounded/>
+          <rect size-10 bg-accent rounded/>
+        </row>
+        <row h-auto gap-4>
+          <rect size-10 bg-accent rounded/>
+          <rect size-10 bg-accent rounded/>
+          <rect size-10 bg-accent rounded/>
+        </row>
+        <row h-auto gap-[40]>
+          <rect size-10 bg-accent rounded/>
+          <rect size-10 bg-accent rounded/>
+          <rect size-10 bg-accent rounded/>
+        </row>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-spacing-gap" text-sm select-text>&lt;column h-auto gap-4&gt;
+  &lt;row h-auto gap-1&gt;
+    &lt;rect size-10 bg-accent rounded/&gt;
+    &lt;rect size-10 bg-accent rounded/&gt;
+    &lt;rect size-10 bg-accent rounded/&gt;
+  &lt;/row&gt;
+  &lt;row h-auto gap-4&gt;
+    &lt;rect size-10 bg-accent rounded/&gt;
+    &lt;rect size-10 bg-accent rounded/&gt;
+    &lt;rect size-10 bg-accent rounded/&gt;
+  &lt;/row&gt;
+  &lt;row h-auto gap-[40]&gt;
+    &lt;rect size-10 bg-accent rounded/&gt;
+    &lt;rect size-10 bg-accent rounded/&gt;
+    &lt;rect size-10 bg-accent rounded/&gt;
+  &lt;/row&gt;
+&lt;/column&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>gap-1 (4 px), gap-4 (16 px) y gap-[40].</text>
+  <text text-base>No hay márgenes: el espacio entre elementos es el gap de su contenedor, y un spacer con w-full o h-full empuja lo que sigue al final.</text>
+</ui>

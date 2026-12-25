@@ -1,0 +1,99 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Arrastrar y soltar</text>
+  <text text-lg text-muted>Coger algo con el ratón, llevarlo y soltarlo en otro sitio: listas que se reordenan, tableros, papeleras.</text>
+
+  <text text-xl text-accent>Las tres piezas</text>
+  <grid grid-cols-3 h-auto gap-3>
+    <column border rounded-xl p-4 gap-1 h-auto>
+      <text text-lg text-accent>Lo que se coge</text>
+      <text text-sm select-text>draggable drag-data="..."</text>
+      <text text-xs text-muted>drag-data es lo que llega al soltarlo (sin ella, su id). drag-type dice qué es.</text>
+    </column>
+    <column border rounded-xl p-4 gap-1 h-auto>
+      <text text-lg text-accent>Dónde se suelta</text>
+      <text text-sm select-text>ondrop={...}</text>
+      <text text-xs text-muted>También ondragenter y ondragleave. drop-accept="card" admite solo esos tipos.</text>
+    </column>
+    <column border rounded-xl p-4 gap-1 h-auto>
+      <text text-lg text-accent>Cómo se ve</text>
+      <text text-sm select-text>dragging: drop:</text>
+      <text text-xs text-muted>dragging: mientras se lleva; drop: en la zona de debajo.</text>
+    </column>
+  </grid>
+  <text text-base>Lo cogido se levanta cuando el ratón se mueve 3 px con el botón pulsado: va pegado al puntero (por donde se cogió), encima de todo, también fuera de un scroll. Su sitio en el layout se queda vacío. Al soltarlo, vuelve con un muelle a su sitio, que puede ser otro si el script lo movió mientras tanto. Los botones y campos de dentro no lo cogen; con un drag-handle dentro, solo se coge por ahí.</text>
+
+  <text text-xl text-accent>Los eventos</text>
+  <text text-base>Cada evento recibe un objeto con lo que se lleva: data (su drag-data), source (su id), type (su drag-type), target (el id de la zona), dropped (si se soltó en una zona) y x, y (el ratón).</text>
+  <grid grid-cols-2 h-auto gap-3>
+    <column border rounded-xl p-4 gap-1 h-auto>
+      <text text-sm text-accent>En lo que se coge</text>
+      <text text-xs text-muted>ondragstart al levantarlo; ondragend al soltarlo (dropped dice si cayó en una zona).</text>
+    </column>
+    <column border rounded-xl p-4 gap-1 h-auto>
+      <text text-sm text-accent>En la zona</text>
+      <text text-xs text-muted>ondragenter al llegar, ondragleave al irse, ondrop al soltar. Los recibe la zona más interior que lo acepta; drop: se ve en todas las de debajo.</text>
+    </column>
+  </grid>
+
+  <text text-xl text-accent>Una lista que se reordena</text>
+  <text text-base>El truco está en ondragenter: al pasar por encima de otra fila, el script mueve la que se lleva a su sitio. Con layout, las demás se apartan con un muelle, y el hueco va siguiendo al ratón.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="result-dnd-sort" p-6 gap-4 h-auto>
+      <column w-64 h-auto gap-2>
+        <row h-auto p-3 rounded-lg bg-surface border><text text-sm>Apples</text></row>
+        <row h-auto p-3 rounded-lg bg-surface border><text text-sm>Bread</text></row>
+        <row h-auto p-3 rounded-lg bg-surface border><text text-sm>Coffee</text></row>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="script-dnd-sort" text-sm select-text>!# import "trama"
+var items = ["Apples", "Bread", "Coffee"];
+
+// Pone `from` en el sitio de `to`.
+function move(from, to) {
+    var i = items.indexOf(from);
+    var j = items.indexOf(to);
+    if (i &lt; 0 || j &lt; 0 || i == j) { return; }
+    var rest = items.filter((x) =&gt; x != from);
+    items = rest.slice(0, j).concat([from]).concat(rest.slice(j));
+}
+
+function App() {
+    return &lt;column w-64 p-6 gap-2&gt;
+        {items.map((item) =&gt; &lt;row id={item} h-auto p-3 rounded-lg bg-surface border
+                                  draggable ondragenter={(e) =&gt; move(e.data, item)}
+                                  layout ease-snappy dragging:scale-105 dragging:shadow-xl transition&gt;
+            &lt;text text-sm&gt;{item}&lt;/text&gt;
+        &lt;/row&gt;)}
+    &lt;/column&gt;;
+}
+
+trama.window(App, {width: 360, height: 260});</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Cada fila lleva un id: así se reconoce la misma aunque cambie de sitio (y también si pasa a otra lista). Sin drag-data, lo que llega es ese id.</text>
+
+  <text text-xl text-accent>Zonas</text>
+  <text text-base>Una zona es cualquier elemento con ondrop, ondragenter u ondragleave, o con drop-zone (una zona sin eventos: solo se ve). drop: le da un estilo mientras lo arrastrado está encima, como hover:; drop-accept filtra por drag-type.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-dnd-zone" p-6 gap-4 h-auto>
+      <row h-auto gap-4 items-center>
+        <rect size-12 rounded-lg bg-primary draggable drag-type="file" dragging:scale-110 transition-transform/>
+        <column w-48 h-24 rounded-xl border border-muted/40 center drop-zone drop-accept="file"
+                drop:bg-success/20 drop:border-success transition-colors>
+          <text text-sm text-muted>Drop here</text>
+        </column>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-dnd-zone" text-sm select-text>&lt;row h-auto gap-4 items-center&gt;
+  &lt;rect size-12 rounded-lg bg-primary draggable drag-type="file" dragging:scale-110 transition-transform/&gt;
+  &lt;column w-48 h-24 rounded-xl border border-muted/40 center drop-zone drop-accept="file"
+          drop:bg-success/20 drop:border-success transition-colors&gt;
+    &lt;text text-sm text-muted&gt;Drop here&lt;/text&gt;
+  &lt;/column&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Un tablero completo, con columnas, papelera y tarjetas que se reordenan: Trama/examples/interfaces/kanban.pz.</text>
+</ui>

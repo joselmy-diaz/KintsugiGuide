@@ -1,0 +1,102 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Archivos de redes (neural/onnx)</text>
+  <text text-lg text-muted>Guardar y abrir redes en ONNX, el formato que entienden los demás programas.</text>
+  <text text-base>ONNX (.onnx) es el formato común de las redes neuronales: lo usan PyTorch, TensorFlow y onnxruntime, y netron.app dibuja la red si le arrastras el archivo. El módulo está escrito en Kintsugi y trabaja con las redes de neural.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-onnx-save" text-sm select-text>!# import "neural" in neural
+!# import "neural/onnx" in onnx
+!# import "fs"
+var net = neural.create([2, 3, 1], {inputs: ["left", "right"], outputs: ["turn"]});
+neural.set_code(net, 1, 0, "max(sum, 0) * 2");
+console.log(onnx.save(net, "guide-brain.onnx"));
+
+var other = onnx.load("guide-brain.onnx");
+console.log(other.sizes, other.inputs, other.outputs);
+console.log(other.code[1][0]);
+var a = neural.run(net, [0.5, -1])[0];
+var b = neural.run(other, [0.5, -1])[0];
+console.log(math.abs(a - b) &lt; 0.00001);
+fs.remove("guide-brain.onnx");</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-onnx-save" text-sm text-success select-text>true
+[2, 3, 1] [left, right] [turn]
+max(sum, 0) * 2
+true</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Los pesos se guardan con 32 bits, como es costumbre: cambian a partir de la séptima cifra. Una ruta relativa es desde la carpeta del script.</text>
+  <text text-xl text-accent>El código de las neuronas también viaja</text>
+  <text text-base>Al guardar, la fórmula de cada neurona se traduce a operaciones de ONNX, así que el archivo da lo mismo en cualquier programa. Además va escrita en los metadatos, para que puedas seguir cambiándola al abrirlo aquí. Una diferencia: donde Kintsugi da 0 (dividir entre 0, la raíz de un negativo), otros programas dan infinito o «no es un número».</text>
+  <text text-xl text-accent>Cuando no se puede abrir</text>
+  <text text-base>load devuelve null y onnx.error() dice el motivo. Un archivo dañado nunca para el programa.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-onnx-error" text-sm select-text>!# import "neural/onnx" in onnx
+console.log(onnx.load("missing.onnx") == null, onnx.error());
+console.log(onnx.decode([1, 2, 3]) == null, onnx.error());</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-onnx-error" text-sm text-success select-text>true could not read missing.onnx
+true it is not an ONNX file, or it is damaged</text>
+    </column>
+  </column>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-muted>Se abren</text></column>
+      <column h-auto><text text-sm text-muted>Detalle</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>Capas</text></column>
+      <column h-auto><text text-sm>Una detrás de otra: Gemm, o MatMul y Add.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>Funciones</text></column>
+      <column h-auto><text text-sm>Relu, LeakyRelu, Sigmoid, Tanh, Softsign, Softplus, Identity, Sin, Cos, Abs, Exp y Neg.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>Pesos</text></column>
+      <column h-auto><text text-sm>De 32 o 64 bits, dentro del archivo.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>No se abren</text></column>
+      <column h-auto><text text-sm>Redes con ramas, de imágenes (Conv), de texto o con Softmax, ni las que llevan los pesos en otro archivo.</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-xl text-accent>Todo lo que da</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-muted>Función</text></column>
+      <column h-auto><text text-sm text-muted>Hace</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>save(net, ruta)</text></column>
+      <column h-auto><text text-sm>Guarda la red; true si pudo.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>load(ruta)</text></column>
+      <column h-auto><text text-sm>La red de un archivo, o null.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>error()</text></column>
+      <column h-auto><text text-sm>El motivo del último fallo, o null.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>encode(net), decode(bytes)</text></column>
+      <column h-auto><text text-sm>Lo mismo sin archivo: la lista de bytes (0 a 255). Con fs.read_bytes y fs.write_bytes se leen y escriben.</text></column>
+    </row>
+    <separator/>
+  </column>
+</ui>

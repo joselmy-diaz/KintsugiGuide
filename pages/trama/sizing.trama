@@ -1,0 +1,115 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Tamaño</text>
+  <text text-lg text-muted>Ancho y alto: un número, todo el espacio o lo que ocupe el contenido.</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-muted>Utilidad</text></column>
+      <column h-auto><text text-sm text-muted>Atributo</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>w-N, h-N</text></column>
+      <column h-auto><text text-sm>width, height: N × 4 px (w-64 = 256).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>size-N</text></column>
+      <column h-auto><text text-sm>width y height a la vez.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>w-full, h-full (o screen)</text></column>
+      <column h-auto><text text-sm>fill: todo el espacio que deja el contenedor.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>w-auto, h-auto (o fit)</text></column>
+      <column h-auto><text text-sm>auto: lo que ocupe el contenido.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>w-[300]</text></column>
+      <column h-auto><text text-sm>Un valor exacto en px.</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-xl text-accent>Ancho</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-sizing-width" p-6 gap-4 h-auto>
+      <column h-auto gap-2>
+        <row w-16 h-8 bg-primary rounded-md center><text text-xs>w-16</text></row>
+        <row w-32 h-8 bg-primary rounded-md center><text text-xs>w-32</text></row>
+        <row w-64 h-8 bg-primary rounded-md center><text text-xs>w-64</text></row>
+        <row w-full h-8 bg-primary rounded-md center><text text-xs>w-full</text></row>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-sizing-width" text-sm select-text>&lt;column h-auto gap-2&gt;
+  &lt;row w-16 h-8 bg-primary rounded-md center&gt;&lt;text text-xs&gt;w-16&lt;/text&gt;&lt;/row&gt;
+  &lt;row w-32 h-8 bg-primary rounded-md center&gt;&lt;text text-xs&gt;w-32&lt;/text&gt;&lt;/row&gt;
+  &lt;row w-64 h-8 bg-primary rounded-md center&gt;&lt;text text-xs&gt;w-64&lt;/text&gt;&lt;/row&gt;
+  &lt;row w-full h-8 bg-primary rounded-md center&gt;&lt;text text-xs&gt;w-full&lt;/text&gt;&lt;/row&gt;
+&lt;/column&gt;</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Ancho y alto a la vez</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-sizing-size" p-6 gap-4 h-auto>
+      <row h-auto gap-4 items-end>
+        <rect size-6 bg-accent rounded/>
+        <rect size-10 bg-accent rounded/>
+        <rect size-16 bg-accent rounded-lg/>
+        <rect size-24 bg-accent rounded-xl/>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-sizing-size" text-sm select-text>&lt;row h-auto gap-4 items-end&gt;
+  &lt;rect size-6 bg-accent rounded/&gt;
+  &lt;rect size-10 bg-accent rounded/&gt;
+  &lt;rect size-16 bg-accent rounded-lg/&gt;
+  &lt;rect size-24 bg-accent rounded-xl/&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>rect, image y video solo aceptan números (no full ni auto).</text>
+  <text text-xl text-accent>Ajustarse al contenido</text>
+  <text text-base>Un contenedor sin tamaño ocupa todo el sitio que le dejan. Para una tarjeta, h-auto (y w-auto) lo ajustan a lo que tiene dentro.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-sizing-auto" p-6 gap-4 h-auto>
+      <row h-auto gap-4>
+        <column w-auto h-auto p-4 gap-1 bg-surface border rounded-lg>
+          <text>w-auto h-auto</text>
+          <text text-sm text-muted>as big as its content</text>
+        </column>
+        <column w-full h-auto p-4 bg-surface border rounded-lg>
+          <text>w-full: the rest of the row</text>
+        </column>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-sizing-auto" text-sm select-text>&lt;row h-auto gap-4&gt;
+  &lt;column w-auto h-auto p-4 gap-1 bg-surface border rounded-lg&gt;
+    &lt;text&gt;w-auto h-auto&lt;/text&gt;
+    &lt;text text-sm text-muted&gt;as big as its content&lt;/text&gt;
+  &lt;/column&gt;
+  &lt;column w-full h-auto p-4 bg-surface border rounded-lg&gt;
+    &lt;text&gt;w-full: the rest of the row&lt;/text&gt;
+  &lt;/column&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Topes: min y max</text>
+  <text text-base>min-w-N, max-w-N, min-h-N y max-h-N limitan lo que crece. max-w también tiene nombres: xs (320 px), sm (384), md (448), lg (512), xl (576), 2xl (672) … 7xl (1280) y none.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-sizing-limits" p-6 gap-4 h-auto>
+      <column h-auto max-w-xs p-4 bg-surface border rounded-lg>
+        <text>max-w-xs: it grows with the window, up to 320 px</text>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-sizing-limits" text-sm select-text>&lt;column h-auto max-w-xs p-4 bg-surface border rounded-lg&gt;
+  &lt;text&gt;max-w-xs: it grows with the window, up to 320 px&lt;/text&gt;
+&lt;/column&gt;</text>
+    </column>
+  </column>
+</ui>

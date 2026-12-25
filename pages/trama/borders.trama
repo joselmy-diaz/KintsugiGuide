@@ -1,0 +1,160 @@
+<ui gap-4 h-auto>
+  <context a="" b="" c=""/>
+  <text text-3xl>Bordes</text>
+  <text text-lg text-muted>Bordes que siguen las esquinas redondeadas, de 1 px o del grosor que digas. Cualquier etiqueta los lleva, también &lt;text&gt;, &lt;input&gt; e &lt;image&gt;.</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-muted>Utilidad</text></column>
+      <column h-auto><text text-sm text-muted>Atributo</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>border</text></column>
+      <column h-auto><text text-sm>border="border": el color de borde del tema.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>border-COLOR</text></column>
+      <column h-auto><text text-sm>Un borde de ese color: border-primary, border-[#ff8800].</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>rounded</text></column>
+      <column h-auto><text text-sm>radius 4.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>rounded-none, sm, md, lg, xl, 2xl, 3xl</text></column>
+      <column h-auto><text text-sm>radius 0, 2, 6, 8, 12, 16, 24.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>rounded-full, rounded-[10]</text></column>
+      <column h-auto><text text-sm>Del todo redondo, o un valor exacto.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>border-0, border-2, border-4, border-8</text></column>
+      <column h-auto><text text-sm>border-width: el grosor en px. Con solo el grosor, el color es el del tema.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>border-[3px], border-none</text></column>
+      <column h-auto><text text-sm>Un grosor exacto; border-none es border-0: quita el borde (también el de un &lt;input&gt;).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>border-2 (en separator)</text></column>
+      <column h-auto><text text-sm>El grosor de la línea.</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-xl text-accent>Bordes</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-borders-color" p-6 gap-4 h-auto>
+      <row h-auto gap-3>
+        <column w-auto h-auto p-4 border rounded-lg><text>border</text></column>
+        <column w-auto h-auto p-4 border-primary rounded-lg><text>border-primary</text></column>
+        <column w-auto h-auto p-4 border-danger bg-danger/10 rounded-lg><text>border-danger</text></column>
+        <column w-auto h-auto p-4 border-[#22d3ee] rounded-full><text>rounded-full</text></column>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-borders-color" text-sm select-text>&lt;row h-auto gap-3&gt;
+  &lt;column w-auto h-auto p-4 border rounded-lg&gt;&lt;text&gt;border&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto p-4 border-primary rounded-lg&gt;&lt;text&gt;border-primary&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto p-4 border-danger bg-danger/10 rounded-lg&gt;&lt;text&gt;border-danger&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto p-4 border-[#22d3ee] rounded-full&gt;&lt;text&gt;rounded-full&lt;/text&gt;&lt;/column&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Grosor</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-borders-width" p-6 gap-4 h-auto>
+      <row h-auto gap-3>
+        <column w-auto h-auto p-4 border rounded-lg><text>border</text></column>
+        <column w-auto h-auto p-4 border-2 border-primary rounded-lg><text>border-2</text></column>
+        <column w-auto h-auto p-4 border-4 border-success rounded-xl><text>border-4</text></column>
+        <text border-2 border-accent px-2 py-1 rounded-full>en un texto</text>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-borders-width" text-sm select-text>&lt;row h-auto gap-3&gt;
+  &lt;column w-auto h-auto p-4 border rounded-lg&gt;&lt;text&gt;border&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto p-4 border-2 border-primary rounded-lg&gt;&lt;text&gt;border-2&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto p-4 border-4 border-success rounded-xl&gt;&lt;text&gt;border-4&lt;/text&gt;&lt;/column&gt;
+  &lt;text border-2 border-accent px-2 py-1 rounded-full&gt;en un texto&lt;/text&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Campos sin borde</text>
+  <text text-base>Un &lt;input&gt; o &lt;textarea&gt; lleva el borde del tema, y con el foco uno de 2 px del color input_border_focused. border-0 lo quita siempre, también con el foco; focus:border-* cambia solo el del foco (Estados).</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-borders-input" p-6 gap-4 h-auto>
+      <column h-auto gap-3>
+        <input bind="a" placeholder="Por defecto" w-64/>
+        <input bind="b" placeholder="Sin borde (tampoco con el foco)" w-64 border-0/>
+        <input bind="c" placeholder="Solo una línea abajo al escribir" w-64 border-0 bg-transparent rounded-none focus:border-2 focus:border-primary/>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-borders-input" text-sm select-text>&lt;column h-auto gap-3&gt;
+  &lt;input bind="a" placeholder="Por defecto" w-64/&gt;
+  &lt;input bind="b" placeholder="Sin borde (tampoco con el foco)" w-64 border-0/&gt;
+  &lt;input bind="c" placeholder="Solo una línea abajo al escribir" w-64 border-0 bg-transparent rounded-none focus:border-2 focus:border-primary/&gt;
+&lt;/column&gt;</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Esquinas</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-borders-radius" p-6 gap-4 h-auto>
+      <row h-auto gap-4>
+        <column w-auto h-auto gap-1><rect size-16 bg-primary rounded-none/><text text-xs text-muted>rounded-none</text></column>
+        <column w-auto h-auto gap-1><rect size-16 bg-primary rounded-sm/><text text-xs text-muted>rounded-sm</text></column>
+        <column w-auto h-auto gap-1><rect size-16 bg-primary rounded/><text text-xs text-muted>rounded</text></column>
+        <column w-auto h-auto gap-1><rect size-16 bg-primary rounded-lg/><text text-xs text-muted>rounded-lg</text></column>
+        <column w-auto h-auto gap-1><rect size-16 bg-primary rounded-2xl/><text text-xs text-muted>rounded-2xl</text></column>
+        <column w-auto h-auto gap-1><rect size-16 bg-primary rounded-full/><text text-xs text-muted>rounded-full</text></column>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-borders-radius" text-sm select-text>&lt;row h-auto gap-4&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;rect size-16 bg-primary rounded-none/&gt;&lt;text text-xs text-muted&gt;rounded-none&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;rect size-16 bg-primary rounded-sm/&gt;&lt;text text-xs text-muted&gt;rounded-sm&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;rect size-16 bg-primary rounded/&gt;&lt;text text-xs text-muted&gt;rounded&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;rect size-16 bg-primary rounded-lg/&gt;&lt;text text-xs text-muted&gt;rounded-lg&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;rect size-16 bg-primary rounded-2xl/&gt;&lt;text text-xs text-muted&gt;rounded-2xl&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;rect size-16 bg-primary rounded-full/&gt;&lt;text text-xs text-muted&gt;rounded-full&lt;/text&gt;&lt;/column&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Líneas</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-borders-separator" p-6 gap-4 h-auto>
+      <column h-auto gap-3>
+        <separator/>
+        <separator border-2 bg-primary/>
+        <row h-12 gap-3 items-center>
+          <text>A</text>
+          <separator vertical/>
+          <text>B</text>
+          <separator vertical border-4 bg-accent/>
+          <text>C</text>
+        </row>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-borders-separator" text-sm select-text>&lt;column h-auto gap-3&gt;
+  &lt;separator/&gt;
+  &lt;separator border-2 bg-primary/&gt;
+  &lt;row h-12 gap-3 items-center&gt;
+    &lt;text&gt;A&lt;/text&gt;
+    &lt;separator vertical/&gt;
+    &lt;text&gt;B&lt;/text&gt;
+    &lt;separator vertical border-4 bg-accent/&gt;
+    &lt;text&gt;C&lt;/text&gt;
+  &lt;/row&gt;
+&lt;/column&gt;</text>
+    </column>
+  </column>
+</ui>

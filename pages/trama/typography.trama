@@ -1,0 +1,108 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Tipografía</text>
+  <text text-lg text-muted>Tamaño, color, subrayado y texto seleccionable.</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-muted>Utilidad</text></column>
+      <column h-auto><text text-sm text-muted>Atributo</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>text-xs, sm, base, lg, xl</text></column>
+      <column h-auto><text text-sm>size: 12, 14, 16, 18, 20.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>text-2xl ... text-9xl</text></column>
+      <column h-auto><text text-sm>size: 24, 30, 36, 48, 60, 72, 96, 128.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>text-[20]</text></column>
+      <column h-auto><text text-sm>Un tamaño exacto.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>text-COLOR</text></column>
+      <column h-auto><text text-sm>color (ver Colores).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>underline</text></column>
+      <column h-auto><text text-sm>underline="true".</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>select-text</text></column>
+      <column h-auto><text text-sm>selectable="true": se puede seleccionar y copiar (Ctrl+A, Ctrl+C).</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-xl text-accent>Tamaños</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-typography-sizes" p-6 gap-4 h-auto>
+      <column h-auto gap-2>
+        <text text-xs>text-xs: The quick brown fox</text>
+        <text text-sm>text-sm: The quick brown fox</text>
+        <text text-base>text-base: The quick brown fox</text>
+        <text text-lg>text-lg: The quick brown fox</text>
+        <text text-xl>text-xl: The quick brown fox</text>
+        <text text-2xl>text-2xl: The quick brown fox</text>
+        <text text-3xl>text-3xl: The quick brown fox</text>
+        <text text-4xl>text-4xl: The quick brown fox</text>
+        <text text-5xl>text-5xl: The quick brown fox</text>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-typography-sizes" text-sm select-text>&lt;column h-auto gap-2&gt;
+  &lt;text text-xs&gt;text-xs: The quick brown fox&lt;/text&gt;
+  &lt;text text-sm&gt;text-sm: The quick brown fox&lt;/text&gt;
+  &lt;text text-base&gt;text-base: The quick brown fox&lt;/text&gt;
+  &lt;text text-lg&gt;text-lg: The quick brown fox&lt;/text&gt;
+  &lt;text text-xl&gt;text-xl: The quick brown fox&lt;/text&gt;
+  &lt;text text-2xl&gt;text-2xl: The quick brown fox&lt;/text&gt;
+  &lt;text text-3xl&gt;text-3xl: The quick brown fox&lt;/text&gt;
+  &lt;text text-4xl&gt;text-4xl: The quick brown fox&lt;/text&gt;
+  &lt;text text-5xl&gt;text-5xl: The quick brown fox&lt;/text&gt;
+&lt;/column&gt;</text>
+    </column>
+  </column>
+  <text text-base>Sin tamaño, un texto usa el del tema (text_size) y un botón el suyo (button_text_size).</text>
+  <text text-xl text-accent>Subrayado y selección</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-typography-decoration" p-6 gap-4 h-auto>
+      <column h-auto gap-2>
+        <text underline>An underlined text</text>
+        <text select-text>Drag over this text and press Ctrl+C</text>
+        <text text-xl text-accent underline select-text>All together</text>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-typography-decoration" text-sm select-text>&lt;column h-auto gap-2&gt;
+  &lt;text underline&gt;An underlined text&lt;/text&gt;
+  &lt;text select-text&gt;Drag over this text and press Ctrl+C&lt;/text&gt;
+  &lt;text text-xl text-accent underline select-text&gt;All together&lt;/text&gt;
+&lt;/column&gt;</text>
+    </column>
+  </column>
+  <text text-base>Los textos largos se parten en líneas para caber en su contenedor, y los saltos de línea de un .trama se respetan.</text>
+  <text text-xl text-accent>Negrita y monoespaciada</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-typography-bold" p-6 gap-4 h-auto>
+      <column h-auto gap-2>
+        <text font-bold>font-bold</text>
+        <text font-mono>font-mono</text>
+        <text font-mono font-bold>font-mono font-bold</text>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-typography-bold" text-sm select-text>&lt;column h-auto gap-2&gt;
+  &lt;text font-bold&gt;font-bold&lt;/text&gt;
+  &lt;text font-mono&gt;font-mono&lt;/text&gt;
+  &lt;text font-mono font-bold&gt;font-mono font-bold&lt;/text&gt;
+&lt;/column&gt;</text>
+    </column>
+  </column>
+  <text text-base>La negrita es el archivo que está junto a la fuente (Sans-Bold.ttf), font_bold en el tema o TRAMA_FONT_BOLD; si no hay, se engorda la normal.</text>
+  <text text-base>Los iconos que la fuente no tiene (los de Nerd Fonts, las flechas de powerline...) se buscan en otras instaladas: basta con tener una Nerd Font de símbolos o kitty, que trae la suya. Para usar otra, font_icons en el tema o TRAMA_FONT_ICONS con la ruta del archivo. Los emojis en color todavía no se dibujan.</text>
+</ui>

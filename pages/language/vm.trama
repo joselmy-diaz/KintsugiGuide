@@ -1,0 +1,156 @@
+<ui gap-4 h-auto>
+  <text text-3xl>La VM y los waiters</text>
+  <text text-lg text-muted>Información de la máquina virtual y tareas que esperan sin bloquear.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-vm-info" text-sm select-text>!# import "vm"
+console.log(vm.version());
+var info = vm.info();
+console.log(info.in_daemon, vm.has("console.log"), vm.has("nothing.here"));
+var fs_functions = vm.functions("fs").map(f =&gt; f.name);
+console.log(fs_functions.includes("read"), fs_functions.includes("write"));
+var s = vm.state();
+console.log(s.call_depth_max, s.pending_waiters);</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-vm-info" text-sm text-success select-text>1.0.0
+false true false
+true true
+256 0</text>
+    </column>
+  </column>
+  <text text-sm text-muted>vm.info() da {version, api_version, value_model, platform, plugins_dir, in_daemon, jit} (jit: "off", "on" o "always"; ver KINTSUGI_JIT); vm.modules() la lista [{name, plugin, functions}] y vm.functions("fs") las funciones de un plugin [{name, description, args}].</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-muted>vm.state()</text></column>
+      <column h-auto><text text-sm text-muted>Qué da</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>stack_depth, stack_capacity</text></column>
+      <column h-auto><text text-sm>La pila de esta VM.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>call_depth, call_depth_max</text></column>
+      <column h-auto><text text-sm>Las llamadas anidadas y el límite (256).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>pending_waiters</text></column>
+      <column h-auto><text text-sm>Waiters de esta VM que aún no terminan.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>scheduled, instructions, cpu_ms</text></column>
+      <column h-auto><text text-sm>Si está en el scheduler (en el demonio) y lo que lleva ejecutado.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>vm_tasks, workers</text></column>
+      <column h-auto><text text-sm>VMs en el scheduler y sus hilos.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>memory_kb</text></column>
+      <column h-auto><text text-sm>La memoria residente del proceso.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>jit_loops</text></column>
+      <column h-auto><text text-sm>Bucles de este programa que ya van en código máquina (JIT).</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-xl text-accent>Esperas (waiters) y await</text>
+  <text text-base>Una espera es una tarea que termina más tarde (un plazo, leer un archivo). La revisa un servicio de esperas que comparten todas las VMs del proceso y que duerme hasta que algo pasa: esperar no gasta CPU. await da su resultado cuando termina.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-vm-waiters" text-sm select-text>var w = wait(0.05);         // termina en 50 ms
+console.log(check(w));      // "pending", "done" o "cancelled"
+var seconds = await w;
+console.log(check(w), seconds);
+
+var long = wait(10);
+console.log(cancel(long), check(long), await long);
+var slow = wait(5);
+await wait(0.01);                       // con plazo: esperar menos y mirar
+console.log("timed out:", check(slow) == "pending");</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-vm-waiters" text-sm text-success select-text>pending
+done 0.05
+true cancelled 
+timed out: true</text>
+    </column>
+  </column>
+  <text text-base>open_file(ruta) lee un archivo como espera: var text = await open_file("data.txt").</text>
+  <text text-base>En el demonio, un script que hace await suelta su hilo (su estado pasa a waiting) y sigue donde estaba cuando la espera termina; daemon.wait(key) espera igual, pero da el valor sin await. En una ventana de Trama, un evento con await no la congela. Al terminar un script, las esperas que nadie leyó se cancelan.</text>
+  <text text-sm text-muted>Los plugins en C crean sus propias esperas con un plazo o un descriptor (docs/waiters.md).</text>
+  <text text-xl text-accent>Ejecutar otro código: vm.run</text>
+  <text text-base>vm.run(código, opciones) ejecuta código de Kintsugi en otro proceso (kintsugictl con un archivo temporal) y devuelve una espera con {ok, output, code, timed_out}: output junta lo que imprime y sus errores. Un error o un bucle sin fin no tumban al que lo ejecuta, y una ventana sigue respondiendo mientras tanto (await dentro de un onClick). Con {file: "otro.pz"} ejecuta ese archivo en su sitio, en vez del código.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-vm-run" text-sm select-text>!# import "vm"
+var r = await vm.run("console.log(6 * 7);");
+console.log(r.ok, r.output.trim());
+var broken = await vm.run("let = ;");
+console.log(broken.ok, broken.code);
+var slow = await vm.run("while (true) { }", {timeout: 1});
+console.log(slow.ok, slow.timed_out);</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-vm-run" text-sm text-success select-text>true 42
+false 1
+false true</text>
+    </column>
+  </column>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-40 h-auto><text text-sm text-muted>Opción</text></column>
+      <column h-auto><text text-sm text-muted>Qué hace</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-40 h-auto><text text-sm text-accent select-text>timeout</text></column>
+      <column h-auto><text text-sm>Segundos que puede durar (10); al pasar, el proceso se termina. cancel(w) también lo termina.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-40 h-auto><text text-sm text-accent select-text>window</text></column>
+      <column h-auto><text text-sm>false: Trama se abre sin pantalla y se cierra a los dos fotogramas; true: su ventana de verdad.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-40 h-auto><text text-sm text-accent select-text>dir</text></column>
+      <column h-auto><text text-sm>Carpeta del archivo temporal, relativa al script, para que sus rutas ./ valgan (por defecto la temporal del sistema).</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-sm text-muted>Usa KINTSUGI_CLI si está definida; si no, el propio kintsugictl. No vale en el demonio. Es lo que usa el panel Try it de esta guía.</text>
+  <text text-base>Si el script tiene permisos del demonio (!# permission, !# connect), el código de vm.run los hereda sin volver a preguntar: solo lo que el padre ya tiene, y solo mientras siga vivo. Lo que pida de más se pregunta como siempre.</text>
+  <text text-xl text-accent>Memoria raíz: vm.memory</text>
+  <text text-base>root es la memoria que comparten todas las VMs del proceso: las variables globales de cada VM (con su nombre) y los módulos de los plugins. vm.memory() la lista como [{name, type}], vm.memory("nombre") da ese valor y vm.memory_set("nombre", valor) pone uno nuevo. Es la memoria del propio proceso, así que no pide permiso.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-vm-memory" text-sm select-text>!# import "vm"
+var points = 3;
+var mine = vm.memory().filter(e =&gt; e.type == "object" &amp;&amp; vm.memory(e.name).points == 3);
+console.log(mine.length);
+vm.memory_set("note", {from: "guide"});
+console.log(vm.memory("note").from, vm.memory("nothing") == null);</text>
+    </column>
+    <separator/>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-vm-memory" text-sm text-success select-text>1
+guide true</text>
+    </column>
+  </column>
+  <text text-sm text-muted>vm.memory("nombre") da el mismo objeto, no una copia. En un script instalado no vale: la memoria de los scripts del demonio se ve con daemon.memory, que pide la contraseña de administrador.</text>
+  <text text-xl text-accent>Plugins</text>
+  <text text-base>Los plugins son bibliotecas .so en plugins/ con funciones kfn_. Al arrancar solo se leen sus nombres; cada uno se abre la primera vez que el script usa su nombre. KINTSUGI_PLUGINS=eager los abre todos al empezar. La guía para escribir uno está en docs/vm/PLUGIN_AUTOLOAD_GUIDE.md.</text>
+</ui>

@@ -1,0 +1,157 @@
+// Los ejemplos de una página: leerlos, editarlos y ejecutarlos.
+//   - código de Kintsugi (code-X + output-X): Run lo ejecuta (vm.run) y la
+//     salida queda en el sitio de la de la página, marcada si es otra;
+//   - marcado de Trama (code-X + preview-X): el resultado se dibuja mientras
+//     se escribe;
+//   - scripts con ventana (script-X + result-X): Run lo ejecuta sin abrir
+//     ninguna ventana y lo que dibujó (una captura) queda en lugar de
+//     result-X; Open window lo abre en una ventana de verdad.
+// Los cambios se guardan mientras la guía está abierta. Lo que se escribe en
+// disco (capturas y vistas previas) va a CACHE: la guía instalada no toca
+// sus propios archivos.
+!# import "fs"
+!# import "trama"
+!# import "vm"
+
+var CACHE = user_folder("XDG_CACHE_HOME", ".cache");
+var ROOT = fs.dir();
+
+// De una carpeta a otra con ../: un documento .trama solo admite rutas relativas.
+function relative(from, to) {
+    var parts = from.split("/").filter(part => part != "");
+    return "../".repeat(parts.length) + to.slice(1);
+}
+
+var editing = "";        // clave del ejemplo que se edita ("libro/página/nombre"; "" = ninguno)
+var draft = "";          // su texto
+var edits = {};          // textos cambiados de cada ejemplo (por clave)
+var results = {};        // lo último que dio Run (por clave)
+var running = "";        // clave del ejemplo que se está ejecutando
+var opened = {};         // ejemplos con su ventana abierta (por clave)
+var shots = {};          // captura de la ventana de cada script ejecutado (por clave)
+var shotCount = 0;       // ThorVG guarda las imágenes por ruta: un nombre nuevo cada vez
+var written = {};        // texto de cada vista previa ya escrito en su archivo
+var pages = {};          // cada página abierta: su árbol y sus ejemplos
+
+// --- Ejemplos de una página ---------------------------------------------
+// Se leen del propio .trama (trama.parse): cada <text id="code-X"> o
+// <text id="script-X"> con su output-X, preview-X o result-X, y el <context>
+// de la página (las vistas previas cambiadas lo necesitan).
+
+function textOf(node) {
+    if (node == null) { return ""; }
+    return node.children.filter(c => c.trama == null).join("");
+}
+
+function escapeAttr(value) {
+    return ("" + value).replaceAll("&", "&amp;").replaceAll("\"", "&quot;")
+        .replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+}
+
+function collect(node, found) {
+    if (node.trama == null) { return; }   // un texto
+    if (node.trama == "context") {
+        var attrs = [];
+        for (k in node.attrs) { attrs.push(k + "=\"" + escapeAttr(node.attrs[k]) + "\""); }
+        found.context = "<context " + attrs.join(" ") + "/>";
+    }
+    var id = node.attrs.id;
+    if (id != null) {
+        if (id.startsWith("code-")) {
+            found.list.push({name: id.slice(5), kind: "code", code: textOf(node)});
+        } else if (id.startsWith("script-")) {
+            found.list.push({name: id.slice(7), kind: "script", code: textOf(node)});
+        } else if (id.startsWith("output-")) {
+            found.outputs[id.slice(7)] = textOf(node);
+        } else if (id.startsWith("preview-")) {
+            found.previews[id.slice(8)] = true;
+        }
+    }
+    node.children.forEach(c => collect(c, found));
+}
+
+function pageKey() { return books[book].id + "/" + sections()[current].file; }
+
+// La página abierta: su árbol (trama.load) y sus ejemplos por nombre.
+function page() {
+    var key = pageKey();
+    if (pages[key] != null) { return pages[key]; }
+    var path = "pages/" + key + ".trama";
+    var found = {list: [], outputs: {}, previews: {}, context: "", byName: {}, tree: null, error: null};
+    var source = fs.read(path);
+    var parsed = source == null ? null : trama.parse(source, path);
+    if (parsed != null && parsed.error == null) { collect(parsed, found); }
+    // Tipo de cada uno: "kintsugi" (con salida), "trama" (vista previa) o "script".
+    found.list.forEach(e => {
+        if (e.kind == "script") { e.type = "script"; }
+        else if (found.previews[e.name] == true) { e.type = "trama"; }
+        else { e.type = "kintsugi"; e.expected = found.outputs[e.name]; }
+        e.key = key + "/" + e.name;
+        found.byName[e.name] = e;
+    });
+    var tree = trama.load(path);
+    if (tree == null || tree.error != null) {
+        found.error = tree == null ? "could not load " + path : tree.error;
+    } else {
+        found.tree = tree;
+    }
+    pages[key] = found;
+    return found;
+}
+
+// El texto de un ejemplo: el que se escribe, el cambiado o el de la página.
+function textFor(e) {
+    if (editing == e.key) { return draft; }
+    return edits[e.key] == null ? e.code : edits[e.key];
+}
+
+function edit(e) {
+    if (editing != "") { edits[editing] = draft; }
+    var text = edits[e.key] == null ? e.code : edits[e.key];
+    editing = e.key;
+    draft = text;
+}
+
+function done() {
+    if (editing != "") { edits[editing] = draft; }
+    editing = "";
+}
+
+function reset(e) {
+    edits[e.key] = null;
+    results[e.key] = null;
+    shots[e.key] = null;
+    if (editing == e.key) { draft = e.code; }
+}
+
+function run(e) {
+    if (running != "") { return; }
+    var key = e.key;
+    var code = textFor(e);
+    running = key;
+    var options = {timeout: 10};
+    var shot = "";
+    if (e.type == "script") {
+        // Sin abrir ninguna ventana: lo que dibuja queda en una captura.
+        shotCount += 1;
+        fs.mkdir(CACHE);
+        shot = CACHE + "/run-" + shotCount + ".png";
+        options = {timeout: 20, capture: shot};
+    }
+    var r = await vm.run(code, options);
+    results[key] = r == null ? {output: "could not run the example", ok: false, code: 1} : r;
+    shots[key] = shot != "" && fs.exists(shot) ? shot : null;
+    running = "";
+}
+
+// Open window: el script en su ventana, para usarlo. La guía sigue
+// mientras tanto (vm.run es una espera); al cerrarla, su salida.
+function openWindow(e) {
+    var key = e.key;
+    if (opened[key] == true) { return; }
+    opened[key] = true;
+    var r = await vm.run(textFor(e), {window: true, timeout: 3600});
+    results[key] = r == null ? {output: "could not open the example", ok: false, code: 1} : r;
+    shots[key] = null;
+    opened[key] = false;
+}

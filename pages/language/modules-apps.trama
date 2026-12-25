@@ -1,0 +1,76 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Módulos y apps</text>
+  <text text-lg text-muted>Datos compartidos entre programas, y apps instaladas que se abren en tu sesión.</text>
+  <text text-xl text-accent>Un módulo</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>// modules/notes.pz: sus datos solo cambian con sus funciones
+!# module
+!# export notes, add, remove
+
+var notes = [];
+
+function add(text) {
+    if (text.trim() == "") { return false; }
+    notes.push(text.trim());
+    return true;
+}
+
+function remove(i) { notes = notes.filter((note, j) =&gt; j != i); }</text>
+  </column>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>// cualquier otro programa
+!# connect "./modules/notes.pz" in notes
+notes.add("Buy gold");
+console.log(notes.notes);     // los mismos datos para todos</text>
+  </column>
+  <column gap-2 h-auto>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Quien lo usa lee sus variables exportadas (una copia) y llama a sus funciones, que corren dentro del módulo. notes.notes = [] es un error al compilar.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Sus datos se guardan entre reinicios en state/modules/NAME.kbc.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>kintsugictl install main.pz instala también los módulos que main.pz conecta por ruta (los de project.pz incluidos).</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Si el .pz del proyecto cambió después de instalarlo, kintsugictl avisa: el demonio sigue con la versión vieja hasta reinstalar.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Las llamadas se atienden de una en una, en orden. Leer una variable no espera: llega la copia de después de la última llamada, aunque el módulo esté en otra. Una llamada que tarda más de 5 s se corta y el módulo sigue sirviendo.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>daemon.modules() y daemon.module_exists(name) los listan desde un script.</text></column>
+    </row>
+  </column>
+  <text text-xl text-accent>Una app</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>kintsugictl install Trama/examples/interfaces/board.pz   # una vez (y al cambiarla)
+kintsugictl run                                      # lista las apps instaladas
+kintsugictl run tablero                              # la abre en tu sesión</text>
+  </column>
+  <column gap-2 h-auto>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Un script con !# app se instala igual, con sus permisos y su token, pero el demonio no lo arranca: no ve tu sesión gráfica.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>run comprueba el token y ejecuta el .kbc instalado con los permisos del token. Si la app tiene permisos, pide antes tu contraseña; si no tiene ninguno, se abre sin preguntar.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Sin el demonio la app corre igual: un aviso y daemon.* da null.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Una app no puede ser también un módulo.</text></column>
+    </row>
+  </column>
+</ui>

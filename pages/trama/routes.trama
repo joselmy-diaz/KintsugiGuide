@@ -1,0 +1,99 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Rutas</text>
+  <text text-lg text-muted>Qué se está viendo, escrito como una dirección: /notes/milk. Sirve para ir y volver, y para decirle a otro dónde está algo.</text>
+  <text text-base>Con trama.go se va a una ruta y la vista se vuelve a dibujar. trama.match dice si la ruta tiene una forma y da sus partes: los dos puntos ponen nombre a una parte.</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text id="script-routes-notes" text-sm select-text>!# import "trama"
+var NOTES = [{id: "milk", text: "Buy milk"}, {id: "call", text: "Call Ana"}];
+
+function List() {
+    return &lt;column gap-2 h-auto&gt;
+        {NOTES.map(n =&gt; &lt;button w-full h-auto p-3 rounded-lg bg-surface border
+                onClick={() =&gt; { trama.go(["notes", n.id]); }}&gt;{n.text}&lt;/button&gt;)}
+    &lt;/column&gt;;
+}
+function Note({id}) {
+    var n = NOTES.find(n =&gt; n.id == id);
+    return &lt;column gap-3 h-auto&gt;
+        &lt;text text-xl&gt;{n == null ? "There is no note " + id : n.text}&lt;/text&gt;
+        &lt;button w-auto h-auto p-2 rounded-md bg-surface border onClick={() =&gt; { trama.back(); }}&gt;Back&lt;/button&gt;
+    &lt;/column&gt;;
+}
+function App() {
+    var note = trama.match("/notes/:id");
+    return &lt;ui p-6 gap-4&gt;
+        &lt;text text-sm text-muted&gt;{trama.route().text}&lt;/text&gt;
+        {note != null ? &lt;Note id={note.id}/&gt; : &lt;List/&gt;}
+    &lt;/ui&gt;;
+}
+trama.window(App, {title: "Notes", width: 420, height: 260, route: "/notes"});</text>
+  </column>
+  <text text-base>Alt con las flechas izquierda y derecha, o los botones laterales del ratón, van atrás y adelante sin que hagas nada.</text>
+
+  <text text-xl text-accent>Dar un enlace</text>
+  <text text-base>El programa se abre directamente en una ruta. Es lo que puedes escribir en una ayuda, en un mensaje o en un atajo:</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text id="open-routes" text-sm select-text>kintsugictl 'app.pz#/notes/milk'       # un programa
+kintsugictl run 'notes#/notes/milk'    # una app instalada
+https://example.com/index.html?kbc=app.pz.kbc#/notes/milk    # en el navegador</text>
+  </column>
+  <text text-base>En el navegador la ruta es lo que va tras # en la dirección: recargar la página la conserva, los botones de atrás y adelante funcionan y el enlace se puede copiar. Las variables del programa sí empiezan de nuevo al recargar: lo que quieras conservar (una pestaña, un filtro) ponlo en la ruta.</text>
+
+  <text text-xl text-accent>La consulta y los nombres</text>
+  <text text-base>Lo que va tras ? son datos sueltos, siempre como texto. Para un nombre cualquiera usa una lista: si lleva una barra o un espacio, se codifica solo.</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text id="code-routes-rules" text-sm select-text>!# import "trama"
+trama.go("/notes/3?tab=all");
+console.log(trama.route().path, trama.route().query.tab, trama.match("/notes/:id").id);
+trama.go(["files", "a/b c"], {query: {page: 2}});
+console.log(trama.route().text);
+trama.go("", {query: {page: 3}, replace: true});
+console.log(trama.route().text, trama.match("/notes/:id"));
+trama.back();
+console.log(trama.route().text);</text>
+  </column>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text id="output-routes-rules" text-sm select-text>/notes/3 all 3
+/files/a%2Fb%20c?page=2
+/files/a%2Fb%20c?page=3 
+/notes/3?tab=all</text>
+  </column>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-muted>Función</text></column>
+      <column h-auto><text text-sm text-muted>Hace</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>trama.go(route, options)</text></column>
+      <column h-auto><text text-sm>Va a esa ruta; true si cambió. query: datos de la consulta. replace: true cambia la actual sin añadirla al historial.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>trama.back(), trama.forward()</text></column>
+      <column h-auto><text text-sm>Por el historial. false si no hay adónde ir.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>trama.route()</text></column>
+      <column h-auto><text text-sm>{path, parts, query, text, back, forward}. text es como se escribe en un enlace.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>trama.match("/files/*")</text></column>
+      <column h-auto><text text-sm>{rest} con lo que queda; con :name, {name}; null si la ruta es otra.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>route (trama.window)</text></column>
+      <column h-auto><text text-sm>Por dónde empieza si no la abren en otra.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>onroute (trama.window)</text></column>
+      <column h-auto><text text-sm>Función que recibe trama.route() al abrir y en cada cambio: para leer lo que haga falta, o llevar a otra ruta.</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-sm text-muted>Una ruta la puede escribir cualquiera: comprueba que lo que nombra existe, como hace Note en el ejemplo.</text>
+</ui>

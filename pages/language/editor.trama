@@ -1,0 +1,51 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Editor (VS Code)</text>
+  <text text-lg text-muted>Colores, autocompletado, ayudas y la conexión con el demonio.</text>
+  <text text-base>La extensión es un proyecto aparte de Kintsugi: se empaqueta allí y se instala con:</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>code --install-extension kintsugi-0.3.0.vsix</text>
+  </column>
+  <text text-xl text-accent>Qué da</text>
+  <column gap-2 h-auto>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Colores para .pz y .trama, con el marcado de Trama dentro del código, las utilidades, las flechas y los métodos.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Autocompletado de console., trama., fs., ffi., daemon. y vm., de los métodos tras un punto, de las directivas !# y los permisos, y de las opciones y los temas de trama.window.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Dentro de una etiqueta, sus atributos y las utilidades de estilo, también con prefijo (md:p-4), cada una con el atributo que da.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Al pasar el ratón por una utilidad: p-4 da padding="16"; items-center en un row da valign="center".</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Snippets: componente, ventana, map, onClick, arrow, filter y, en .trama, card.</text></column>
+    </row>
+  </column>
+  <text text-xl text-accent>El demonio en el editor</text>
+  <column gap-2 h-auto>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>En la barra de estado, Kintsugi dice si el demonio está en marcha.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Kintsugi: Show daemon abre un panel con los scripts, su estado, los programas conectados y el valor actual de las variables de cada módulo. Pide la autorización de ver (polkit) una vez por sesión.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Al pasar el ratón por un módulo de !# connect o !# import (notes o notes.add): lo que exporta, la firma y el comentario de cada función, si está sirviendo, si el archivo cambió después de instalarlo y el valor de la variable.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Leer desde el editor nunca llama funciones del módulo ni suma a su contador de llamadas.</text></column>
+    </row>
+  </column>
+  <text text-base>Ajustes: kintsugi.daemon.socket (otro socket) y kintsugi.daemon.refreshSeconds.</text>
+</ui>

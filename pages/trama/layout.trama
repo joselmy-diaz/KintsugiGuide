@@ -1,0 +1,184 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Layout</text>
+  <text text-lg text-muted>Dirección, alineación y rejillas.</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-muted>Utilidad</text></column>
+      <column h-auto><text text-sm text-muted>Atributo</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>flex-row, flex-col</text></column>
+      <column h-auto><text text-sm>direction: los hijos en fila o en columna.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>items-start, center, end</text></column>
+      <column h-auto><text text-sm>Alinea en el eje cruzado (valign en una fila, align en una columna).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>justify-start, center, end, between</text></column>
+      <column h-auto><text text-sm>Alinea en el eje principal.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>center</text></column>
+      <column h-auto><text text-sm>align="center" valign="center".</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>grid-cols-N</text></column>
+      <column h-auto><text text-sm>columns en &lt;grid&gt;.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>object-contain, cover, fill</text></column>
+      <column h-auto><text text-sm>fit de una imagen o un video.</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-base>row y button van en fila; ui, column y scroll en columna. items y justify dependen de esa dirección, como en flexbox.</text>
+  <text text-xl text-accent>Dirección</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-layout-direction" p-6 gap-4 h-auto>
+      <row h-auto gap-8>
+        <column w-auto h-auto gap-2 flex-row>
+          <rect size-10 bg-primary rounded/>
+          <rect size-10 bg-accent rounded/>
+          <rect size-10 bg-success rounded/>
+        </column>
+        <row w-auto h-auto gap-2 flex-col>
+          <rect size-10 bg-primary rounded/>
+          <rect size-10 bg-accent rounded/>
+        </row>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-layout-direction" text-sm select-text>&lt;row h-auto gap-8&gt;
+  &lt;column w-auto h-auto gap-2 flex-row&gt;
+    &lt;rect size-10 bg-primary rounded/&gt;
+    &lt;rect size-10 bg-accent rounded/&gt;
+    &lt;rect size-10 bg-success rounded/&gt;
+  &lt;/column&gt;
+  &lt;row w-auto h-auto gap-2 flex-col&gt;
+    &lt;rect size-10 bg-primary rounded/&gt;
+    &lt;rect size-10 bg-accent rounded/&gt;
+  &lt;/row&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Una column con flex-row y una row con flex-col.</text>
+  <text text-xl text-accent>Eje cruzado: items</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-layout-items" p-6 gap-4 h-auto>
+      <row h-auto gap-4>
+        <row w-48 h-24 p-2 gap-2 bg-surface rounded-lg items-start>
+          <rect size-8 bg-primary rounded/><rect size-12 bg-primary rounded/>
+        </row>
+        <row w-48 h-24 p-2 gap-2 bg-surface rounded-lg items-center>
+          <rect size-8 bg-accent rounded/><rect size-12 bg-accent rounded/>
+        </row>
+        <row w-48 h-24 p-2 gap-2 bg-surface rounded-lg items-end>
+          <rect size-8 bg-success rounded/><rect size-12 bg-success rounded/>
+        </row>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-layout-items" text-sm select-text>&lt;row h-auto gap-4&gt;
+  &lt;row w-48 h-24 p-2 gap-2 bg-surface rounded-lg items-start&gt;
+    &lt;rect size-8 bg-primary rounded/&gt;&lt;rect size-12 bg-primary rounded/&gt;
+  &lt;/row&gt;
+  &lt;row w-48 h-24 p-2 gap-2 bg-surface rounded-lg items-center&gt;
+    &lt;rect size-8 bg-accent rounded/&gt;&lt;rect size-12 bg-accent rounded/&gt;
+  &lt;/row&gt;
+  &lt;row w-48 h-24 p-2 gap-2 bg-surface rounded-lg items-end&gt;
+    &lt;rect size-8 bg-success rounded/&gt;&lt;rect size-12 bg-success rounded/&gt;
+  &lt;/row&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>items-start, items-center e items-end.</text>
+  <text text-xl text-accent>Eje principal: justify</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-layout-justify" p-6 gap-4 h-auto>
+      <column h-auto gap-2>
+        <row h-auto p-2 gap-2 bg-surface rounded-lg justify-start>
+          <rect size-8 bg-primary rounded/><rect size-8 bg-primary rounded/>
+        </row>
+        <row h-auto p-2 gap-2 bg-surface rounded-lg justify-center>
+          <rect size-8 bg-accent rounded/><rect size-8 bg-accent rounded/>
+        </row>
+        <row h-auto p-2 gap-2 bg-surface rounded-lg justify-end>
+          <rect size-8 bg-success rounded/><rect size-8 bg-success rounded/>
+        </row>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-layout-justify" text-sm select-text>&lt;column h-auto gap-2&gt;
+  &lt;row h-auto p-2 gap-2 bg-surface rounded-lg justify-start&gt;
+    &lt;rect size-8 bg-primary rounded/&gt;&lt;rect size-8 bg-primary rounded/&gt;
+  &lt;/row&gt;
+  &lt;row h-auto p-2 gap-2 bg-surface rounded-lg justify-center&gt;
+    &lt;rect size-8 bg-accent rounded/&gt;&lt;rect size-8 bg-accent rounded/&gt;
+  &lt;/row&gt;
+  &lt;row h-auto p-2 gap-2 bg-surface rounded-lg justify-end&gt;
+    &lt;rect size-8 bg-success rounded/&gt;&lt;rect size-8 bg-success rounded/&gt;
+  &lt;/row&gt;
+&lt;/column&gt;</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Repartir: justify-between</text>
+  <text text-base>El primero al principio, el último al final y el hueco entre ellos (al menos gap). Lo de dentro mide lo que ocupa, salvo que diga su tamaño.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-layout-between" p-6 gap-4 h-auto>
+      <row h-auto p-2 bg-surface rounded-lg justify-between items-center>
+        <text font-bold>Settings</text>
+        <button>Close</button>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-layout-between" text-sm select-text>&lt;row h-auto p-2 bg-surface rounded-lg justify-between items-center&gt;
+  &lt;text font-bold&gt;Settings&lt;/text&gt;
+  &lt;button&gt;Close&lt;/button&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Centrar</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-layout-center" p-6 gap-4 h-auto>
+      <column w-64 h-32 bg-surface border rounded-xl center>
+        <text>center</text>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-layout-center" text-sm select-text>&lt;column w-64 h-32 bg-surface border rounded-xl center&gt;
+  &lt;text&gt;center&lt;/text&gt;
+&lt;/column&gt;</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Rejilla</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-layout-grid" p-6 gap-4 h-auto>
+      <grid grid-cols-3 h-auto gap-2>
+        <row h-12 bg-primary/30 rounded-md center><text>1</text></row>
+        <row h-12 bg-primary/30 rounded-md center><text>2</text></row>
+        <row h-12 bg-primary/30 rounded-md center><text>3</text></row>
+        <row h-12 bg-accent/30 rounded-md center><text>4</text></row>
+        <row h-12 bg-accent/30 rounded-md center><text>5</text></row>
+        <row h-12 bg-accent/30 rounded-md center><text>6</text></row>
+      </grid>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-layout-grid" text-sm select-text>&lt;grid grid-cols-3 h-auto gap-2&gt;
+  &lt;row h-12 bg-primary/30 rounded-md center&gt;&lt;text&gt;1&lt;/text&gt;&lt;/row&gt;
+  &lt;row h-12 bg-primary/30 rounded-md center&gt;&lt;text&gt;2&lt;/text&gt;&lt;/row&gt;
+  &lt;row h-12 bg-primary/30 rounded-md center&gt;&lt;text&gt;3&lt;/text&gt;&lt;/row&gt;
+  &lt;row h-12 bg-accent/30 rounded-md center&gt;&lt;text&gt;4&lt;/text&gt;&lt;/row&gt;
+  &lt;row h-12 bg-accent/30 rounded-md center&gt;&lt;text&gt;5&lt;/text&gt;&lt;/row&gt;
+  &lt;row h-12 bg-accent/30 rounded-md center&gt;&lt;text&gt;6&lt;/text&gt;&lt;/row&gt;
+&lt;/grid&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Con md:grid-cols-3 lg:grid-cols-4 el número de columnas cambia con el ancho (Diseño adaptable).</text>
+</ui>

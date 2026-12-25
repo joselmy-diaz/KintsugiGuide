@@ -1,0 +1,72 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Servicios del sistema (dbus)</text>
+  <text text-lg text-muted>La red, Bluetooth, la batería, las notificaciones: lo que otros programas ofrecen por D-Bus.</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>!# import &quot;dbus&quot;
+var r = await dbus.get({
+    bus: &quot;system&quot;, service: &quot;org.freedesktop.UPower&quot;,
+    path: &quot;/org/freedesktop/UPower/devices/DisplayDevice&quot;,
+    interface: &quot;org.freedesktop.UPower.Device&quot;, property: &quot;Percentage&quot;
+});
+console.log(r.ok ? &quot;Battery: &quot; + r.value + &quot; %&quot; : r.error);
+await dbus.notify(&quot;Done&quot;, &quot;The files are copied&quot;, {icon: &quot;dialog-information&quot;});</text>
+  </column>
+  <text text-base>Cada servicio tiene rutas, y cada ruta interfaces con métodos, propiedades y señales; busctl introspect SERVICIO RUTA los enseña. bus es &quot;session&quot; (el del usuario, por defecto) o &quot;system&quot;. El resultado es {ok, value, error, error_name}.</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-muted>Función</text></column>
+      <column h-auto><text text-sm text-muted>Hace</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>dbus.call({service, path, interface, method, args, signature})</text></column>
+      <column h-auto><text text-sm>Llama a un método. timeout: segundos (25). interactive: true deja que el servicio pida la contraseña.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>dbus.get({..., property})</text></column>
+      <column h-auto><text text-sm>Lee una propiedad; sin property, todas en un objeto.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>dbus.set({..., property, value, type})</text></column>
+      <column h-auto><text text-sm>Cambia una propiedad.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>dbus.notify(title, body, {icon, timeout, urgency})</text></column>
+      <column h-auto><text text-sm>Una notificación del escritorio.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>dbus.listen({service, path, interface, signal})</text></column>
+      <column h-auto><text text-sm>Escucha señales: da un id, o null si no se pudo.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>dbus.next(id, {timeout})</text></column>
+      <column h-auto><text text-sm>La siguiente señal: {path, interface, signal, sender, args}.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>dbus.signals(id)</text></column>
+      <column h-auto><text text-sm>Las que ya llegaron, sin esperar: para onframe. Sin await.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>dbus.close(id)</text></column>
+      <column h-auto><text text-sm>Deja de escuchar. Sin await.</text></column>
+    </row>
+  </column>
+  <text text-base>Los tipos se deducen: texto s, true o false b, entero i, decimal d, listas y objetos. Si el método pide otros, signature los da (&quot;u&quot;, &quot;a{sv}&quot;...). Donde va un variant, {type: &quot;u&quot;, value: 3} elige su tipo.</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>!# import &quot;dbus&quot;
+var id = await dbus.listen({bus: &quot;system&quot;, interface: &quot;org.freedesktop.login1.Manager&quot;, signal: &quot;PrepareForSleep&quot;});
+while (true) {
+    var s = await dbus.next(id);
+    if (s == null) { break; }
+    console.log(s.args[0] ? &quot;going to sleep&quot; : &quot;awake&quot;);
+}</text>
+  </column>
+  <text text-sm text-muted>Es un plugin de KintsugiPlugins, un proyecto aparte: hay que instalarlo e importarlo. No vale en los scripts instalados en el demonio.</text>
+</ui>

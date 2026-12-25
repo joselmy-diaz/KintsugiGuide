@@ -1,0 +1,148 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Movimiento</text>
+  <text text-lg text-muted>Mover, escalar y girar elementos, y animaciones que se repiten o que se ven al aparecer.</text>
+
+  <text text-xl text-accent>Mover, escalar y girar</text>
+  <text text-base>Las transformaciones mueven lo que se ve de un elemento, con todo lo que lleva dentro, alrededor de su centro. No cambian el sitio que ocupa: los demás elementos no se apartan (como transform en CSS).</text>
+  <grid grid-cols-3 h-auto gap-3>
+    <column border rounded-xl p-4 gap-1 h-auto>
+      <text text-lg text-accent>Mover</text>
+      <text text-sm select-text>translate-x-4, -translate-y-2</text>
+      <text text-xs text-muted>En la escala de espacios (4 = 16 px), translate-x-[12] en px. Con - delante, al revés.</text>
+    </column>
+    <column border rounded-xl p-4 gap-1 h-auto>
+      <text text-lg text-accent>Escalar</text>
+      <text text-sm select-text>scale-110, scale-[1.5]</text>
+      <text text-xs text-muted>En tanto por ciento: scale-50 es la mitad.</text>
+    </column>
+    <column border rounded-xl p-4 gap-1 h-auto>
+      <text text-lg text-accent>Girar</text>
+      <text text-sm select-text>rotate-45, -rotate-6</text>
+      <text text-xs text-muted>En grados, como las agujas del reloj. rotate-[12.5] para otros.</text>
+    </column>
+  </grid>
+  <text text-base>Con hover: o active: y transition-transform (o transition) se mueven sin saltos. Pasa el ratón y pulsa:</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-animations-transform" p-6 gap-4 h-auto>
+      <row h-auto gap-4>
+        <column w-32 h-20 rounded-xl bg-surface border center shadow-sm hover:-translate-y-2 hover:shadow-lg transition duration-200 ease-out><text>Sube</text></column>
+        <column w-32 h-20 rounded-xl bg-surface border center hover:scale-110 transition-transform duration-300><text>Crece</text></column>
+        <column w-32 h-20 rounded-xl bg-surface border center hover:rotate-6 transition-transform duration-300><text>Gira</text></column>
+        <button w-auto p-3 rounded-lg bg-primary text-white active:scale-95 transition-transform duration-100>Púlsame</button>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-animations-transform" text-sm select-text>&lt;row h-auto gap-4&gt;
+  &lt;column w-32 h-20 rounded-xl bg-surface border center shadow-sm hover:-translate-y-2 hover:shadow-lg transition duration-200 ease-out&gt;&lt;text&gt;Sube&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-32 h-20 rounded-xl bg-surface border center hover:scale-110 transition-transform duration-300&gt;&lt;text&gt;Crece&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-32 h-20 rounded-xl bg-surface border center hover:rotate-6 transition-transform duration-300&gt;&lt;text&gt;Gira&lt;/text&gt;&lt;/column&gt;
+  &lt;button w-auto p-3 rounded-lg bg-primary text-white active:scale-95 transition-transform duration-100&gt;Púlsame&lt;/button&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>El ratón cuenta sobre el sitio de siempre del elemento, no sobre donde se ve movido.</text>
+
+  <text text-xl text-accent>Animaciones que no paran</text>
+  <text text-base>animate-* no espera a que cambie nada: la animación empieza cuando el elemento aparece y se repite. Sirven para lo que está cargando, lo que pide atención o un detalle vivo.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-animations-loop" p-6 gap-4 h-auto>
+      <row h-auto gap-8 items-center>
+        <rect size-10 rounded-md bg-primary animate-spin/>
+        <rect size-10 rounded-full bg-danger animate-ping/>
+        <rect size-10 rounded-lg bg-accent animate-pulse/>
+        <rect size-10 rounded-full bg-success animate-bounce/>
+        <rect size-10 rounded-lg bg-warning animate-wiggle/>
+        <rect size-10 rounded-full bg-secondary animate-float/>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-animations-loop" text-sm select-text>&lt;row h-auto gap-8 items-center&gt;
+  &lt;rect size-10 rounded-md bg-primary animate-spin/&gt;
+  &lt;rect size-10 rounded-full bg-danger animate-ping/&gt;
+  &lt;rect size-10 rounded-lg bg-accent animate-pulse/&gt;
+  &lt;rect size-10 rounded-full bg-success animate-bounce/&gt;
+  &lt;rect size-10 rounded-lg bg-warning animate-wiggle/&gt;
+  &lt;rect size-10 rounded-full bg-secondary animate-float/&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>spin: una vuelta por segundo. ping: crece al doble y se desvanece, como un radar. pulse: baja a media opacidad y vuelve (2 s). bounce: sube un cuarto de su alto y cae. wiggle: se balancea 3° a cada lado. float: sube 6 px y baja, despacio (3 s).</text>
+
+  <text text-xl text-accent>Animaciones al aparecer</text>
+  <text text-base>Estas se ven una sola vez, cuando el elemento aparece: al abrir la página, o cuando un script lo muestra (un if, un elemento nuevo en una lista). Con delay-* en escalera, entran uno detrás de otro:</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-animations-enter" p-6 gap-4 h-auto>
+      <row h-auto gap-3>
+        <column w-28 h-14 rounded-lg bg-surface border center animate-fade-in><text text-sm>fade-in</text></column>
+        <column w-28 h-14 rounded-lg bg-surface border center animate-slide-up delay-100><text text-sm>slide-up</text></column>
+        <column w-28 h-14 rounded-lg bg-surface border center animate-slide-right delay-200><text text-sm>slide-right</text></column>
+        <column w-28 h-14 rounded-lg bg-surface border center animate-zoom-in delay-300><text text-sm>zoom-in</text></column>
+        <column w-28 h-14 rounded-lg bg-surface border center animate-shake delay-500><text text-sm>shake</text></column>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-animations-enter" text-sm select-text>&lt;row h-auto gap-3&gt;
+  &lt;column w-28 h-14 rounded-lg bg-surface border center animate-fade-in&gt;&lt;text text-sm&gt;fade-in&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-28 h-14 rounded-lg bg-surface border center animate-slide-up delay-100&gt;&lt;text text-sm&gt;slide-up&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-28 h-14 rounded-lg bg-surface border center animate-slide-right delay-200&gt;&lt;text text-sm&gt;slide-right&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-28 h-14 rounded-lg bg-surface border center animate-zoom-in delay-300&gt;&lt;text text-sm&gt;zoom-in&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-28 h-14 rounded-lg bg-surface border center animate-shake delay-500&gt;&lt;text text-sm&gt;shake&lt;/text&gt;&lt;/column&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>fade-in: aparece (300 ms). slide-up, slide-down, slide-left, slide-right: llega desde 16 px en esa dirección mientras aparece. zoom-in: crece del 90 % a su tamaño. shake: tiembla de lado a lado (500 ms), para un error. animate-none: ninguna (para quitarla con md: o con un script). duration-* y delay-* también valen para animate-*.</text>
+  <text text-sm text-muted>Mientras espera su delay, la animación se queda en su primer fotograma: un fade-in con delay-500 no se ve hasta que empieza.</text>
+  <text text-sm text-muted>En esta guía, un clic en un ejemplo lo vuelve a empezar: haz clic en los cuadros de arriba para verlos entrar otra vez.</text>
+
+  <text text-xl text-accent>Volver a empezar</text>
+  <text text-base>Una animación al aparecer se ve una vez. Para verla de nuevo sin quitar el elemento, se reinicia por su id: replay id en un .trama, o trama.replay("id") desde un script. Vuelven a empezar los animate-* y los enter-* del elemento y de todo lo que tiene dentro, como si acabara de aparecer.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-animations-replay" p-6 gap-4 h-auto>
+      <row h-auto gap-3 items-center>
+        <button w-auto p-3 rounded-lg onClick="replay cards">Replay</button>
+        <row id="cards" w-auto h-auto gap-3>
+          <rect size-12 rounded-lg bg-primary animate-slide-up/>
+          <rect size-12 rounded-lg bg-accent animate-slide-up delay-100/>
+          <rect size-12 rounded-lg bg-success animate-zoom-in delay-200/>
+        </row>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-animations-replay" text-sm select-text>&lt;row h-auto gap-3 items-center&gt;
+  &lt;button w-auto p-3 rounded-lg onClick="replay cards"&gt;Replay&lt;/button&gt;
+  &lt;row id="cards" w-auto h-auto gap-3&gt;
+    &lt;rect size-12 rounded-lg bg-primary animate-slide-up/&gt;
+    &lt;rect size-12 rounded-lg bg-accent animate-slide-up delay-100/&gt;
+    &lt;rect size-12 rounded-lg bg-success animate-zoom-in delay-200/&gt;
+  &lt;/row&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-base>Desde un script es lo mismo, en un onClick o cuando quieras (al llegar un dato, al fallar algo):</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="result-animations-replay-script" p-6 gap-4 h-auto>
+      <column w-auto h-auto gap-3>
+        <button w-auto p-2 rounded-md bg-surface border>Wrong password</button>
+        <column w-48 h-10 rounded-md border-danger border center><text text-sm>password</text></column>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="script-animations-replay-script" text-sm select-text>!# import "trama"
+
+function App() {
+    return &lt;column p-6 gap-3&gt;
+        &lt;button w-auto p-2 rounded-md bg-surface border onClick={() =&gt; trama.replay("field")}&gt;Wrong password&lt;/button&gt;
+        &lt;column id="field" w-48 h-10 rounded-md border-danger border center animate-shake&gt;
+            &lt;text text-sm&gt;password&lt;/text&gt;
+        &lt;/column&gt;
+    &lt;/column&gt;;
+}
+
+trama.window(App, {width: 320, height: 200});</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Empieza en el fotograma siguiente. Un id que no se está dibujando no hace nada. Las animaciones que no paran (spin, pulse...) vuelven a su primer fotograma.</text>
+
+  <text text-xl text-accent>Cómo lo hace por dentro</text>
+  <text text-base>En la ventana, cada elemento con transformación o animate se dibuja, con todo lo que lleva dentro, en una capa aparte con su matriz (mover, girar y escalar alrededor del centro). La animación empieza el primer fotograma en que se dibuja el elemento, y Trama sigue pintando fotogramas mientras alguna esté en marcha. En TramaWeb son las propiedades translate, rotate y scale de CSS y una animation con sus @keyframes: se ve igual en el navegador.</text>
+</ui>

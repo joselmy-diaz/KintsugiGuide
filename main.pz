@@ -1,0 +1,45 @@
+// Guía de Kintsugi: el lenguaje y Trama, con ejemplos que se cambian y se
+// ejecutan en la misma página.
+//   kintsugictl main.pz -- [apartado]        neural, trama/colors...
+//   kintsugictl 'main.pz#/trama/colors'      lo mismo, como ruta (routed, en src/books.pz)
+//
+// Las páginas son documentos .trama (pages/LIBRO/) y sections.json dice en
+// qué orden van. src/books.pz: los libros, el buscador y lo que se recuerda;
+// src/examples.pz: los ejemplos; components/: lo que se ve.
+// Alt + arriba o abajo: el apartado anterior o el siguiente. Alt + izquierda o
+// derecha: atrás y adelante por los que se han visto (lo hace Trama).
+!# app
+!# charget "./sections.json" in guide
+!# import "trama"
+!# include "./src/books.pz"
+!# include "./src/examples.pz"
+!# include "./components/shell.pz"
+!# include "./components/examples.pz"
+
+var NARROW = 860;   // píxeles: por debajo, la barra lateral es un menú
+
+function measure(frame) {
+    if (narrow != (frame.width < NARROW)) {
+        narrow = !narrow;
+        menu = false;
+    }
+}
+
+function on_key(e) {
+    if (e.alt && e.key == "Up") { open(current - 1); }
+    if (e.alt && e.key == "Down") { open(current + 1); }
+}
+
+function App() {
+    return <ui p-0 gap-0 bg-canvas onkey={on_key}>
+        <row w-full h-full p-0 gap-0>
+            {!narrow && <Sidebar/>}
+            <Content/>
+        </row>
+        {narrow && menu && <column absolute left-0 top-[56] bottom-0 w-72 z-10 shadow-xl><Sidebar/></column>}
+    </ui>;
+}
+
+var asked = args();
+restore();
+trama.window(App, {title: "Kintsugi Guide", width: 1280, height: 800, route: "/" + (asked.length > 0 ? asked[0] : ""), onroute: routed, onframe: measure});

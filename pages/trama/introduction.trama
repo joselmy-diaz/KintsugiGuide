@@ -1,0 +1,74 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Trama</text>
+  <text text-lg text-muted>Interfaces declarativas con utilidades de estilo, dentro de los scripts o en documentos sueltos.</text>
+  <text text-base>Trama describe una interfaz con etiquetas (column, row, text, button...) y le da estilo con utilidades al estilo de Tailwind CSS: p-4 es un relleno de 16 px, bg-primary el fondo del color principal del tema, rounded-lg unas esquinas redondeadas. La misma interfaz se abre en una ventana (SDL), a pantalla completa sin escritorio o en el navegador con TramaWeb.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-intro-card" p-6 gap-4 h-auto>
+      <row w-auto h-auto p-5 gap-4 bg-surface border rounded-xl items-center>
+        <column size-12 rounded-full bg-primary center>
+          <text text-xl>K</text>
+        </column>
+        <column w-auto h-auto gap-1>
+          <text text-lg>Kintsugi</text>
+          <text text-sm text-muted>Code, interface and system</text>
+        </column>
+        <button w-auto p-3 rounded-lg bg-primary hover:bg-accent transition>Follow</button>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-intro-card" text-sm select-text>&lt;row w-auto h-auto p-5 gap-4 bg-surface border rounded-xl items-center&gt;
+  &lt;column size-12 rounded-full bg-primary center&gt;
+    &lt;text text-xl&gt;K&lt;/text&gt;
+  &lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;
+    &lt;text text-lg&gt;Kintsugi&lt;/text&gt;
+    &lt;text text-sm text-muted&gt;Code, interface and system&lt;/text&gt;
+  &lt;/column&gt;
+  &lt;button w-auto p-3 rounded-lg bg-primary hover:bg-accent transition&gt;Follow&lt;/button&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Cada ejemplo de este libro se dibuja de verdad: lo de arriba es el resultado del marcado de abajo. Pasa el ratón por el botón.</text>
+  <text text-xl text-accent>Dónde se escribe</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-muted>Forma</text></column>
+      <column h-auto><text text-sm text-muted>Cómo</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>Dentro de un script .pz</text></column>
+      <column h-auto><text text-sm>El marcado es una expresión más: return &lt;column&gt;...&lt;/column&gt;. Estado, eventos y componentes con funciones (Interfaces en los scripts).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>Un documento .trama</text></column>
+      <column h-auto><text text-sm>Sin código: variables con &lt;context&gt; y acciones como inc counter (Documentos .trama). Se abre con kintsugictl page.trama.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>En el navegador</text></column>
+      <column h-auto><text text-sm>!# import "tramaweb" lleva la misma interfaz al navegador (TramaWeb).</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-xl text-accent>Cómo leer este libro</text>
+  <column gap-2 h-auto>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Fundamentos: las etiquetas, el estado, el diseño adaptable y los temas.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Utilidades: una página por familia (espaciado, tamaño, colores, tipografía, bordes, layout, efectos, estados y transiciones), con la tabla de cada utilidad y ejemplos.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Cada ejemplo se puede copiar: arrastra sobre el código y pulsa Ctrl+C.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Una prueba de la guía comprueba que el código de cada ejemplo es exactamente lo que se dibuja.</text></column>
+    </row>
+  </column>
+</ui>

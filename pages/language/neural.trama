@@ -1,0 +1,174 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Redes neuronales (neural)</text>
+  <text text-lg text-muted>Crear redes pequeñas, enseñarlas, cambiar el código de cada neurona y pausar su ciclo.</text>
+  <text text-base>Una red es una lista de capas. Cada neurona suma lo que valen las de la capa anterior, cada una por su peso, más un número suyo (el sesgo). Con esa suma, sum, su código calcula lo que vale ella. Aprender es encontrar buenos pesos.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-neural-first" text-sm select-text>!# import "neural" in neural
+// 2 entradas, 2 neuronas ocultas y 1 salida: ¿es solo una de las dos?
+var net = neural.create([2, 2, 1], {code: "step"});
+// Por neurona: el sesgo y un peso por entrada.
+net.weights = [-0.5, 1, 1,   -1.5, 1, 1,   -0.5, 1, -1];
+for (pair in [[0, 0], [0, 1], [1, 0], [1, 1]]) {
+    console.log(pair, neural.run(net, pair)[0]);
+}</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-neural-first" text-sm text-success select-text>[0, 0] 0
+[0, 1] 1
+[1, 0] 1
+[1, 1] 0</text>
+    </column>
+  </column>
+  <text text-sm text-muted>neural.create pone pesos al azar; aquí se escriben a mano para ver qué hace cada uno. net.values guarda lo que valió cada neurona la última vez, por capas: sirve para dibujar la red.</text>
+  <text text-xl text-accent>El código de cada neurona</text>
+  <text text-base>neural.set_code(net, capa, neurona, código) cambia una neurona (null: la capa entera). El código es una fórmula o un nombre de neural.PRESETS. Si está mal, devuelve el motivo y no cambia nada; si está bien, null.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-neural-code" text-sm select-text>!# import "neural" in neural
+var net = neural.create([1, 1], {code: "linear"});
+net.weights = [0, 1];
+for (code in ["relu", "sum &gt; 1 ? 1 : sum / 2", "max(-1, min(sum, 1))"]) {
+    neural.set_code(net, 1, 0, code);
+    console.log(net.code[1][0], "-&gt;", [-2, 1, 3].map(x =&gt; neural.run(net, [x])[0]));
+}
+console.log(neural.set_code(net, 1, 0, "foo(sum)"));</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-neural-code" text-sm text-success select-text>max(sum, 0) -&gt; [0, 1, 3]
+sum &gt; 1 ? 1 : sum / 2 -&gt; [-1, 0.5, 1]
+max(-1, min(sum, 1)) -&gt; [-1, 1, 1]
+"foo" does not exist: use sum, pi or abs, cos, exp, floor, log, max, min, pow, sign, sin, sqrt, tanh</text>
+    </column>
+  </column>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-muted>En una fórmula</text></column>
+      <column h-auto><text text-sm text-muted>Qué es</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>sum, pi, 0.5</text></column>
+      <column h-auto><text text-sm>Lo que recibe la neurona, y números.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>+ - * / ( )</text></column>
+      <column h-auto><text text-sm>Dividir entre 0 da 0.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>a &gt; b ? x : y</text></column>
+      <column h-auto><text text-sm>Una condición: &lt; &gt; &lt;= &gt;= == != &amp;&amp; || !</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>abs min max pow exp log sqrt</text></column>
+      <column h-auto><text text-sm>También tanh, sin, cos, floor y sign.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>softsign tanh sigmoid relu leaky linear step</text></column>
+      <column h-auto><text text-sm>Los nombres de PRESETS, para usarlos enteros.</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-sm text-muted>Son solo fórmulas, a propósito: el código también llega dentro de archivos de otras personas, y abrir una red no puede ejecutar un programa.</text>
+  <text text-xl text-accent>Enseñar por evolución</text>
+  <text text-base>No hace falta explicarle la solución: se prueban muchas redes, las mejores se quedan y el resto son hijas suyas con pequeños cambios. neural.child(a, b, cambio) hace una hija; cambio dice cuántos pesos se mueven, de 0 a 1.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-neural-learn" text-sm select-text>!# import "neural" in neural
+// Dos entradas y lo que debe salir: 1 si son distintas.
+var cases = [[0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0]];
+function answer(net, c) { return neural.run(net, [c[0], c[1]])[0]; }
+function mistake(net) {
+    return cases.reduce((total, c) =&gt; total + math.pow(answer(net, c) - c[2], 2), 0);
+}
+function right(net) { return cases.every(c =&gt; (answer(net, c) &gt; 0.5) == (c[2] == 1)); }
+
+function newcomer() { return neural.create([2, 4, 1], {code: "tanh"}); }
+var nets = [];
+for i in 60 { nets.push(newcomer()); }
+while (!right(nets[0])) {
+    // De mejor a peor.
+    nets = nets.map(net =&gt; ({net, mistake: mistake(net)}))
+               .sort((a, b) =&gt; a.mistake - b.mistake).map(one =&gt; one.net);
+    // Las 10 primeras se quedan; las demás, hijas suyas y algunas nuevas.
+    for (var i = 10; i &lt; 60; i += 1) {
+        nets[i] = i &lt; 45 ? neural.child(nets[i % 10], nets[i % 10], 0.3) : newcomer();
+    }
+}
+console.log(cases.map(c =&gt; answer(nets[0], c) &gt; 0.5 ? 1 : 0));</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-neural-learn" text-sm text-success select-text>[0, 1, 1, 0]</text>
+    </column>
+  </column>
+  <text text-xl text-accent>El ciclo y la pausa</text>
+  <text text-base>Un reloj dice cuántos ciclos tocan según el tiempo que ha pasado. Se llama a tick en cada paso del programa (update en Karakuri, onframe en Trama). clock.cycle, en segundos, y clock.paused se cambian cuando quieras; neural.step da un ciclo suelto en pausa.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-neural-clock" text-sm select-text>!# import "neural" in neural
+var clock = neural.clock(0.1);
+console.log(neural.tick(clock, 0.25));   // caben dos ciclos
+clock.paused = true;
+console.log(neural.tick(clock, 5));
+neural.step(clock);
+console.log(neural.tick(clock, 0.01));</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-neural-clock" text-sm text-success select-text>2
+0
+1</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Todo lo que da</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-muted>Función</text></column>
+      <column h-auto><text text-sm text-muted>Hace</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>create(capas, {code, inputs, outputs})</text></column>
+      <column h-auto><text text-sm>Una red con pesos al azar. inputs y outputs: el nombre de cada entrada y salida, si quieres.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>run(net, entradas)</text></column>
+      <column h-auto><text text-sm>Las salidas: una lista. Es la misma en cada llamada: cópiala con slice(0) para guardarla.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>set_code(net, capa, neurona, código)</text></column>
+      <column h-auto><text text-sm>Cambia el código. Las capas se cuentan desde 1 (la 0 son las entradas) y las neuronas, desde 0.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>check(código)</text></column>
+      <column h-auto><text text-sm>Qué tiene mal un código, sin cambiar nada; null si está bien.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>copy(net), child(a, b, cambio)</text></column>
+      <column h-auto><text text-sm>Una copia aparte, y una hija de dos redes con las mismas capas.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>clock(segundos), tick(reloj, dt), step(reloj)</text></column>
+      <column h-auto><text text-sm>El ciclo.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>PRESETS</text></column>
+      <column h-auto><text text-sm>{nombre: fórmula} de las funciones conocidas.</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-sm text-muted>El ejemplo grande es Karakuri/examples/worm.pz, del repositorio de Kintsugi: ocho familias de gusanos con redes que aprenden mientras miras. Un clic en una neurona abre su código. Es para redes pequeñas: calcula neurona a neurona, sin GPU.</text>
+</ui>

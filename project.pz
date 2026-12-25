@@ -1,0 +1,10 @@
+// La guía en el menú de aplicaciones, después de:
+//   kintsugictl install main.pz        (se instala como kintsugi-guide)
+!# name "Kintsugi Guide"
+!# icon "./assets/icon.svg"
+// Lo que lee al ejecutar: se copia al instalar.
+!# files "./assets", "./pages", "./parts"
+// Al abrir la instalada, si algo de esta carpeta cambió, se reinstala (pide la
+// contraseña; si se cancela, abre la que había). "ask" pregunta y "warn" solo
+// avisa, pero las dos en la terminal: desde el menú no se verían.
+!# dev "reinstall"

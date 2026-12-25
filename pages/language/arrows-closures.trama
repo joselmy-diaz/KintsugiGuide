@@ -1,0 +1,85 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Flechas y closures</text>
+  <text text-lg text-muted>Funciones flecha, funciones anónimas y funciones que recuerdan.</text>
+  <text text-xl text-accent>Funciones flecha y anónimas</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-arrows-basic" text-sm select-text>var double = x =&gt; x * 2;               // un parámetro
+var add = (a, b) =&gt; a + b;             // varios: devuelve la expresión
+var zero = () =&gt; 0;
+var sign = n =&gt; {                      // con bloque: return explícito
+    if (n &lt; 0) { return "-"; }
+    return "+";
+};
+var sub = function (a, b) { return a - b; };
+var pair = (a, b) =&gt; ({a: a, b: b});   // un objeto, entre paréntesis
+console.log(double(4), add(1, 2), zero(), sign(-3), sub(9, 4), pair(1, 2));</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-arrows-basic" text-sm text-success select-text>8 3 0 - 5 {a: 1, b: 2}</text>
+    </column>
+  </column>
+  <text text-base>Una flecha con bloque no es una expresión: para asignar dentro de un evento usa llaves, onClick={() =&gt; { filter = "all"; }}.</text>
+  <text text-xl text-accent>Closures</text>
+  <text text-base>Una función escrita dentro de otra (flecha, anónima o function f() {...}) ve los parámetros y las variables de las de fuera declarados antes que ella.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-closures-adder" text-sm select-text>function adder(k) { return x =&gt; x + k; }
+var plus5 = adder(5);
+console.log(plus5(1), adder(10)(1));
+
+var fs = [];
+for (i in 3) { fs.push(() =&gt; i); }
+console.log(fs.map(f =&gt; f()));</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-closures-adder" text-sm text-success select-text>6 11
+[2, 2, 2]</text>
+    </column>
+  </column>
+  <text text-sm text-muted>La captura es por valor: cada flecha recuerda la vuelta del bucle en que se creó.</text>
+  <column gap-2 h-auto>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Cambiar una variable capturada dentro de la función no cambia la de fuera. Para compartir estado usa una global, o un arreglo u objeto, que van por referencia.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Fuera de las funciones las variables son globales: una flecha del nivel superior lee su valor actual al llamarse, no una copia.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Una función anidada con nombre puede llamarse a sí misma.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Un objeto con __call (lo crea un plugin, como ffi.func) se llama como una función.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Lo que captura una función no se puede leer ni cambiar desde fuera: keys(), for y to_json no lo muestran.</text></column>
+    </row>
+  </column>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-closures-shared" text-sm select-text>function counter() {
+    var state = {n: 0};      // un objeto: se comparte por referencia
+    return () =&gt; { state.n += 1; return state.n; };
+}
+var next = counter();
+next();
+next();
+console.log(next());</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-closures-shared" text-sm text-success select-text>3</text>
+    </column>
+  </column>
+  <row bg-warning/15 border-warning rounded-lg p-3 gap-3 h-auto>
+    <column w-auto h-auto><text text-sm text-warning>Cuidado</text></column>
+    <column h-auto><text text-sm>Como la captura es por valor, un número dentro de un closure no avanza entre llamadas. Guárdalo en un objeto, como arriba, o en una global.</text></column>
+  </row>
+</ui>

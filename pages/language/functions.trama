@@ -1,0 +1,69 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Funciones</text>
+  <text text-lg text-muted>Declaraciones, parámetros desestructurados y recursión.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-functions-basic" text-sm select-text>function add(a, b) {
+    return a + b;
+}
+console.log(add(2, 3));
+console.log(add("x", "y"));
+
+function fact(n) { return n &lt;= 1 ? 1 : n * fact(n - 1); }
+console.log(fact(10));
+
+var g = add;                 // una función es un valor
+console.log(g(1, 2), twice(4));
+function twice(n) { return n * 2; }   // se puede llamar antes de definirla</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-functions-basic" text-sm text-success select-text>5
+xy
+3628800
+3 8</text>
+    </column>
+  </column>
+  <column gap-2 h-auto>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Un parámetro que no se pasa vale null.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>La recursión funciona (el límite de llamadas anidadas es 256).</text></column>
+    </row>
+  </column>
+  <text text-xl text-accent>Parámetros desestructurados</text>
+  <text text-base>Como en React, un parámetro puede ser un objeto con nombres, y cada uno puede tener un valor por defecto literal (texto, número, true/false o []). Se usa si el campo falta o vale null.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-functions-destructure" text-sm select-text>function Card({title, size = 12}) {
+    return title + "/" + size;
+}
+console.log(Card({title: "hello"}));
+console.log(Card({title: "hi", size: 20}));</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-functions-destructure" text-sm text-success select-text>hello/12
+hi/20</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Valores por defecto</text>
+  <text text-base>Un parámetro puede llevar un valor literal (texto, número, true, false, [] o {}): se usa si no se pasa o llega null. Cada llamada recibe su propio [] o {}.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-functions-defaults" text-sm select-text>function greet(name = "you", times = 1) {
+    return `Hi ${name}! `.repeat(times).trim();
+}
+console.log(greet());
+console.log(greet("Ana", 2));</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-functions-defaults" text-sm text-success select-text>Hi you!
+Hi Ana! Hi Ana!</text>
+    </column>
+  </column>
+</ui>

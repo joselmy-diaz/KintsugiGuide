@@ -1,0 +1,89 @@
+{
+  "title": "Kintsugi",
+  "tagline": "Código, interfaz y sistema, unidos con hilo de oro.",
+  "books": [
+    {
+      "id": "language",
+      "title": "Kintsugi",
+      "tagline": "El lenguaje, la VM y el sistema.",
+      "groups": [
+        {"id": "start", "title": "Empezar"},
+        {"id": "language", "title": "El lenguaje"},
+        {"id": "libraries", "title": "Bibliotecas"},
+        {"id": "system", "title": "Proyectos y demonio"},
+        {"id": "tools", "title": "Herramientas"}
+      ],
+      "sections": [
+        {"file": "welcome", "title": "Bienvenida", "group": "start"},
+        {"file": "install", "title": "Instalar y compilar", "group": "start"},
+        {"file": "first-steps", "title": "Primeros pasos", "group": "start"},
+        {"file": "values", "title": "Valores y variables", "group": "language"},
+        {"file": "operators", "title": "Operadores", "group": "language"},
+        {"file": "control", "title": "Control de flujo", "group": "language"},
+        {"file": "functions", "title": "Funciones", "group": "language"},
+        {"file": "arrows-closures", "title": "Flechas y closures", "group": "language"},
+        {"file": "arrays-objects", "title": "Arreglos y objetos", "group": "language"},
+        {"file": "methods", "title": "Métodos", "group": "language"},
+        {"file": "directives", "title": "Directivas !#", "group": "language"},
+        {"file": "files-modules", "title": "Varios archivos", "group": "language"},
+        {"file": "missing", "title": "Lo que todavía no hay", "group": "language"},
+        {"file": "console", "title": "console", "group": "libraries"},
+        {"file": "fs", "title": "Archivos (fs)", "group": "libraries"},
+        {"file": "ffi", "title": "Bibliotecas C (ffi)", "group": "libraries"},
+        {"file": "vm", "title": "La VM y los waiters", "group": "libraries"},
+        {"file": "parallel", "title": "En paralelo (parallel)", "group": "libraries"},
+        {"file": "http", "title": "HTTP (http)", "group": "libraries"},
+        {"file": "dbus", "title": "Servicios del sistema (dbus)", "group": "libraries"},
+        {"file": "terminal", "title": "Terminal (terminal)", "group": "libraries"},
+        {"file": "karakuri", "title": "Juegos 2D (karakuri)", "group": "libraries"},
+        {"file": "neural", "title": "Redes neuronales (neural)", "group": "libraries"},
+        {"file": "neural-onnx", "title": "Archivos de redes (neural/onnx)", "group": "libraries"},
+        {"file": "projects", "title": "Proyectos", "group": "system"},
+        {"file": "daemon", "title": "El demonio", "group": "system"},
+        {"file": "modules-apps", "title": "Módulos y apps", "group": "system"},
+        {"file": "permissions", "title": "Permisos y estado global", "group": "system"},
+        {"file": "security", "title": "Seguridad", "group": "system"},
+        {"file": "editor", "title": "Editor (VS Code)", "group": "tools"},
+        {"file": "reference", "title": "Referencia rápida", "group": "tools"}
+      ]
+    },
+    {
+      "id": "trama",
+      "title": "Trama",
+      "tagline": "Interfaces con utilidades de estilo.",
+      "groups": [
+        {"id": "start", "title": "Empezar"},
+        {"id": "basics", "title": "Fundamentos"},
+        {"id": "utilities", "title": "Utilidades"},
+        {"id": "targets", "title": "Dónde se abre"}
+      ],
+      "sections": [
+        {"file": "introduction", "title": "Trama", "group": "start"},
+        {"file": "scripts", "title": "Interfaces en los scripts", "group": "start"},
+        {"file": "documents", "title": "Documentos .trama", "group": "start"},
+        {"file": "tags", "title": "Etiquetas y atributos", "group": "basics"},
+        {"file": "components", "title": "Componentes", "group": "basics"},
+        {"file": "state", "title": "Estado y eventos", "group": "basics"},
+        {"file": "routes", "title": "Rutas", "group": "basics"},
+        {"file": "responsive", "title": "Diseño adaptable", "group": "basics"},
+        {"file": "themes", "title": "Temas", "group": "basics"},
+        {"file": "utilities", "title": "Cómo funcionan", "group": "utilities"},
+        {"file": "spacing", "title": "Espaciado", "group": "utilities"},
+        {"file": "sizing", "title": "Tamaño", "group": "utilities"},
+        {"file": "colors", "title": "Colores", "group": "utilities"},
+        {"file": "typography", "title": "Tipografía", "group": "utilities"},
+        {"file": "borders", "title": "Bordes", "group": "utilities"},
+        {"file": "layout", "title": "Layout", "group": "utilities"},
+        {"file": "effects", "title": "Efectos", "group": "utilities"},
+        {"file": "states", "title": "Estados y transiciones", "group": "utilities"},
+        {"file": "animations", "title": "Animaciones", "group": "utilities"},
+        {"file": "motion", "title": "Movimiento", "group": "utilities"},
+        {"file": "windows", "title": "Ventanas y capas", "group": "utilities"},
+        {"file": "drag-drop", "title": "Arrastrar y soltar", "group": "utilities"},
+        {"file": "media", "title": "Imágenes y video", "group": "targets"},
+        {"file": "screen", "title": "Sin escritorio", "group": "targets"},
+        {"file": "web", "title": "TramaWeb", "group": "targets"}
+      ]
+    }
+  ]
+}

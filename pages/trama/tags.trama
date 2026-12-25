@@ -1,0 +1,370 @@
+<ui gap-4 h-auto>
+  <context draft="" notes="First line" secret="" born="" score="5" tint="#8b5cf6" agree="true" volume="40"/>
+  <text text-3xl>Etiquetas y atributos</text>
+  <text text-lg text-muted>Las piezas con las que se construye una interfaz.</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-muted>Etiqueta</text></column>
+      <column h-auto><text text-sm text-muted>Qué es</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>ui</text></column>
+      <column h-auto><text text-sm>La raíz del documento.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>column, row</text></column>
+      <column h-auto><text text-sm>Contenedores que apilan a sus hijos en vertical u horizontal.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>grid</text></column>
+      <column h-auto><text text-sm>Reparte a sus hijos en filas de columns columnas (1 a 64).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>scroll</text></column>
+      <column h-auto><text text-sm>Un contenedor con desplazamiento vertical (rueda, arrastre o su barra).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>text</text></column>
+      <column h-auto><text text-sm>Texto: size, color, underline, selectable y bind.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>button</text></column>
+      <column h-auto><text text-sm>Un botón con estados de hover y presión.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>input</text></column>
+      <column h-auto><text text-sm>Un campo con bind y placeholder; type lo hace numérico, fecha, contraseña, casilla...</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>textarea</text></column>
+      <column h-auto><text text-sm>Un campo de varias líneas (código, notas): bind, placeholder y size.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>rect</text></column>
+      <column h-auto><text text-sm>Un rectángulo de color.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>image, video</text></column>
+      <column h-auto><text text-sm>PNG, JPEG, WebP o SVG; MP4, WebM, MKV, MOV u OGV con sonido (Imágenes y video).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>canvas</text></column>
+      <column h-auto><text text-sm>Puntos que da el script: points={[x, y, radio, color 0xRRGGBB, opacidad, ...]}.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>spacer</text></column>
+      <column h-auto><text text-sm>Espacio vacío; con w-full empuja lo que sigue al final.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>separator</text></column>
+      <column h-auto><text text-sm>Una línea: orientation, thickness y color.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>outlet</text></column>
+      <column h-auto><text text-sm>Un hueco que muestra otro documento .trama (src).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>context</text></column>
+      <column h-auto><text text-sm>Variables de un documento .trama.</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-xl text-accent>Contenedores</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-tags-containers" p-6 gap-4 h-auto>
+      <column h-auto gap-3>
+        <row h-auto gap-2>
+          <rect size-10 bg-primary rounded/>
+          <rect size-10 bg-accent rounded/>
+          <rect size-10 bg-success rounded/>
+        </row>
+        <column w-auto h-auto gap-2>
+          <rect size-10 bg-primary rounded/>
+          <rect size-10 bg-accent rounded/>
+        </column>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-tags-containers" text-sm select-text>&lt;column h-auto gap-3&gt;
+  &lt;row h-auto gap-2&gt;
+    &lt;rect size-10 bg-primary rounded/&gt;
+    &lt;rect size-10 bg-accent rounded/&gt;
+    &lt;rect size-10 bg-success rounded/&gt;
+  &lt;/row&gt;
+  &lt;column w-auto h-auto gap-2&gt;
+    &lt;rect size-10 bg-primary rounded/&gt;
+    &lt;rect size-10 bg-accent rounded/&gt;
+  &lt;/column&gt;
+&lt;/column&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>row los pone en fila y column uno debajo de otro. Sin tamaño, un contenedor ocupa todo el sitio: h-auto lo ajusta a su contenido.</text>
+  <text text-xl text-accent>Texto, botones y campos</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-tags-controls" p-6 gap-4 h-auto>
+      <column h-auto gap-3>
+        <text text-lg>A plain text</text>
+        <text select-text underline text-accent>Selectable and underlined</text>
+        <row h-auto gap-3 items-center>
+          <button w-auto p-3 rounded-lg>Default</button>
+          <button w-auto p-3 rounded-lg bg-success>Saved</button>
+          <input bind="draft" placeholder="Write here" w-64/>
+        </row>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-tags-controls" text-sm select-text>&lt;column h-auto gap-3&gt;
+  &lt;text text-lg&gt;A plain text&lt;/text&gt;
+  &lt;text select-text underline text-accent&gt;Selectable and underlined&lt;/text&gt;
+  &lt;row h-auto gap-3 items-center&gt;
+    &lt;button w-auto p-3 rounded-lg&gt;Default&lt;/button&gt;
+    &lt;button w-auto p-3 rounded-lg bg-success&gt;Saved&lt;/button&gt;
+    &lt;input bind="draft" placeholder="Write here" w-64/&gt;
+  &lt;/row&gt;
+&lt;/column&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Si un botón no tiene color de texto, Trama elige el del tema con más contraste sobre su fondo. Los campos admiten flechas, Home/End, Shift para seleccionar, copiar, pegar, Backspace y Delete.</text>
+  <text text-xl text-accent>Tipos de input</text>
+  <text text-base>La etiqueta es siempre &lt;input&gt;: type dice qué se puede escribir y qué guarda la variable. Los tipos son text (por defecto), password, email, url, tel, number, integer, date, time, color, checkbox y range.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-tags-inputs" p-6 gap-4 h-auto>
+      <column h-auto gap-3 w-96>
+        <input type="password" bind="secret" placeholder="Password"/>
+        <input type="date" bind="born" placeholder="YYYY-MM-DD"/>
+        <input type="number" min="0" max="10" step="0.5" bind="score"/>
+        <input type="color" bind="tint"/>
+        <row h-auto gap-2 items-center>
+          <input type="checkbox" bind="agree"/>
+          <text>I agree</text>
+        </row>
+        <input type="range" bind="volume"/>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-tags-inputs" text-sm select-text>&lt;column h-auto gap-3 w-96&gt;
+  &lt;input type="password" bind="secret" placeholder="Password"/&gt;
+  &lt;input type="date" bind="born" placeholder="YYYY-MM-DD"/&gt;
+  &lt;input type="number" min="0" max="10" step="0.5" bind="score"/&gt;
+  &lt;input type="color" bind="tint"/&gt;
+  &lt;row h-auto gap-2 items-center&gt;
+    &lt;input type="checkbox" bind="agree"/&gt;
+    &lt;text&gt;I agree&lt;/text&gt;
+  &lt;/row&gt;
+  &lt;input type="range" bind="volume"/&gt;
+&lt;/column&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>min, max y step limitan number, integer y range (de 0 a 100 si no se dicen); min y max, también date y time. Arriba y abajo cambian un número de step en step. El borde se pone rojo al salir de un campo que no vale.</text>
+  <text text-sm text-muted>En un script, number, integer y range guardan un número y checkbox guarda true o false; onChange y onSubmit traen e.value con ese tipo y e.valid. Un número cuya variable empieza en "" guarda texto y puede quedar vacío. Ejemplo completo: Trama/examples/interfaces/inputs.pz.</text>
+  <text text-xl text-accent>textarea</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-tags-textarea" p-6 gap-4 h-auto>
+      <column h-auto gap-2>
+        <textarea bind="notes" placeholder="Write several lines" w-96 h-32/>
+        <text text-sm text-muted bind="notes"/>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-tags-textarea" text-sm select-text>&lt;column h-auto gap-2&gt;
+  &lt;textarea bind="notes" placeholder="Write several lines" w-96 h-32/&gt;
+  &lt;text text-sm text-muted bind="notes"/&gt;
+&lt;/column&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Enter escribe un salto de línea con la sangría de la línea de arriba y Tab cuatro espacios. Las flechas se mueven por líneas (Home y End van al principio y al final de la línea; con Ctrl, del texto), Shift selecciona, Ctrl+A/C/X/V y el ratón también. Sin h, crece con el texto (al menos tres líneas); con un alto fijo, se desplaza para que el cursor siempre se vea. En un script, bind={variable} no tiene límite de tamaño; en un .trama, las variables de &lt;context&gt; guardan hasta 255 bytes.</text>
+  <text text-lg text-accent>Colores y texto virtual</text>
+  <text text-base>Para colorear un &lt;textarea&gt; (colores de sintaxis), colors={variable} da el mismo texto con colores como los de una terminal: \e[31m ... \e[39m. El texto del campo (bind) no lleva secuencias, así que se puede guardar tal cual. Al escribir, el campo cambia un fotograma antes de que el programa recalcule colors. Mientras tanto, lo que no cambió conserva sus colores y lo nuevo toma el del sitio donde se escribe, así que no parpadea.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="result-tags-colors" p-6 gap-3 h-auto>
+      <column w-96 h-auto p-2 gap-0 rounded-lg border>
+        <text text-sm text-muted>4 lines</text>
+        <row h-auto gap-2><text text-sm text-primary>var</text><text text-sm>total =</text><text text-sm text-warning>0;</text></row>
+        <row h-auto gap-2><text text-sm text-primary>for</text><text text-sm>i</text><text text-sm text-primary>in</text><text text-sm text-warning>3</text><text text-sm>{</text></row>
+        <row h-auto gap-2 pl-8><text text-sm>total = total + i;</text><text text-sm text-danger>← new</text></row>
+        <text text-sm>}</text>
+      </column>
+      <row h-auto gap-2><text text-sm text-success>ok</text><text text-sm>52 bytes, no colors</text></row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="script-tags-colors" text-sm select-text>!# import "trama"
+var code = "var total = 0;\nfor i in 3 {\n    total = total + i;\n}";
+var painted = "";
+var out = "";
+
+// 34: azul; 33: amarillo.
+function word(w) {
+    if (["var", "for", "in"].includes(w)) { return "\e[34m" + w + "\e[39m"; }
+    if ("0123456789".includes(w.slice(0, 1))) { return "\e[33m" + w + "\e[39m"; }
+    return w;
+}
+
+// Una pista y una línea encima, virtuales: no están en code.
+function update(text) {
+    var lines = text.split("\n").map(l =&gt; l.split(" ").map(word).join(" ") +
+        (l.includes("+") ? "\e[?8800h\e[31m  ← new\e[?8800l" : ""));
+    painted = "\e[?8800h\e[90m" + lines.length + " lines\n\e[?8800l" + lines.join("\n");
+    out = "\e[32mok\e[39m " + text.length + " bytes, no colors";
+}
+
+function App() {
+    return &lt;column p-4 gap-3&gt;
+        &lt;textarea bind={code} colors={painted} w-full h-40/&gt;
+        &lt;text bind={out} ansi text-sm/&gt;
+    &lt;/column&gt;;
+}
+
+update(code);
+trama.watch("code", update);
+trama.window(App, {width: 460, height: 280});</text>
+    </column>
+  </column>
+  <text text-base>Los colores son los del tema: 30 muted, 31 danger, 32 success, 33 warning, 34 primary, 35 secondary, 36 accent, 37 text (90 a 97, más claros); 39 vuelve al del campo. También 38;5;N y 38;2;R;G;B.</text>
+  <text text-base>Lo que va entre \e[?8800h y \e[?8800l es texto virtual: se ve, pero no está en el texto. Sirve para las pistas de un plugin, un error al final de la línea o una línea entera encima, si acaba en \n. El cursor no entra en él y no se selecciona ni se copia.</text>
+  <text text-base>&lt;text bind={out} ansi/&gt; muestra la salida de una terminal con sus colores, también los fondos (\e[41m) y el inverso (\e[7m); con select-text, lo que se copia sale sin las secuencias. font-mono usa la fuente monoespaciada (se carga la primera vez que se usa), para que las columnas cuadren. Ejemplo completo: Trama/examples/interfaces/code-colors.pz; un emulador de terminal, con el plugin terminal: Trama/examples/interfaces/terminal.pz.</text>
+  <text text-xl text-accent>scroll</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-tags-scroll" p-6 gap-4 h-auto>
+      <scroll w-64 h-32 p-3 gap-2 bg-surface rounded-lg>
+        <text>One</text>
+        <text>Two</text>
+        <text>Three</text>
+        <text>Four</text>
+        <text>Five</text>
+        <text>Six</text>
+        <text>Seven</text>
+      </scroll>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-tags-scroll" text-sm select-text>&lt;scroll w-64 h-32 p-3 gap-2 bg-surface rounded-lg&gt;
+  &lt;text&gt;One&lt;/text&gt;
+  &lt;text&gt;Two&lt;/text&gt;
+  &lt;text&gt;Three&lt;/text&gt;
+  &lt;text&gt;Four&lt;/text&gt;
+  &lt;text&gt;Five&lt;/text&gt;
+  &lt;text&gt;Six&lt;/text&gt;
+  &lt;text&gt;Seven&lt;/text&gt;
+&lt;/scroll&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Con la rueda, arrastrando o con su barra.</text>
+  <text text-xl text-accent>Separadores y espacio</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-tags-separator" p-6 gap-4 h-auto>
+      <column h-auto gap-3>
+        <row h-auto gap-3 items-center>
+          <text>Left</text>
+          <spacer w-full/>
+          <text>Right</text>
+        </row>
+        <separator/>
+        <row h-10 gap-3 items-center>
+          <text>A</text>
+          <separator vertical/>
+          <text>B</text>
+          <separator vertical border-2 bg-primary/>
+          <text>C</text>
+        </row>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-tags-separator" text-sm select-text>&lt;column h-auto gap-3&gt;
+  &lt;row h-auto gap-3 items-center&gt;
+    &lt;text&gt;Left&lt;/text&gt;
+    &lt;spacer w-full/&gt;
+    &lt;text&gt;Right&lt;/text&gt;
+  &lt;/row&gt;
+  &lt;separator/&gt;
+  &lt;row h-10 gap-3 items-center&gt;
+    &lt;text&gt;A&lt;/text&gt;
+    &lt;separator vertical/&gt;
+    &lt;text&gt;B&lt;/text&gt;
+    &lt;separator vertical border-2 bg-primary/&gt;
+    &lt;text&gt;C&lt;/text&gt;
+  &lt;/row&gt;
+&lt;/column&gt;</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Atributos</text>
+  <column gap-2 h-auto>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>width y height aceptan un número, fill (todo el espacio) o auto (lo que ocupe el contenido). rect e image usan números.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>padding es el relleno interior y gap el espacio entre hijos.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>align="left|center|right" y valign="top|center|bottom" colocan los hijos dentro de ui, column, row, scroll y button; direction="row|column" cambia la dirección.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>background y color aceptan un color del tema (primary, surface, muted...), #RRGGBB o #RRGGBBAA. radius redondea y border="color" dibuja un borde de 1 px.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Los atributos no se heredan: cada elemento usa sus propios valores.</text></column>
+    </row>
+  </column>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-tags-attributes" p-6 gap-4 h-auto>
+      <column w-72 height="auto" padding="18" gap="10" radius="14" background="surface" border="border">
+        <row height="auto" gap="12" valign="center">
+          <rect width="6" height="36" radius="3" color="danger"/>
+          <text>Urgent task</text>
+        </row>
+        <button width="110" radius="17" align="center" background="success">Done</button>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-tags-attributes" text-sm select-text>&lt;column w-72 height="auto" padding="18" gap="10" radius="14" background="surface" border="border"&gt;
+  &lt;row height="auto" gap="12" valign="center"&gt;
+    &lt;rect width="6" height="36" radius="3" color="danger"/&gt;
+    &lt;text&gt;Urgent task&lt;/text&gt;
+  &lt;/row&gt;
+  &lt;button width="110" radius="17" align="center" background="success"&gt;Done&lt;/button&gt;
+&lt;/column&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Los mismos atributos con su nombre. Las utilidades (p-4, bg-surface...) se convierten en ellos.</text>
+  <text text-2xl>Para una página web</text>
+  <text text-base>Con KintsugiWed un programa puede ser una página de un sitio. Estos atributos dicen qué es cada cosa en su HTML; en una ventana se aceptan, pero no hacen nada ni cambian cómo se ve.</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>as="h1"</text></column>
+      <column h-auto><text text-sm>La etiqueta HTML. En un texto: h1 a h6, p, strong, em o li; en una caja: header, nav, main, section, article, aside, footer, ul, ol, li o label.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>href="/notes"</text></column>
+      <column h-auto><text text-sm>Un enlace, en textos, botones y cajas: una ruta, #id o una dirección http, https, mailto o tel.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>action="/api/notes"</text></column>
+      <column h-auto><text text-sm>La caja es un formulario: envía cada campo con su id, también sin JavaScript.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>type="submit"</text></column>
+      <column h-auto><text text-sm>En un botón: el que envía el formulario.</text></column>
+    </row>
+  </column>
+</ui>

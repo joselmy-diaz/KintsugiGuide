@@ -1,0 +1,193 @@
+<ui gap-4 h-auto>
+  <context a="" b="" c=""/>
+  <text text-3xl>Estados y transiciones</text>
+  <text text-lg text-muted>Cambios al pasar el ratón o pulsar, y animaciones entre valores.</text>
+  <text text-base>Esta página es la referencia. Para entender las animaciones con dibujos (línea de tiempo, curvas, qué se anima), mira Animaciones.</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-muted>Utilidad</text></column>
+      <column h-auto><text text-sm text-muted>Atributo</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>hover:...</text></column>
+      <column h-auto><text text-sm>El puntero encima: hover:bg-primary, hover:text-white, hover:border-accent, hover:opacity-100.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>active:...</text></column>
+      <column h-auto><text text-sm>Encima y pulsado; gana a hover:.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>focus:...</text></column>
+      <column h-auto><text text-sm>Un &lt;input&gt;, un &lt;textarea&gt;, un &lt;button&gt; o lo que tenga onClick (con el tabulador) con el foco: focus:border-primary, focus:border-0, focus:bg-surface, focus:shadow-lg. Gana a hover:; active: le gana.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>focus:ring-N, focus:ring-COLOR</text></column>
+      <column h-auto><text text-sm>El anillo del foco, por fuera de la caja: su grosor (focus:ring-0 lo quita) y su color. También se lo pone a un campo.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>disabled:...</text></column>
+      <column h-auto><text text-sm>Un botón o un campo con disabled: disabled:bg-surface, disabled:text-muted. Con disabled:opacity-N cambia la media tinta (disabled:opacity-100 la quita).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>transition</text></column>
+      <column h-auto><text text-sm>transition="all": anima colores, opacidad y transformación.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>transition-colors, -opacity, -transform, -none</text></column>
+      <column h-auto><text text-sm>Solo los colores (fondo, texto y borde), solo la opacidad, solo mover/escalar/girar, o nada.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>duration-N, duration-[250ms]</text></column>
+      <column h-auto><text text-sm>duration en ms (hasta 60000). Sin ella, 150 ms.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>delay-N</text></column>
+      <column h-auto><text text-sm>delay: cuánto espera antes de empezar.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>ease-linear, in, out, in-out</text></column>
+      <column h-auto><text text-sm>La curva, como en CSS. Por defecto in-out.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>translate-x-N, -translate-y-N</text></column>
+      <column h-auto><text text-sm>translate-x / translate-y en px (escala de espacios; [12] literal; negativos con -). No mueve el layout.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>scale-N, scale-[1.5]</text></column>
+      <column h-auto><text text-sm>scale: en tanto por ciento (scale-110 = 1.1), alrededor del centro.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>rotate-N, -rotate-N</text></column>
+      <column h-auto><text text-sm>rotate: en grados, alrededor del centro.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>animate-*</text></column>
+      <column h-auto><text text-sm>animate: spin, ping, pulse, bounce, wiggle, float (sin parar); fade-in, slide-up/down/left/right, zoom-in, shake (al aparecer); none. Con duration-* y delay-*.</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-base>hover:, active: y focus: cambian background, color, border, border-width, opacity, shadow, translate-x/y, scale y rotate, y no se combinan con los prefijos responsivos. Pasa el ratón por los ejemplos.</text>
+  <text text-xl text-accent>hover y active</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-states-hover" p-6 gap-4 h-auto>
+      <row h-auto gap-3>
+        <button w-auto p-3 rounded-lg bg-surface border hover:bg-primary hover:text-white>hover:bg-primary</button>
+        <button w-auto p-3 rounded-lg bg-primary active:opacity-50>active:opacity-50</button>
+        <column w-auto h-auto p-3 rounded-lg border hover:border-accent hover:bg-accent/10>
+          <text>hover on a card</text>
+        </column>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-states-hover" text-sm select-text>&lt;row h-auto gap-3&gt;
+  &lt;button w-auto p-3 rounded-lg bg-surface border hover:bg-primary hover:text-white&gt;hover:bg-primary&lt;/button&gt;
+  &lt;button w-auto p-3 rounded-lg bg-primary active:opacity-50&gt;active:opacity-50&lt;/button&gt;
+  &lt;column w-auto h-auto p-3 rounded-lg border hover:border-accent hover:bg-accent/10&gt;
+    &lt;text&gt;hover on a card&lt;/text&gt;
+  &lt;/column&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Sin transition, el cambio es de golpe.</text>
+  <text text-xl text-accent>focus en los campos</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-states-focus" p-6 gap-4 h-auto>
+      <column h-auto gap-3>
+        <input bind="a" placeholder="focus:border-accent" w-64 focus:border-accent/>
+        <input bind="b" placeholder="focus:bg-surface sin borde" w-64 border-0 bg-transparent focus:bg-surface transition/>
+        <input bind="c" placeholder="focus:shadow-lg" w-64 focus:shadow-lg focus:border-0/>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-states-focus" text-sm select-text>&lt;column h-auto gap-3&gt;
+  &lt;input bind="a" placeholder="focus:border-accent" w-64 focus:border-accent/&gt;
+  &lt;input bind="b" placeholder="focus:bg-surface sin borde" w-64 border-0 bg-transparent focus:bg-surface transition/&gt;
+  &lt;input bind="c" placeholder="focus:shadow-lg" w-64 focus:shadow-lg focus:border-0/&gt;
+&lt;/column&gt;</text>
+    </column>
+  </column>
+
+  <text text-xl text-accent>Con transición</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-states-transition" p-6 gap-4 h-auto>
+      <row h-auto gap-3>
+        <button w-auto p-3 rounded-lg bg-surface border hover:bg-primary transition>transition</button>
+        <button w-auto p-3 rounded-lg bg-surface border hover:bg-primary transition duration-700>duration-700</button>
+        <button w-auto p-3 rounded-lg bg-surface border hover:bg-primary transition duration-300 delay-300>delay-300</button>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-states-transition" text-sm select-text>&lt;row h-auto gap-3&gt;
+  &lt;button w-auto p-3 rounded-lg bg-surface border hover:bg-primary transition&gt;transition&lt;/button&gt;
+  &lt;button w-auto p-3 rounded-lg bg-surface border hover:bg-primary transition duration-700&gt;duration-700&lt;/button&gt;
+  &lt;button w-auto p-3 rounded-lg bg-surface border hover:bg-primary transition duration-300 delay-300&gt;delay-300&lt;/button&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Curvas</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-states-ease" p-6 gap-4 h-auto>
+      <row h-auto gap-4>
+        <column w-auto h-auto gap-1><rect size-16 rounded-lg bg-secondary hover:bg-success transition duration-1000 ease-linear/><text text-xs text-muted>ease-linear</text></column>
+        <column w-auto h-auto gap-1><rect size-16 rounded-lg bg-secondary hover:bg-success transition duration-1000 ease-in/><text text-xs text-muted>ease-in</text></column>
+        <column w-auto h-auto gap-1><rect size-16 rounded-lg bg-secondary hover:bg-success transition duration-1000 ease-out/><text text-xs text-muted>ease-out</text></column>
+        <column w-auto h-auto gap-1><rect size-16 rounded-lg bg-secondary hover:bg-success transition duration-1000 ease-in-out/><text text-xs text-muted>ease-in-out</text></column>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-states-ease" text-sm select-text>&lt;row h-auto gap-4&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;rect size-16 rounded-lg bg-secondary hover:bg-success transition duration-1000 ease-linear/&gt;&lt;text text-xs text-muted&gt;ease-linear&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;rect size-16 rounded-lg bg-secondary hover:bg-success transition duration-1000 ease-in/&gt;&lt;text text-xs text-muted&gt;ease-in&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;rect size-16 rounded-lg bg-secondary hover:bg-success transition duration-1000 ease-out/&gt;&lt;text text-xs text-muted&gt;ease-out&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;rect size-16 rounded-lg bg-secondary hover:bg-success transition duration-1000 ease-in-out/&gt;&lt;text text-xs text-muted&gt;ease-in-out&lt;/text&gt;&lt;/column&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Opacidad</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-states-opacity" p-6 gap-4 h-auto>
+      <row h-auto gap-4>
+        <rect size-16 rounded-lg bg-accent opacity-30 hover:opacity-100 transition-opacity duration-500/>
+        <rect size-16 rounded-lg bg-accent opacity-100 hover:opacity-30 transition-opacity duration-500/>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-states-opacity" text-sm select-text>&lt;row h-auto gap-4&gt;
+  &lt;rect size-16 rounded-lg bg-accent opacity-30 hover:opacity-100 transition-opacity duration-500/&gt;
+  &lt;rect size-16 rounded-lg bg-accent opacity-100 hover:opacity-30 transition-opacity duration-500/&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Desde un script</text>
+  <text text-base>Lo que cambia un script también se anima si el elemento lleva transition: &lt;button bg-primary={active} bg-surface={!active} transition&gt; pasa de un color a otro cuando cambia active.</text>
+  <text text-base>En la ventana lo hace el motor de animaciones de Trama; en TramaWeb, las transiciones de CSS. Para limitar los fotogramas por segundo de una ventana: max_fps en trama.window, --max-fps en kintsugictl o TRAMA_MAX_FPS.</text>
+  <text text-xl text-accent>disabled, teclado y cursor</text>
+  <column gap-2 h-auto>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>disabled en &lt;button&gt;, &lt;input&gt; y &lt;textarea&gt; (disabled={name == ""} en un script): se ve a media tinta y no responde.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>El tabulador recorre los campos, los botones y lo que tiene onClick (con mayúsculas, hacia atrás); Intro o el espacio pulsan lo que tiene el foco. Un contenedor vacío con onClick (el fondo de un diálogo) se salta. Si la ventana tiene un onkey, las teclas son suyas. Lo que se pulsa lleva, con el foco, un anillo por fuera (del color input_border_focused, o uno que se lea sobre lo que tiene detrás); focus:border-* lo cambia por un borde y focus:ring-* cambia el anillo. Dentro de un modal no sale de él (Ventanas y capas). Los &lt;scroll&gt; se desplazan hasta lo que recibe el foco.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>El cursor cambia solo sobre botones, campos y lo que tiene onClick. Para otro: cursor-pointer, cursor-text, cursor-move, cursor-wait, cursor-not-allowed o cursor-default.</text></column>
+    </row>
+  </column>
+</ui>

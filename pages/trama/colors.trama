@@ -1,0 +1,143 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Colores</text>
+  <text text-lg text-muted>Fondo y texto con los colores del tema, con opacidad o con un valor exacto.</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-muted>Utilidad</text></column>
+      <column h-auto><text text-sm text-muted>Atributo</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>bg-COLOR</text></column>
+      <column h-auto><text text-sm>background (en rect y separator, color).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>text-COLOR</text></column>
+      <column h-auto><text text-sm>color del texto.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>border-COLOR</text></column>
+      <column h-auto><text text-sm>border (ver Bordes).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>COLOR/N</text></column>
+      <column h-auto><text text-sm>Con opacidad de 0 a 100: bg-primary/50.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>bg-[#ff8800]</text></column>
+      <column h-auto><text text-sm>Un color exacto: #RRGGBB o #RRGGBBAA.</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-base>COLOR es un color del tema (canvas, text, muted, surface, primary, secondary, accent, success, warning, danger, border), white, black, transparent o [#ff8800].</text>
+  <text text-xl text-accent>Colores del tema</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-colors-theme" p-6 gap-4 h-auto>
+      <row h-auto gap-4>
+        <column w-auto h-auto gap-1><rect size-16 bg-primary rounded-lg/><text text-xs text-muted>primary</text></column>
+        <column w-auto h-auto gap-1><rect size-16 bg-secondary rounded-lg/><text text-xs text-muted>secondary</text></column>
+        <column w-auto h-auto gap-1><rect size-16 bg-accent rounded-lg/><text text-xs text-muted>accent</text></column>
+        <column w-auto h-auto gap-1><rect size-16 bg-success rounded-lg/><text text-xs text-muted>success</text></column>
+        <column w-auto h-auto gap-1><rect size-16 bg-warning rounded-lg/><text text-xs text-muted>warning</text></column>
+        <column w-auto h-auto gap-1><rect size-16 bg-danger rounded-lg/><text text-xs text-muted>danger</text></column>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-colors-theme" text-sm select-text>&lt;row h-auto gap-4&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;rect size-16 bg-primary rounded-lg/&gt;&lt;text text-xs text-muted&gt;primary&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;rect size-16 bg-secondary rounded-lg/&gt;&lt;text text-xs text-muted&gt;secondary&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;rect size-16 bg-accent rounded-lg/&gt;&lt;text text-xs text-muted&gt;accent&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;rect size-16 bg-success rounded-lg/&gt;&lt;text text-xs text-muted&gt;success&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;rect size-16 bg-warning rounded-lg/&gt;&lt;text text-xs text-muted&gt;warning&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;rect size-16 bg-danger rounded-lg/&gt;&lt;text text-xs text-muted&gt;danger&lt;/text&gt;&lt;/column&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-colors-surfaces" p-6 gap-4 h-auto>
+      <row h-auto gap-4>
+        <column w-auto h-auto gap-1><column size-16 bg-canvas border rounded-lg/><text text-xs text-muted>canvas</text></column>
+        <column w-auto h-auto gap-1><column size-16 bg-surface border rounded-lg/><text text-xs text-muted>surface</text></column>
+        <column w-auto h-auto gap-1><column size-16 bg-border border rounded-lg/><text text-xs text-muted>border</text></column>
+        <column w-auto h-auto gap-1><column size-16 bg-muted border rounded-lg/><text text-xs text-muted>muted</text></column>
+        <column w-auto h-auto gap-1><column size-16 bg-text border rounded-lg/><text text-xs text-muted>text</text></column>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-colors-surfaces" text-sm select-text>&lt;row h-auto gap-4&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;column size-16 bg-canvas border rounded-lg/&gt;&lt;text text-xs text-muted&gt;canvas&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;column size-16 bg-surface border rounded-lg/&gt;&lt;text text-xs text-muted&gt;surface&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;column size-16 bg-border border rounded-lg/&gt;&lt;text text-xs text-muted&gt;border&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;column size-16 bg-muted border rounded-lg/&gt;&lt;text text-xs text-muted&gt;muted&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;column size-16 bg-text border rounded-lg/&gt;&lt;text text-xs text-muted&gt;text&lt;/text&gt;&lt;/column&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Los colores cambian con el tema de quien usa la app (Temas): usa sus nombres en vez de #RRGGBB.</text>
+  <text text-xl text-accent>Opacidad</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-colors-opacity" p-6 gap-4 h-auto>
+      <row h-auto gap-4>
+        <column w-auto h-auto gap-1><rect size-16 bg-primary/10 rounded-lg/><text text-xs text-muted>/10</text></column>
+        <column w-auto h-auto gap-1><rect size-16 bg-primary/25 rounded-lg/><text text-xs text-muted>/25</text></column>
+        <column w-auto h-auto gap-1><rect size-16 bg-primary/50 rounded-lg/><text text-xs text-muted>/50</text></column>
+        <column w-auto h-auto gap-1><rect size-16 bg-primary/75 rounded-lg/><text text-xs text-muted>/75</text></column>
+        <column w-auto h-auto gap-1><rect size-16 bg-primary/100 rounded-lg/><text text-xs text-muted>/100</text></column>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-colors-opacity" text-sm select-text>&lt;row h-auto gap-4&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;rect size-16 bg-primary/10 rounded-lg/&gt;&lt;text text-xs text-muted&gt;/10&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;rect size-16 bg-primary/25 rounded-lg/&gt;&lt;text text-xs text-muted&gt;/25&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;rect size-16 bg-primary/50 rounded-lg/&gt;&lt;text text-xs text-muted&gt;/50&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;rect size-16 bg-primary/75 rounded-lg/&gt;&lt;text text-xs text-muted&gt;/75&lt;/text&gt;&lt;/column&gt;
+  &lt;column w-auto h-auto gap-1&gt;&lt;rect size-16 bg-primary/100 rounded-lg/&gt;&lt;text text-xs text-muted&gt;/100&lt;/text&gt;&lt;/column&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Texto</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-colors-text" p-6 gap-4 h-auto>
+      <column h-auto gap-1>
+        <text text-primary>text-primary</text>
+        <text text-accent>text-accent</text>
+        <text text-success>text-success</text>
+        <text text-danger>text-danger</text>
+        <text text-muted>text-muted</text>
+        <text text-[#22d3ee]>text-[#22d3ee]</text>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-colors-text" text-sm select-text>&lt;column h-auto gap-1&gt;
+  &lt;text text-primary&gt;text-primary&lt;/text&gt;
+  &lt;text text-accent&gt;text-accent&lt;/text&gt;
+  &lt;text text-success&gt;text-success&lt;/text&gt;
+  &lt;text text-danger&gt;text-danger&lt;/text&gt;
+  &lt;text text-muted&gt;text-muted&lt;/text&gt;
+  &lt;text text-[#22d3ee]&gt;text-[#22d3ee]&lt;/text&gt;
+&lt;/column&gt;</text>
+    </column>
+  </column>
+  <text text-xl text-accent>El texto siempre se lee</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-colors-readable" p-6 gap-4 h-auto>
+      <row h-auto gap-3>
+        <row w-auto h-auto p-3 bg-primary rounded-lg><text text-primary>text-primary on bg-primary</text></row>
+        <row w-auto h-auto p-3 bg-warning rounded-lg><text text-warning>text-warning on bg-warning</text></row>
+        <row w-auto h-auto p-3 bg-[#ff8800] rounded-lg><text>no color</text></row>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-colors-readable" text-sm select-text>&lt;row h-auto gap-3&gt;
+  &lt;row w-auto h-auto p-3 bg-primary rounded-lg&gt;&lt;text text-primary&gt;text-primary on bg-primary&lt;/text&gt;&lt;/row&gt;
+  &lt;row w-auto h-auto p-3 bg-warning rounded-lg&gt;&lt;text text-warning&gt;text-warning on bg-warning&lt;/text&gt;&lt;/row&gt;
+  &lt;row w-auto h-auto p-3 bg-[#ff8800] rounded-lg&gt;&lt;text&gt;no color&lt;/text&gt;&lt;/row&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Cada texto se compara con el fondo que tiene detrás: si el contraste es menor de 3:1 se aclara u oscurece conservando su tono hasta 4,5:1.</text>
+</ui>

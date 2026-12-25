@@ -1,0 +1,153 @@
+<ui gap-4 h-auto>
+  <text text-3xl>console</text>
+  <text text-lg text-muted>Escribir en la terminal: texto, colores, tablas y barras de progreso.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-console-print" text-sm select-text>console.log("total:", 3, [1, 2]);
+console.color("green", "Saved");
+console.success("Installed");
+console.warn("Disk almost full");
+console.info("Starting");
+console.separator(20, "-");
+console.progress(3, 10, 10);</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-console-print" text-sm text-success select-text>total: 3 [1, 2]
+green Saved
+✅ SUCCESS: Installed
+⚠️  WARN: Disk almost full
+ℹ️  INFO: Starting
+--------------------
+[███░░░░░░░]  30%</text>
+    </column>
+  </column>
+  <text text-sm text-muted>En una terminal cada línea lleva su color. Sin terminal (redirigida a un archivo) o con la variable NO_COLOR, sin colores, como aquí.</text>
+  <text text-xl text-accent>Tablas</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-console-table" text-sm select-text>console.table([{name: "Ana", level: 3}, {name: "Luis", level: 12}]);
+console.table([["x", "y"], [1, 2], [30, 40]]);</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-console-table" text-sm text-success select-text>┌───────┬──────┐
+│ level │ name │
+├───────┼──────┤
+│ 3     │ Ana  │
+│ 12    │ Luis │
+└───────┴──────┘
+┌────┬────┐
+│ x  │ y  │
+├────┼────┤
+│ 1  │ 2  │
+│ 30 │ 40 │
+└────┴────┘</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Un arreglo de objetos (la cabecera son las claves del primero, en orden alfabético) o de arreglos (la primera fila es la cabecera).</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-muted>Función</text></column>
+      <column h-auto><text text-sm text-muted>Qué hace</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>log(valores...)</text></column>
+      <column h-auto><text text-sm>Imprime los valores separados por espacios. null no se imprime.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>color(color, texto)</text></column>
+      <column h-auto><text text-sm>En color: red, green, yellow, blue, magenta, cyan, white.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>error, warn, success, info, debug</text></column>
+      <column h-auto><text text-sm>Un mensaje con su símbolo y su color.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>title(texto)</text></column>
+      <column h-auto><text text-sm>Un título dentro de un recuadro.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>separator(ancho, carácter)</text></column>
+      <column h-auto><text text-sm>Una línea divisoria.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>table(arreglo)</text></column>
+      <column h-auto><text text-sm>Un arreglo de objetos o de arreglos como tabla.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>json(objeto)</text></column>
+      <column h-auto><text text-sm>Un objeto como JSON con colores.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>progress(actual, total, ancho)</text></column>
+      <column h-auto><text text-sm>Una barra de progreso (ancho 40 si no se da).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>timestamp(mensaje)</text></column>
+      <column h-auto><text text-sm>Con la hora delante.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>clear()</text></column>
+      <column h-auto><text text-sm>Limpia la consola.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>write(valores...)</text></column>
+      <column h-auto><text text-sm>Como log, sin salto de línea al final.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>stderr(valores...), stderr_write(...)</text></column>
+      <column h-auto><text text-sm>Como log y write, a la salida de errores: los mensajes no se mezclan con lo que el programa da (kintsugictl x.pz &gt; datos.json).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>tty("stdout")</text></column>
+      <column h-auto><text text-sm>true si esa salida (stdout, stderr o stdin) es una terminal. Para decidir si poner colores.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>width()</text></column>
+      <column h-auto><text text-sm>Las columnas de la terminal (80 si no es una terminal).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>input(texto, {hidden})</text></column>
+      <column h-auto><text text-sm>Escribe el texto en stderr y lee una línea; null al final de la entrada. Con hidden: true no se ve lo que se escribe (contraseñas).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>raw(true)</text></column>
+      <column h-auto><text text-sm>Cada tecla llega sin esperar a Enter y sin eco; raw(false) lo deshace (también al terminar).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>key(segundos)</text></column>
+      <column h-auto><text text-sm>La tecla pulsada ("up", "down", "left", "right", "enter", "escape", "backspace" o el carácter), o null si no se pulsa ninguna en ese tiempo. Con raw(true).</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-xl text-accent>Leer de la terminal</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>var name = console.input("Name: ");
+if (name == null) { exit(1); }            // sin entrada (Ctrl+D)
+var color = console.tty("stdout") &amp;&amp; !env("NO_COLOR");
+console.log(color ? "\e[32m" + name + "\e[0m" : name);   // \e: el carácter de escape
+
+console.raw(true);
+var key = console.key(5);                 // espera hasta 5 s
+console.raw(false);</text>
+  </column>
+  <text text-base>En el demonio, la salida de cada script (también stderr) va a su registro: kintsugictl logs NAME; input y key dan null. El ejemplo examples/language/files.pz usa todas las funciones.</text>
+</ui>

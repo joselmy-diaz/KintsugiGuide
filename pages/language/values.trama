@@ -1,0 +1,221 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Valores y variables</text>
+  <text text-lg text-muted>Números, textos, booleanos, null, arreglos, objetos y funciones.</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-muted>Tipo</text></column>
+      <column h-auto><text text-sm text-muted>Ejemplos y notas</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>Número</text></column>
+      <column h-auto><text text-sm>3, -4.5, 0.1. Uno solo para enteros y decimales: 7 / 2 == 3.5 y 8 / 4 == 2, como en JavaScript. Se imprimen sin notación científica.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>Texto</text></column>
+      <column h-auto><text text-sm>"hola" o 'hola'. + concatena y convierte: "n" + 3 == "n3".</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>Booleano</text></column>
+      <column h-auto><text text-sm>true, false.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>null</text></column>
+      <column h-auto><text text-sm>Lo que no tiene valor: una variable sin asignar, un parámetro que falta, un campo que no existe. console.log no lo imprime.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>Arreglo</text></column>
+      <column h-auto><text text-sm>[1, "a", true]. Índices desde 0.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>Objeto</text></column>
+      <column h-auto><text text-sm>{name: "Ana", "age": 30}. Claves con o sin comillas.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>Función</text></column>
+      <column h-auto><text text-sm>function f() {} o x =&gt; x * 2. Es un valor: var g = f; g().</text></column>
+    </row>
+    <separator/>
+  </column>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-values-basic" text-sm select-text>console.log(7 / 2, 8 / 4, 0.1 + 0.2 &gt; 0.3);
+console.log("n" + 3, 1 + 2 + "c");
+console.log([1, "a", true], {name: "Ana", age: 30});
+console.log(250000 * 500000);</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-values-basic" text-sm text-success select-text>3.5 2 true
+n3 3c
+[1, a, true] {age: 30, name: Ana}
+125000000000</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Un objeto se imprime con sus claves en orden alfabético.</text>
+  <text text-xl text-accent>Texto a número y la hora</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>number(x)</text></column>
+      <column h-auto><text text-sm>El número de un texto ("12" da 12, " 2.5 " da 2.5); null si no es un número entero de principio a fin ("12px", "", "0x10"). Un número se devuelve igual.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>time()</text></column>
+      <column h-auto><text text-sm>La hora del reloj: segundos desde 1970, con decimales. Para medir cuánto tarda algo, now(), que no salta si alguien cambia la hora.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>date(t, utc)</text></column>
+      <column h-auto><text text-sm>Las partes de una hora (sin t, la de ahora): {year, month 1-12, day, hour, minute, second, weekday 0-6 con 0 el domingo, yearday}. Hora local, o UTC con date(t, true). Para mostrarla: el módulo time (!# import "time") (Archivos y módulos).</text></column>
+    </row>
+    <separator/>
+  </column>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-values-time" text-sm select-text>console.log(number("12") + 1, number(" 2.5 "), number("12px") == null);
+var d = date(1709214330, true);
+console.log(d.year, d.month, d.day, d.hour + ":" + d.minute, d.weekday);</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-values-time" text-sm text-success select-text>13 2.5 true
+2024 2 29 13:45 4</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Tipos, entorno, argumentos y salida</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>type(x)</text></column>
+      <column h-auto><text text-sm>El tipo de un valor: "null", "boolean", "number", "string", "array", "object", "function" o "waiter" (una espera).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>env(name)</text></column>
+      <column h-auto><text text-sm>Una variable de entorno (env("HOME")), o null si no existe. No vale en el demonio.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>args()</text></column>
+      <column h-auto><text text-sm>Los argumentos del script: kintsugictl script.pz -- a b da ["a", "b"]; con una app, kintsugictl run APP a b. Sin argumentos, [].</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>exit(code)</text></column>
+      <column h-auto><text text-sm>Termina el script ya, también desde dentro de una función o de un evento, con un código de 0 a 255 (0 si no se da): kintsugictl sale con él, una ventana de Trama se cierra y en el demonio solo se para ese script. Sin exit, el código es 0, o 1 si hubo algún error de ejecución (❌), aunque el programa siguiera.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>to_json(x)</text></column>
+      <column h-auto><text text-sm>El valor como texto JSON, en una línea: to_json({a: [1, "x"]}) da {"a":[1,"x"]}.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>from_json(text)</text></column>
+      <column h-auto><text text-sm>El valor de un texto JSON, o null si no es JSON válido.</text></column>
+    </row>
+    <separator/>
+  </column>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-values-program" text-sm select-text>console.log(type(3), type("a"), type([1]), type(null));
+console.log(type(env("PATH")), args());
+exit(0);
+console.log("this is not printed");</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-values-program" text-sm text-success select-text>number string array null
+string []</text>
+    </column>
+  </column>
+  <text text-base>Comentarios: // hasta el final de la línea y /* bloque */.</text>
+  <text text-xl text-accent>Variables</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-values-vars" text-sm select-text>var counter = 0;     // var y let son iguales; const no se puede cambiar
+let name = "Ana";
+const LIMIT = 10;
+total = 1;           // fuera de las funciones, asignar sin declarar crea una global
+
+function add() { counter += 1; }
+add();
+add();
+console.log(name, counter, LIMIT, total);</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-values-vars" text-sm text-success select-text>Ana 2 10 1</text>
+    </column>
+  </column>
+  <column gap-2 h-auto>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Los nombres admiten letras, dígitos y _, también al principio: _c y c son distintas.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Dentro de una función, los parámetros, las variables declaradas y las que se asignan sin existir antes son locales.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Para cambiar una global desde una función, la global debe existir antes (como counter arriba).</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>!# define NAME valor sustituye el nombre por el valor al compilar.</text></column>
+    </row>
+  </column>
+  <text text-xl text-accent>Verdadero y falso</text>
+  <text text-base>En una condición o con !, son falsos false, null, 0 y "". Todo lo demás es verdadero, también un arreglo vacío.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-values-truthy" text-sm select-text>var values = [0, 1, "", "x", [], false];
+for (v in values) {
+    console.log(v ? "true " : "false", v);
+}
+var nothing = null;
+console.log(nothing ? "true" : "false", "null");
+var count = 3;
+console.log(count == 0 ? "empty" : count + " items");</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-values-truthy" text-sm text-success select-text>false 0
+true  1
+false 
+true  x
+true  []
+false false
+false null
+3 items</text>
+    </column>
+  </column>
+  <row bg-warning/15 border-warning rounded-lg p-3 gap-3 h-auto>
+    <column w-auto h-auto><text text-sm text-warning>Cuidado</text></column>
+    <column h-auto><text text-sm>Un null dentro de un arreglo u objeto literal no se guarda: [0, null, 2].length es 2 y {a: null} es {}. Así {cond ? &lt;x/&gt; : null} no deja huecos en una interfaz.</text></column>
+  </row>
+  <text text-xl text-accent>Textos con ${...}</text>
+  <text text-base>Entre comillas invertidas, ${...} mete cualquier expresión, y el texto puede ocupar varias líneas.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-values-template" text-sm select-text>var user = {name: "Ana"};
+var n = 3;
+console.log(`Hello ${user.name}, ${n} ${n == 1 ? "task" : "tasks"}`);
+console.log(`two
+lines`);</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-values-template" text-sm text-success select-text>Hello Ana, 3 tasks
+two
+lines</text>
+    </column>
+  </column>
+</ui>

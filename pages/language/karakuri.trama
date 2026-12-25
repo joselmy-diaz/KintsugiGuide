@@ -1,0 +1,161 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Juegos 2D (karakuri)</text>
+  <text text-lg text-muted>Sprites con la GPU, lógica a pasos fijos y teclado, con la interfaz de Trama encima.</text>
+  <text text-base>update recibe los segundos de cada paso y se llama siempre el mismo número de veces por segundo (rate, 120), así que el juego corre igual en cualquier monitor. draw se llama una vez por fotograma y es el único sitio donde se dibuja. Los fotogramas siguen al monitor; con vsync: false salen todos los que se puedan.</text>
+  <column bg-surface rounded-xl p-4 gap-0 h-auto>
+    <text id="script-karakuri-window" text-sm select-text>!# import "karakuri"
+!# import "trama"
+var ship = karakuri.pixels([".w.", "www", "w.w"], {w: "#dfe8ff"});
+var x = 200;
+var score = 0;
+
+function update(dt) {
+    if (karakuri.down("Left")) x -= 300 * dt;
+    if (karakuri.down("Right")) x += 300 * dt;
+    if (karakuri.pressed("Space")) score += 1;
+}
+
+function draw() { karakuri.sprite(ship, x, 250, 0, 8); }
+
+function Hud() {
+    return &lt;column p-4&gt;&lt;text size="20"&gt;Score {score}&lt;/text&gt;&lt;/column&gt;;
+}
+
+karakuri.window(Hud, {title: "Ship", width: 400, height: 300, update, draw});</text>
+  </column>
+  <text text-base>El juego se amplía con la ventana. world: {width, height} es su tamaño en sus propias unidades (si no se da, el de la ventana) y fit dice cómo se ajusta: contain, entero y centrado; expand, llena la ventana y se ve más mundo por un lado (karakuri.view dice cuánto); none, sin ampliar.</text>
+  <text text-sm text-muted>Las teclas van por su nombre: Left, Space, Return, A. Los colores son &quot;#rrggbb&quot;. Hace falta OpenGL 3.3 y un escritorio; no vale en el demonio. Un juego completo: Karakuri/examples/breakout.pz; miles de sprites: Karakuri/examples/swarm.pz.</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-muted>Función</text></column>
+      <column h-auto><text text-sm text-muted>Hace</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>karakuri.window(vista, opciones)</text></column>
+      <column h-auto><text text-sm>Abre el juego y espera a que se cierre. La vista de Trama va encima (o null). Opciones: update, rate, draw, background, world, fit, vsync, max_fps y las de trama.window.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>karakuri.image(ruta, {smooth})</text></column>
+      <column h-auto><text text-sm>Carga un PNG o JPEG y da su sprite. smooth: false deja los píxeles nítidos al ampliar.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>karakuri.pixels(filas, colores)</text></column>
+      <column h-auto><text text-sm>Un sprite dibujado con texto: cada carácter es un píxel; sin color, transparente.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>karakuri.cut(sprite, x, y, ancho, alto)</text></column>
+      <column h-auto><text text-sm>Un trozo de un sprite como otro sprite.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>karakuri.size(sprite)</text></column>
+      <column h-auto><text text-sm>{width, height} en píxeles.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>karakuri.sprite(id, x, y, angle, scale, opacity, tint)</text></column>
+      <column h-auto><text text-sm>Dibuja un sprite con el centro en x, y. El ángulo va en radianes.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>karakuri.sprites(id, xs, ys, angles, scales, opacities)</text></column>
+      <column h-auto><text text-sm>Dibuja muchos de una vez, con sus datos en listas.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>karakuri.rect(x, y, ancho, alto, color, opacity)</text></column>
+      <column h-auto><text text-sm>Un rectángulo desde su esquina de arriba a la izquierda.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>karakuri.circle(x, y, radius, color, opacity)</text></column>
+      <column h-auto><text text-sm>Un círculo.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>karakuri.line(x1, y1, x2, y2, width, color, opacity)</text></column>
+      <column h-auto><text text-sm>Una línea.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>karakuri.camera(x, y, zoom)</text></column>
+      <column h-auto><text text-sm>Lo siguiente se ve con ese punto en el centro; sin argumentos, vuelve a las coordenadas del juego.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>karakuri.view()</text></column>
+      <column h-auto><text text-sm>{width, height}: cuánto mundo se ve.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>karakuri.down(tecla), pressed, released</text></column>
+      <column h-auto><text text-sm>Está pulsada; se pulsó o se soltó desde el paso anterior.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>karakuri.mouse()</text></column>
+      <column h-auto><text text-sm>{x, y, down, pressed}.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>karakuri.stats()</text></column>
+      <column h-auto><text text-sm>{fps, frame_ms, slow_ms, worst_ms, sprites, draw_calls...}.</text></column>
+    </row>
+  </column>
+  <text text-xl text-accent>Ratón, formas y cámara</text>
+  <text text-base>karakuri.mouse() da el ratón en las coordenadas del mundo, aunque la ventana sea de otro tamaño. circle, line y rect dibujan sin imágenes, y camera mueve y amplía lo que se dibuja después. Sin interfaz encima, la vista es null.</text>
+  <column bg-surface rounded-xl p-4 gap-0 h-auto>
+    <text id="script-karakuri-mouse" text-sm select-text>!# import "karakuri"
+var balls = [];
+var time = 0;
+
+function update(dt) {
+    time += dt;
+    var mouse = karakuri.mouse();
+    if (mouse.pressed) { balls.push({x: mouse.x, y: mouse.y, speed: 0}); }
+    for (ball in balls) {
+        ball.speed += 900 * dt;
+        ball.y += ball.speed * dt;
+        if (ball.y &gt; 280) {          // el suelo: rebota y pierde fuerza
+            ball.y = 280;
+            ball.speed = ball.speed * -0.8;
+        }
+    }
+}
+
+function draw() {
+    karakuri.line(0, 292, 400, 292, 4, "#ffd34d");
+    for (ball in balls) { karakuri.circle(ball.x, ball.y, 12, "#4db8ff"); }
+    var mouse = karakuri.mouse();
+    karakuri.circle(mouse.x, mouse.y, 16 + 3 * math.sin(time * 6), "#ffffff", 0.3);
+}
+
+karakuri.window(null, {title: "Click to drop balls", width: 400, height: 300, update, draw});</text>
+  </column>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-muted>Ejemplo del repositorio</text></column>
+      <column h-auto><text text-sm text-muted>Qué enseña</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>Karakuri/examples/swarm.pz</text></column>
+      <column h-auto><text text-sm>Miles de sprites a la vez con karakuri.sprites.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>Karakuri/examples/breakout.pz</text></column>
+      <column h-auto><text text-sm>Un juego completo: teclado, ratón, vidas y niveles.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>Karakuri/examples/worm.pz</text></column>
+      <column h-auto><text text-sm>Gusanos movidos por redes neuronales, con interfaz encima. Ver Redes neuronales.</text></column>
+    </row>
+    <separator/>
+  </column>
+</ui>

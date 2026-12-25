@@ -1,0 +1,47 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Lo que todavía no hay</text>
+  <text text-lg text-muted>Para no perder tiempo buscándolo.</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-muted>Falta</text></column>
+      <column h-auto><text text-sm text-muted>Mientras tanto</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>try/catch, typeof, class</text></column>
+      <column h-auto><text text-sm>Comprobar == null; type(x); una función que devuelve un objeto.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>Closures por referencia</text></column>
+      <column h-auto><text text-sm>Una global, o un arreglo u objeto compartido.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>Índices de texto ("ab"[1])</text></column>
+      <column h-auto><text text-sm>for (c in text) o text.slice(1, 2).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>Comparar textos con &lt; y &gt;</text></column>
+      <column h-auto><text text-sm>Ordenar con sort() sin función.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>Parámetros con el resto (function f(...xs))</text></column>
+      <column h-auto><text text-sm>Recibir un arreglo: f([1, 2]).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>Claves calculadas ({[k]: v})</text></column>
+      <column h-auto><text text-sm>var o = {}; o[k] = v;</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>Patrones dentro de patrones (var {a: {b}} = x)</text></column>
+      <column h-auto><text text-sm>Dos pasos: var {a} = x; var {b} = a;</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-base>Las metas que aún no funcionan están en examples/por-lograr/, cada una con lo que le falta.</text>
+</ui>

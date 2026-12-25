@@ -1,0 +1,131 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Operadores</text>
+  <text text-lg text-muted>Aritmética, comparación, lógica, asignación y el condicional.</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-muted>Grupo</text></column>
+      <column h-auto><text text-sm text-muted>Operadores</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>Aritméticos</text></column>
+      <column h-auto><text text-sm>+ - * / % y el signo -x.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>Comparación</text></column>
+      <column h-auto><text text-sm>== != &lt; &lt;= &gt; &gt;=. &lt; y &gt; solo comparan números.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>Lógicos</text></column>
+      <column h-auto><text text-sm>&amp;&amp; || ! con cortocircuito. Como en JavaScript, &amp;&amp; y || dan uno de los operandos: null || "x" es "x", 0 &amp;&amp; 1 es 0.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>Asignación</text></column>
+      <column h-auto><text text-sm>= += -= *= /= %=, también sobre a[i] y o.campo (el índice se evalúa una vez).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>Condicional</text></column>
+      <column h-auto><text text-sm>c ? a : b. Se puede anidar: n &gt; 10 ? "a" : n &gt; 5 ? "b" : "c".</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-xl text-accent>Aritmética</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-operators-math" text-sm select-text>console.log(7 / 4, 8 / 4, 7 % 3, 7.5 % 2, -(3 - 5));
+console.log("a" + 1 + 2, 1 + 2 + "a");</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-operators-math" text-sm text-success select-text>1.75 2 1 1.5 2
+a12 3a</text>
+    </column>
+  </column>
+  <text text-sm text-muted>La división no trunca y % admite decimales.</text>
+  <text text-xl text-accent>Igualdad</text>
+  <text text-base>== compara valores simples y no convierte tipos (=== y !== son lo mismo que == y !=): "1" == 1 es false. Dos arreglos u objetos distintos no son iguales aunque tengan lo mismo.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-operators-equal" text-sm select-text>var a = [3];
+var b = a;
+console.log("1" == 1, 2 == 2.0, [3] == [3], a == b);</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-operators-equal" text-sm text-success select-text>false true false true</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Lógicos y condicional</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-operators-logic" text-sm select-text>console.log(null || "x", 0 &amp;&amp; 1, !"");
+var n = 7;
+console.log(n &gt; 10 ? "big" : n &gt; 5 ? "medium" : "small");
+var name = null;
+console.log(name || "anonymous");</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-operators-logic" text-sm text-success select-text>x 0 true
+medium
+anonymous</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Asignación compuesta</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-operators-assign" text-sm select-text>var t = {n: 1};
+t.n += 4;
+var items = [1, 2, 3];
+var i = 0;
+items[i] *= 10;      // el índice se evalúa una sola vez
+items[2] -= 1;
+console.log(t.n, items);</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-operators-assign" text-sm text-success select-text>5 [10, 2, 2]</text>
+    </column>
+  </column>
+  <row bg-warning/15 border-warning rounded-lg p-3 gap-3 h-auto>
+    <column w-auto h-auto><text text-sm text-warning>Cuidado</text></column>
+    <column h-auto><text text-sm>a || b da a si es verdadero y si no b: name || "anonymous" es un valor por defecto, pero 0 y "" también son falsos (0 || 5 es 5). Si 0 y "" valen, usa ??.</text></column>
+  </row>
+  <text text-xl text-accent>null: ?? y ?.</text>
+  <text text-base>a ?? b da b solo si a es null. a?.b, a?.[i], a?.f(x) y f?.(x) dan null si lo de la izquierda es null, sin error. Leer fuera de un arreglo es un error, salvo justo delante de ?? o ?.: list[9] ?? "none".</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-operators-null" text-sm select-text>var user = {name: "Ana", tags: ["admin"]};
+var nobody = null;
+console.log(0 ?? 5, nobody ?? "none");
+console.log(user?.tags?.[0], nobody?.tags?.[0] ?? "no tag");
+console.log(nobody?.name.toUpperCase() ?? "no name", user.save?.() ?? "no save");
+console.log(user.tags[9] ?? "no tag 9", user.tags[9]?.length ?? 0);</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-operators-null" text-sm text-success select-text>0 none
+admin no tag
+no name no save
+no tag 9 0</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Potencia, ++ y --</text>
+  <text text-base>** es la potencia. x++ y x-- son sentencias (no dan un valor dentro de una expresión).</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-operators-more" text-sm select-text>var o = {n: 1};
+o.n++;
+o.n++;
+console.log(2 ** 10, o.n);</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-operators-more" text-sm text-success select-text>1024 3</text>
+    </column>
+  </column>
+</ui>

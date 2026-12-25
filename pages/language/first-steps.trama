@@ -1,0 +1,102 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Primeros pasos</text>
+  <text text-lg text-muted>kintsugictl compila y ejecuta un script en un solo paso.</text>
+  <text text-xl text-accent>Ejecutar</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>kintsugictl program.pz        # compila y ejecuta (solo muestra errores)
+kintsugictl -d program.pz     # también la información: de dónde sale cada nombre
+kintsugictl -i program.pz     # solo genera program.pz.kbc (-o otro.kbc)
+kintsugictl page.trama        # abre un documento de Trama, sin la VM
+kintsugictl                   # la shell interactiva
+kintsugictl --help</text>
+  </column>
+  <text text-base>kintsugictl guarda el bytecode compilado (.kbc) en la carpeta desde la que se ejecuta: añade *.kbc a tu .gitignore. La VM se inicia con el primer script.</text>
+  <text text-xl text-accent>Hola</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-first-hello" text-sm select-text>var name = "Ana";
+console.log("Hello,", name);
+console.log("2 + 3 =", 2 + 3);
+console.table([{name: "Ana", level: 3}, {name: "Luis", level: 7}]);</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-first-hello" text-sm text-success select-text>Hello, Ana
+2 + 3 = 5
+┌───────┬──────┐
+│ level │ name │
+├───────┼──────┤
+│ 3     │ Ana  │
+│ 7     │ Luis │
+└───────┴──────┘</text>
+    </column>
+  </column>
+  <text text-sm text-muted>console.table pone las claves en orden alfabético. En una terminal la salida lleva colores; redirigida a un archivo, no.</text>
+  <text text-xl text-accent>Errores</text>
+  <text text-base>Cada error dice el archivo y la línea. Un error de sintaxis muestra además la línea del código y el símbolo cerca del que ocurrió, y no se ejecuta nada:</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>❌ app.pz:2: Syntax error near ']'
+      2 | var b = (1 + ];
+❌ No bytecode generated: the program has errors</text>
+  </column>
+  <text text-base>Un error al ejecutar (una variable que no existe, llamar a algo que no es una función, un argumento que no vale en una función de un módulo) se dice con su línea, y dentro de una función también su nombre; esa operación da null y el programa sigue:</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>❌ [ERROR] app.pz:7: 'nada' is not defined (no variable or function has that name)
+❌ [ERROR] app.pz:4 (in total): cannot call a number: it is not a function
+❌ [ERROR] app.pz:9: wait: 'seconds': expected Num
+❌ [ERROR] app.pz:12: 'text' is null, so it has no method 'split' (check where 'text' got its value)</text>
+  </column>
+  <text text-base>Antes de ejecutar, kintsugictl ya avisa de los nombres que el programa lee y no existen en ninguna parte (ni en el programa, ni en la VM, ni en un módulo), con el nombre parecido si lo hay. Es un aviso: el programa se ejecuta igual.</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>⚠️  app.pz:7: 'cnsole' is not defined: did you mean 'console'?</text>
+  </column>
+  <text text-base>Al compilar con -i, kintsugictl deja junto al .kbc un .kbc.map con las líneas: así kintsugiVm y la VM web también dicen archivo y línea. Sin él dan la posición en el bytecode ([0042]).</text>
+  <text text-base>Si algo da null sin que sepas por qué (un archivo que no se lee, un módulo que no responde), ejecuta con -d: la información explica el motivo.</text>
+  <text text-xl text-accent>La shell</text>
+  <text text-base>Sin archivos, kintsugictl abre una shell. Cada línea se ejecuta al momento y el valor de una expresión se muestra y queda en _. Un { abierto continúa en la línea siguiente. Ctrl+C detiene lo que se esté ejecutando.</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>❯ function double(n) { return n * 2; }
+❯ double(21)
+← 42
+❯ _ + 1
+← 43</text>
+  </column>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-muted>Orden</text></column>
+      <column h-auto><text text-sm text-muted>Qué hace</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>.help</text></column>
+      <column h-auto><text text-sm>Muestra la ayuda.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>.vars</text></column>
+      <column h-auto><text text-sm>Lista las variables definidas.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>.load file.pz</text></column>
+      <column h-auto><text text-sm>Ejecuta un archivo en la sesión.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>.clear</text></column>
+      <column h-auto><text text-sm>Limpia la pantalla.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>.exit o Ctrl+D</text></column>
+      <column h-auto><text text-sm>Sale.</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-xl text-accent>Un proyecto</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>kintsugictl init my-app        # crea la estructura base
+cd my-app &amp;&amp; kintsugictl main.pz</text>
+  </column>
+  <text text-base>El apartado Proyectos explica cada carpeta.</text>
+</ui>

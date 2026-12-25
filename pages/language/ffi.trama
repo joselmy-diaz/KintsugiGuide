@@ -1,0 +1,74 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Bibliotecas C (ffi)</text>
+  <text text-lg text-muted>Llamar a cualquier función de una biblioteca .so sin escribir un plugin.</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>!# import "ffi"
+var libc = ffi.open("libc.so.6");
+var libm = ffi.open("libm.so.6");
+var strlen = ffi.func(libc, "strlen", "size_t", ["string"]);
+var pow = ffi.func(libm, "pow", "double", ["double", "double"]);
+var printf = ffi.func(libc, "printf", "int", ["string"], {variadic: true});
+
+console.log(strlen("hola"));        // 4
+console.log(pow(2, 10));            // 1024
+printf("%s is %d years old\n", "Ana", 30);</text>
+  </column>
+  <text text-base>Lo que devuelve ffi.func es un objeto llamable: se usa como una función y se puede mirar (strlen.name, strlen.returns, strlen.args, strlen.address).</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-muted>Función</text></column>
+      <column h-auto><text text-sm text-muted>Qué hace</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>ffi.open(path)</text></column>
+      <column h-auto><text text-sm>Abre una biblioteca: {path, handle}, o null con el error. Con null abre el propio programa.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>ffi.func(lib, name, returns, [args], {variadic})</text></column>
+      <column h-auto><text text-sm>Busca la función y devuelve el objeto llamable.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>ffi.call(f, ...)</text></column>
+      <column h-auto><text text-sm>Lo mismo que f(...).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>ffi.symbol(lib, name)</text></column>
+      <column h-auto><text text-sm>La dirección de un símbolo, o null.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>ffi.string(pointer, len)</text></column>
+      <column h-auto><text text-sm>El texto de un char*.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>ffi.types()</text></column>
+      <column h-auto><text text-sm>Los nombres de los tipos.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>ffi.close(lib)</text></column>
+      <column h-auto><text text-sm>Cierra la biblioteca: sus funciones dejan de valer.</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-base>Tipos: void, bool, char, short, int, long y sus versiones sin signo, int8 a uint64, size_t, float, double, string y pointer.</text>
+  <column gap-2 h-auto>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Se compila solo si CMake encuentra libffi; el plugin es plugins/libkffi.so.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Los scripts del demonio no pueden usarlo.</text></column>
+    </row>
+  </column>
+  <row bg-warning/15 border-warning rounded-lg p-3 gap-3 h-auto>
+    <column w-auto h-auto><text text-sm text-warning>Cuidado</text></column>
+    <column h-auto><text text-sm>Una firma equivocada o una función cerrada pueden romper el proceso, como en C. Comprueba los tipos con la documentación de la biblioteca.</text></column>
+  </row>
+</ui>

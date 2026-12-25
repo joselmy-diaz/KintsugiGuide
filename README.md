@@ -1,0 +1,33 @@
+# KintsugiGuide
+
+La guía de Kintsugi y Trama en una ventana: los ejemplos se cambian y se
+ejecutan en la misma página. Escrita en Kintsugi.
+
+```sh
+./kintsugi-guide                  # o: kintsugictl main.pz
+./kintsugi-guide neural           # abre en un apartado (o trama/colors)
+kintsugictl run 'kintsugi-guide#/trama/colors'   # la instalada, en un apartado: para dar un enlace
+kintsugictl install main.pz       # en el menú de aplicaciones, como kintsugi-guide
+```
+
+La instalada detecta los cambios de esta carpeta: al abrirla se reinstala sola
+(`!# dev` en `project.pz`).
+
+| Ruta | Qué hay |
+|---|---|
+| `pages/language/`, `pages/trama/` | Los dos libros: un documento `.trama` por apartado |
+| `sections.json` | Los apartados de cada libro, en orden y por grupos |
+| `src/books.pz` | Qué está abierto, el buscador y lo que se recuerda |
+| `src/examples.pz` | Leer, editar y ejecutar los ejemplos |
+| `components/` | Lo que se ve: `shell.pz` (barras y página) y `examples.pz` |
+| `parts/ui.trama` | Las piezas que se repiten: pestañas, botones, etiquetas |
+
+- **Un apartado nuevo:** su `.trama` en `pages/LIBRO/` y su línea en `sections.json`.
+- **Sus ejemplos:** `<text id="code-X">` con `<text id="output-X">` (lo que imprime), con
+  `preview-X` (marcado de Trama) o `<text id="script-X">` (con ventana; `result-X` es su dibujo).
+- Lo que escribe: `~/.config/kintsugi-guide/state.json` (la última página) y
+  `~/.cache/kintsugi-guide/` (vistas previas y capturas). Nunca su propia carpeta.
+- **Pruebas:** `tests/pages.sh` abre cada página, ejecuta todos los ejemplos y compara su salida
+  con la de la página; `tests/ui.sh` usa la ventana con ratón y teclado grabados. Las dos aceptan
+  la ruta de otro `kintsugictl`. En Trama son las pruebas `TramaGuide_pages` y `TramaGuide_ui`.
+- Hace falta un `kintsugictl` con las bibliotecas `neural` y `karakuri` para sus ejemplos.

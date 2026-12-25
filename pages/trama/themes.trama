@@ -1,0 +1,88 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Temas</text>
+  <text text-lg text-muted>Los colores salen del tema, así que la app sigue el de quien la usa.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-themes-palette" p-6 gap-4 h-auto>
+      <row h-auto gap-2>
+        <column size-12 bg-primary border rounded-lg/>
+        <column size-12 bg-secondary border rounded-lg/>
+        <column size-12 bg-accent border rounded-lg/>
+        <column size-12 bg-success border rounded-lg/>
+        <column size-12 bg-warning border rounded-lg/>
+        <column size-12 bg-danger border rounded-lg/>
+        <column size-12 bg-canvas border rounded-lg/>
+        <column size-12 bg-surface border rounded-lg/>
+        <column size-12 bg-border border rounded-lg/>
+        <column size-12 bg-muted border rounded-lg/>
+        <column size-12 bg-text border rounded-lg/>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-themes-palette" text-sm select-text>&lt;row h-auto gap-2&gt;
+  &lt;column size-12 bg-primary border rounded-lg/&gt;
+  &lt;column size-12 bg-secondary border rounded-lg/&gt;
+  &lt;column size-12 bg-accent border rounded-lg/&gt;
+  &lt;column size-12 bg-success border rounded-lg/&gt;
+  &lt;column size-12 bg-warning border rounded-lg/&gt;
+  &lt;column size-12 bg-danger border rounded-lg/&gt;
+  &lt;column size-12 bg-canvas border rounded-lg/&gt;
+  &lt;column size-12 bg-surface border rounded-lg/&gt;
+  &lt;column size-12 bg-border border rounded-lg/&gt;
+  &lt;column size-12 bg-muted border rounded-lg/&gt;
+  &lt;column size-12 bg-text border rounded-lg/&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>El tema que tienes ahora. Cámbialo con trama theme set nord y esta página se actualiza sola.</text>
+  <text text-xl text-accent>Capas</text>
+  <column gap-2 h-auto>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>1. El tema por defecto.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>2. El de la app: trama.window(App, {theme: "nord"}), un preset o un archivo .conf.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>3. El del usuario, que manda sobre la app: --theme, si no TRAMA_THEME, si no ~/.config/trama/theme.conf.</text></column>
+    </row>
+  </column>
+  <text text-xl text-accent>trama theme</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>trama theme                        # el tema actual y los presets
+trama theme set light              # un preset
+trama theme set primary "#ff8800"  # un color (o un tamaño: text_size 20)
+trama theme unset primary          # vuelve al del preset
+trama theme reset                  # borra el tema del usuario
+trama theme path                   # dónde está el archivo</text>
+  </column>
+  <text text-base>Las ventanas abiertas aplican el cambio al momento: revisan el archivo cada medio segundo y, si a medio guardar no vale, se quedan con el de antes. La fuente no cambia en una ventana ya abierta.</text>
+  <text text-xl text-accent>Presets</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-muted>Oscuros</text></column>
+      <column h-auto><text text-sm text-muted>default, dracula, nord, tokyo-night, catppuccin-mocha, solarized-dark</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>Claros</text></column>
+      <column h-auto><text text-sm>light, catppuccin-latte, solarized-light</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-xl text-accent>El archivo</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>preset=nord
+primary=#ff8800
+font=/path/to/MyFont.ttf
+text_size=18
+button_text_size=16</text>
+  </column>
+  <text text-base>Colores base: canvas, text, muted, surface, primary, secondary, accent, success, warning, danger y border. Los de botones, campos, menús y el visor de fotogramas salen de ellos (button, button_hover, input, selection...), y también se pueden cambiar uno a uno.</text>
+  <row bg-primary/15 border-primary rounded-lg p-3 gap-3 h-auto>
+    <column w-auto h-auto><text text-sm text-primary>Nota</text></column>
+    <column h-auto><text text-sm>Usa siempre nombres del tema (primary, surface, muted...) en vez de #RRGGBB: así la interfaz cambia entera con un solo archivo. El texto se ajusta solo al fondo que tiene detrás (Colores).</text></column>
+  </row>
+</ui>

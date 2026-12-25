@@ -1,0 +1,116 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Seguridad</text>
+  <text text-lg text-muted>Qué protege Kintsugi hoy, qué se ha probado y qué falta.</text>
+  <text text-base>Estado a 17/12/2026, tras dos revisiones: una de memoria y entradas no confiables (14/12) y otra de acceso no permitido al demonio (17/12), con sus fallos ya arreglados.</text>
+  <text text-xl text-accent>Qué protege</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-40 h-auto><text text-sm text-muted>Parte</text></column>
+      <column h-auto><text text-sm text-muted>Cómo</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-40 h-auto><text text-sm text-accent select-text>Demonio</text></column>
+      <column h-auto><text text-sm>Arranca como root solo para preparar sus carpetas y baja al usuario kintsugi; si aún pudiera volver a root, se para. Los scripts nunca corren como root. Después se limita solo (Landlock y no_new_privs): solo escribe en su estado, su registro y su socket, y no puede ejecutar otros programas.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-40 h-auto><text text-sm text-accent select-text>Desde la red</text></column>
+      <column h-auto><text text-sm>El demonio no abre puertos. kintsugi-gateway (usuario propio, sin permisos) pasa WebSockets al socket, y cada conexión necesita un token remoto firmado: solo estado global y módulos, con caducidad, y se revoca al momento con kintsugictl remote remove. Sin TLS solo escucha en esta máquina. El demonio solo acepta tokens remotos si se arranca con --gateway-user.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-40 h-auto><text text-sm text-accent select-text>Instalar</text></column>
+      <column h-auto><text text-sm>kintsugi-installer corre con pkexec (contraseña de administrador), no abre rutas que elija el usuario (el script llega por la entrada estándar) y solo escribe en las carpetas del sistema.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-40 h-auto><text text-sm text-accent select-text>Tokens</text></column>
+      <column h-auto><text text-sm>Firmados con Ed25519; guardan el sha256 del .pz y del .kbc y un número de serie. El demonio rechaza un token cambiado, uno viejo, o archivos que no sean de root.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-40 h-auto><text text-sm text-accent select-text>Socket</text></column>
+      <column h-auto><text text-sm>Lo abre cualquiera (0666), pero el demonio sabe quién habla (uid, PID y hora de inicio del proceso, del núcleo) y pregunta a polkit por ese proceso. Límites: 16 conexiones por usuario, 100 órdenes por segundo, líneas y respuestas con tope.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-40 h-auto><text text-sm text-accent select-text>Permisos</text></column>
+      <column h-auto><text text-sm>Lo no concedido se niega. Los temporales viven en la memoria del demonio y mueren con el proceso; un hijo solo hereda lo que su padre tiene, con un pase aleatorio de 256 bits, del mismo usuario y si desciende de él.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-40 h-auto><text text-sm text-accent select-text>Scripts instalados</text></column>
+      <column h-auto><text text-sm>Sin fs, ffi, vm.run, open_file, vm.memory ni las funciones de trama que leen archivos o abren ventanas: sus permisos no cubren archivos ni la memoria del proceso. Los nombres tmp, daemon, demonio y kintsugi están reservados.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-40 h-auto><text text-sm text-accent select-text>TramaWeb</text></column>
+      <column h-auto><text text-sm>Escucha en 127.0.0.1 si no se pide otra cosa; sesiones con token aleatorio en una cookie HttpOnly y SameSite=Strict; Content-Security-Policy; solo sirve archivos multimedia de dentro de la carpeta del documento.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-40 h-auto><text text-sm text-accent select-text>Binarios</text></column>
+      <column h-auto><text text-sm>Lo que se instala (preset system) se compila endurecido: FORTIFY_SOURCE=3, protector de pila, PIE, RELRO completo y pila no ejecutable.</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-xl text-accent>Qué se ha probado</text>
+  <text text-base>Sin un solo desbordamiento de búfer encontrado: más de 4,8 millones de entradas con ASan y UBSan (protocolo del demonio, JSON, .kbc, .pz, marcado .trama y HTTP). Los fuzzers quedan en el proyecto (preset fuzz) y toda la suite pasa con ASan y TSan. La prueba del demonio comprueba que el alcance concedido es el único que vale.</text>
+  <text text-xl text-accent>Estado</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-28 h-auto><text text-sm text-muted>Estado</text></column>
+      <column h-auto><text text-sm text-muted>Qué</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-28 h-auto><text text-sm text-success>Arreglado</text></column>
+      <column h-auto><text text-sm>run NOMBRE daba los permisos de la app a cualquier programa de la sesión sin preguntar. Ahora, si la app tiene permisos, pide tu contraseña cada vez (si no la abriste tú, cancela) y kintsugictl solo ejecuta el bytecode que aprobó el administrador.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-28 h-auto><text text-sm text-success>Arreglado</text></column>
+      <column h-auto><text text-sm>El plugin trama leía archivos dentro del demonio, saltándose el bloqueo de fs. Ahora allí solo valen element, each y watch.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-28 h-auto><text text-sm text-success>Arreglado</text></column>
+      <column h-auto><text text-sm>Un script instalado como tmp entraba en el espacio temporal de cualquier proceso. Ese nombre y daemon, demonio y kintsugi están reservados.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-28 h-auto><text text-sm text-success>Arreglado</text></column>
+      <column h-auto><text text-sm>Una clave con salto de línea colaba otra orden en el socket; procesos de otro espacio de PIDs compartían permisos; FFmpeg podía abrir red. polkit muestra ahora también el PID de quien pide.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-28 h-auto><text text-sm text-warning>Aceptado</text></column>
+      <column h-auto><text text-sm>Un programa tuyo puede meterse en otro proceso tuyo que ya tiene permisos (LD_PRELOAD, un depurador): los permisos protegen entre usuarios y de lo que no apruebas, no de código que ya corre como tú. modules lista los módulos a cualquiera (nombres y funciones, no datos).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-28 h-auto><text text-sm text-success>Arreglado</text></column>
+      <column h-auto><text text-sm>El bytecode se verifica al cargarlo: opcodes, operandos, saltos, altura de la pila, locales y funciones. Un .kbc estropeado o manipulado no se ejecuta (invalid bytecode at byte N). Verificar no es dar permiso: un .kbc válido puede hacer lo mismo que un .pz.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-28 h-auto><text text-sm text-warning>Pendiente</text></column>
+      <column h-auto><text text-sm>Reducir lo que hace root (kintsugi-installer).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-28 h-auto><text text-sm text-success>Arreglado</text></column>
+      <column h-auto><text text-sm>El demonio autorizaba un nombre y ejecutaba otro (stop con relleno de espacios); literales de más de 255 elementos mal compilados; números JSON enormes con comportamiento indefinido.</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-xl text-accent>Compruébalo tú</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>kintsugictl permissions            # qué puede hacer cada script y cada proceso
+kintsugictl permissions verify     # tokens y archivos instalados
+ctest --preset debug-asan -R demonio
+ctest --preset fuzz                # 30 s por fuzzer</text>
+  </column>
+  <text text-base>Instalar es dar permisos para siempre: instala solo scripts y apps en los que confíes, y lee la lista que muestra kintsugictl install antes de poner la contraseña.</text>
+</ui>

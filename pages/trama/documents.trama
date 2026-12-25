@@ -1,0 +1,157 @@
+<ui gap-4 h-auto>
+  <context counter="0" name="Trama"/>
+  <text text-3xl>Documentos .trama</text>
+  <text text-lg text-muted>Interfaces sin código: Trama ejecuta sus propias acciones.</text>
+  <text text-base>Un documento .trama es solo marcado. Sus variables se declaran con &lt;context&gt; y los eventos son acciones de Trama. Esta misma página es un documento: el contador de abajo funciona.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-documents-counter" p-6 gap-4 h-auto>
+      <row h-auto gap-3 items-center>
+        <button w-auto p-3 rounded-lg onClick="inc counter">Add</button>
+        <button w-auto p-3 rounded-lg bg-secondary onClick="set counter = 0">Reset</button>
+        <text text-2xl bind="counter"/>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-documents-counter" text-sm select-text>&lt;row h-auto gap-3 items-center&gt;
+  &lt;button w-auto p-3 rounded-lg onClick="inc counter"&gt;Add&lt;/button&gt;
+  &lt;button w-auto p-3 rounded-lg bg-secondary onClick="set counter = 0"&gt;Reset&lt;/button&gt;
+  &lt;text text-2xl bind="counter"/&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Con &lt;context counter="0"/&gt; al principio del documento.</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>kintsugictl page.trama                    # sin la VM
+kintsugictl page.trama --size 1280x720
+kintsugictl page.trama --theme nord
+kintsugictl page.trama --check            # solo valida
+kintsugictl page.trama --frames 3 --capture shot.png</text>
+  </column>
+  <text text-xl text-accent>context y bind</text>
+  <text text-base>&lt;context name="valor"/&gt; declara las variables del documento (hasta 32). bind="name" las conecta con un texto o un campo: lo que escribas abajo aparece al lado.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-documents-bind" p-6 gap-4 h-auto>
+      <row h-auto gap-3 items-center>
+        <input bind="name" placeholder="Your name" w-64/>
+        <text text-muted>Hello,</text>
+        <text text-accent bind="name"/>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-documents-bind" text-sm select-text>&lt;row h-auto gap-3 items-center&gt;
+  &lt;input bind="name" placeholder="Your name" w-64/&gt;
+  &lt;text text-muted&gt;Hello,&lt;/text&gt;
+  &lt;text text-accent bind="name"/&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Acciones</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-muted>Acción</text></column>
+      <column h-auto><text text-sm text-muted>Qué hace</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>set x = expresión</text></column>
+      <column h-auto><text text-sm>Asigna. Las expresiones aceptan + - * / y paréntesis.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>inc x, dec x</text></column>
+      <column h-auto><text text-sm>Suma o resta 1.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>toggle x</text></column>
+      <column h-auto><text text-sm>Cambia un booleano.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>emit texto</text></column>
+      <column h-auto><text text-sm>Escribe un texto o una variable en la salida.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>render page.trama</text></column>
+      <column h-auto><text text-sm>Carga otro documento en la misma ventana.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>navigate id page.trama</text></column>
+      <column h-auto><text text-sm>Cambia lo que muestra un outlet, sin cambiar la página.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>replay id</text></column>
+      <column h-auto><text text-sm>Vuelve a empezar las animaciones (animate-*, enter-*) del elemento con ese id y de lo que tiene dentro.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>if (c) { ... } else { ... }</text></column>
+      <column h-auto><text text-sm>Condicionales anidables: == != &lt; &lt;= &gt; &gt;= y variables booleanas.</text></column>
+    </row>
+    <separator/>
+  </column>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-documents-actions" p-6 gap-4 h-auto>
+      <row h-auto gap-3 items-center>
+        <button w-auto p-3 rounded-lg onClick="dec counter">-</button>
+        <button w-auto p-3 rounded-lg onClick="inc counter; inc counter">+2</button>
+        <button w-auto p-3 rounded-lg bg-secondary onClick="if (counter > 9) { set counter = 0 } else { set counter = counter * 2 }">x2 (max 10)</button>
+        <text text-2xl bind="counter"/>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-documents-actions" text-sm select-text>&lt;row h-auto gap-3 items-center&gt;
+  &lt;button w-auto p-3 rounded-lg onClick="dec counter"&gt;-&lt;/button&gt;
+  &lt;button w-auto p-3 rounded-lg onClick="inc counter; inc counter"&gt;+2&lt;/button&gt;
+  &lt;button w-auto p-3 rounded-lg bg-secondary onClick="if (counter &gt; 9) { set counter = 0 } else { set counter = counter * 2 }"&gt;x2 (max 10)&lt;/button&gt;
+  &lt;text text-2xl bind="counter"/&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Las acciones se encadenan con ;. En un documento, este ejemplo y el primero usan la misma variable counter; en esta guía cada ejemplo tiene su propia copia.</text>
+  <text text-xl text-accent>Subpáginas</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>&lt;row&gt;
+  &lt;column w-56 gap-2&gt;
+    &lt;button onClick="navigate panel settings/general.trama"&gt;General&lt;/button&gt;
+    &lt;button onClick="navigate panel settings/appearance.trama"&gt;Appearance&lt;/button&gt;
+  &lt;/column&gt;
+  &lt;outlet id="panel" src="settings/general.trama"/&gt;
+&lt;/row&gt;</text>
+  </column>
+  <text text-base>Cada subpágina visitada conserva su propio contexto mientras siga abierta. render, en cambio, reemplaza la página entera. Las rutas son relativas al documento. Esta guía muestra cada ejemplo de esta página en su propio outlet, con el &lt;context&gt; de la página.</text>
+  <text text-xl text-accent>Comentarios</text>
+  <text text-base>Lo comentado no llega al documento: sirve para notas y para quitar un trozo sin borrarlo.</text>
+  <column bg-surface rounded-xl p-4 gap-0 h-auto>
+    <text text-sm select-text>&lt;!-- Página de ajustes --&gt;
+&lt;ui p-4 /* relleno */ gap-2 // espacio entre hijos
+    bg-surface&gt;
+  &lt;!-- &lt;text&gt;oculto&lt;/text&gt; --&gt;
+  &lt;text&gt;Hola &lbrace;/* nota */&rbrace; mundo&lt;/text&gt;
+&lt;/ui&gt;</text>
+  </column>
+  <column gap-2 h-auto>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>&lt;!-- ... --&gt; entre etiquetas, también antes y después de &lt;ui&gt;, y de varias líneas.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>&lbrace;/* ... */&rbrace; dentro de un texto, como en JSX.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>/* ... */ y // ... entre los atributos de una etiqueta. En un texto, // es texto (puede ser una dirección web).</text></column>
+    </row>
+  </column>
+  <text text-base>Lo mismo vale en el marcado de los scripts .pz.</text>
+  <text text-xl text-accent>Escribir &lt; en un texto</text>
+  <text text-base>Un texto de un .trama no puede tener &lt; tal cual: escribe &amp;lt; (y &amp;gt;, &amp;amp;, &amp;quot;; &amp;lbrace; y &amp;rbrace; para { y }, por ejemplo para escribir &lbrace;/* sin que sea un comentario). Esta guía lo usa en todos sus ejemplos de marcado.</text>
+  <row bg-primary/15 border-primary rounded-lg p-3 gap-3 h-auto>
+    <column w-auto h-auto><text text-sm text-primary>Nota</text></column>
+    <column h-auto><text text-sm>Los documentos se leen al abrirlos: se editan y se vuelven a abrir sin recompilar. --check valida también los nombres de variables y acciones.</text></column>
+  </row>
+</ui>

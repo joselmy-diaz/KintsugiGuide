@@ -1,0 +1,206 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Varios archivos</text>
+  <text text-lg text-muted>include, import y connect: se escriben parecido pero hacen cosas distintas.</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-muted></text></column>
+      <column h-auto><text text-sm text-muted>include / import / connect</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-accent select-text>Qué es</text></column>
+      <column h-auto><text text-sm>Pegar el texto / una copia privada con su espacio de nombres / un servicio compartido en el demonio.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-accent select-text>Dónde corre</text></column>
+      <column h-auto><text text-sm>En tu programa / en tu programa / en la VM del módulo, en el demonio.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-accent select-text>Nombres</text></column>
+      <column h-auto><text text-sm>Globales (pueden chocar) / lib.x, lib.f() / g.x, g.f().</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-accent select-text>Leer lib.x</text></column>
+      <column h-auto><text text-sm>— / siempre el valor actual, sin coste / una copia pedida al demonio.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-accent select-text>lib.x = v</text></column>
+      <column h-auto><text text-sm>— / error: solo cambia con sus funciones / error: solo cambia con sus funciones.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-accent select-text>Qué se ve</text></column>
+      <column h-auto><text text-sm>Todo / lo de su !# export (o todo si no tiene) / lo de su !# export.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-accent select-text>Si falta</text></column>
+      <column h-auto><text text-sm>Aviso y sigue / aviso y lib.x da null / sin instalar es un error; en el demonio, aviso y null.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-accent select-text>Datos entre programas</text></column>
+      <column h-auto><text text-sm>No / no: cada programa tiene su copia / sí: todos ven los mismos.</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-xl text-accent>¿Cuál uso?</text>
+  <column gap-2 h-auto>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Funciones de ayuda, componentes de Trama, constantes: !# import.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Algo que deba ser lo mismo para todos los programas (una lista de tareas, el estado de la casa) o sobrevivir a reinicios: un módulo con !# module y !# connect.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>!# include solo para trocear un archivo grande en partes que se comportan como si estuvieran juntas.</text></column>
+    </row>
+  </column>
+  <text text-xl text-accent>!# import</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>// inventory.pz
+!# export items, total, add
+var items = [];
+var total = 0;
+var secret = "hidden";
+function add(name) { items.push(name); total += 1; return total; }
+
+// main.pz
+!# import "./inventory.pz" in inv
+inv.add("bread");
+console.log(inv.total);   // 1: siempre el valor actual
+inv.total = 5;            // ❌ only changes through its functions
+inv.secret;               // ❌ does not export "secret"
+var total = 99;           // no choca con inv.total</text>
+  </column>
+  <column gap-2 h-auto>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>inv.x se reescribe al compilar al nombre oculto de la variable, así que siempre da el valor actual y no cuesta nada al ejecutar. Lo mismo con las etiquetas de Trama: &lt;ui.Card/&gt;.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>inv solo, como valor, es un objeto con lo exportado: sus funciones sirven, pero sus variables son las del momento del import.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Cada archivo se carga una sola vez aunque se importe varias veces; los imports circulares son un error.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Importar un archivo con !# module hace una copia (y se avisa): para usar el instalado, !# connect.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Si un parámetro se llama igual que un archivo importado, el nombre se trata como el archivo: usa otro nombre.</text></column>
+    </row>
+  </column>
+  <text text-xl text-accent>Plugins: se importan los que se usan</text>
+  <text text-base>console, math y las funciones globales (wait, now, number, time, date...) están siempre. fs, ffi, vm, daemon y trama hay que importarlos en cada archivo que los usa, así se ve de qué depende.</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>!# import "fs"
+!# import "trama"
+!# import "fs" in files     // con otro nombre: files.read(...)
+
+console.log(fs.exists("notes.txt"));
+// sin el import: ❌ app.pz:3: fs.exists: the module fs is not imported</text>
+  </column>
+  <column gap-2 h-auto>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Importar no cuesta nada: el plugin se abre igual que antes, la primera vez que se usa.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>!# import "tramaweb" es trama en el navegador: el código sigue usando trama.* (ver TramaWeb).</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Cada archivo importa los suyos: un include o un import no se los pasa al que lo incluye.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>En la shell no hace falta. El código de vm.run es otro programa: importa lo que use.</text></column>
+    </row>
+  </column>
+  <text text-xl text-accent>La biblioteca de Kintsugi</text>
+  <text text-base>Módulos que vienen dentro de kintsugictl: se importan solo con su nombre ("time"), sin .pz ni ./ y sin archivo al lado del programa. Un archivo tuyo siempre lleva .pz o una ruta ("./time.pz").</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-modules-lib" text-sm select-text>!# import "time" in clock
+console.log(clock.format_utc(1709214330, "ddd DD MMM YYYY, HH:mm"));
+console.log(clock.pad(5, 2));</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-modules-lib" text-sm text-success select-text>Thu 29 Feb 2024, 13:45
+05</text>
+    </column>
+  </column>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-muted>Módulo</text></column>
+      <column h-auto><text text-sm text-muted>Qué da</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>time</text></column>
+      <column h-auto><text text-sm>format(t, patrón) y format_utc: YYYY, MM, DD, HH, mm, ss, ddd (día) y MMM (mes); t null es ahora. ago(t): "just now", "5 minutes ago"... pad(n, cifras), day_name(weekday), month_name(mes).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>test</text></column>
+      <column h-auto><text text-sm>Pruebas para kintsugictl test: test(nombre, función), equal(valor, esperado), not_equal, ok(valor) y near(número, esperado) para decimales. Ver Proyectos.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>neural</text></column>
+      <column h-auto><text text-sm>Redes neuronales pequeñas: create([entradas, ocultas, salidas]), run(net, entradas), copy, child(a, b, cambio) para evolucionar. set_code(net, capa, neurona, código) cambia lo que calcula una neurona: una fórmula con sum ("max(sum, 0)", "sum &gt; 0 ? 1 : -1") o un nombre de PRESETS; da qué está mal, o null. clock(segundos), tick(reloj, dt) y step(reloj) llevan el ciclo; reloj.cycle y reloj.paused se cambian.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>neural/onnx</text></column>
+      <column h-auto><text text-sm>Guardar y abrir esas redes en ONNX, el formato de PyTorch, onnxruntime o Netron: save(net, ruta), load(ruta) (null si no se puede) y error(), el motivo. Abre redes de una capa detrás de otra.</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-sm text-muted>Están escritos en Kintsugi, en lib/ del proyecto. Para cambiarlos sin recompilar: KINTSUGI_LIB=/ruta/a/lib.</text>
+  <text text-xl text-accent>!# connect</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>!# connect "./global.pz" in global   // por archivo: install instala también global.pz
+!# connect "global" in global        // por nombre: el módulo ya instalado
+var t = global.tasks;                // copia del valor actual, pedida al demonio
+global.add("Write the guide");       // la función corre dentro del módulo</text>
+  </column>
+  <column gap-2 h-auto>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Cada global.x es una petición al demonio: guárdalo en una variable si lo usas en un bucle.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Sin instalar, si el demonio está en marcha pero el módulo no, es un error que dice cómo instalarlo. Sin demonio, el script corre con un aviso y global.x da null.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>En un script instalado, un módulo que no está da un aviso (una vez) y null: los scripts arrancan en cualquier orden.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Una vista de Trama que lee global.x se actualiza sola cuando otro programa lo cambia.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>En un evento de Trama (onClick...), global.add(x) espera sin congelar la ventana. Un módulo atiende las llamadas de una en una; si dos módulos se llamarían en círculo, la llamada da null en el acto.</text></column>
+    </row>
+  </column>
+  <text text-xl text-accent>project.pz</text>
+  <text text-base>Un project.pz en la carpeta del script, o en una de arriba hasta la que tiene .git, declara !# connect y !# permission para todos los .pz del proyecto, el nombre y el icono de la app en el menú (!# name, !# icon) y los archivos que se instalan con ella (!# files). kintsugictl -d program.pz muestra qué project.pz se aplicó y de dónde viene cada nombre.</text>
+</ui>

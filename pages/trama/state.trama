@@ -1,0 +1,217 @@
+<ui gap-4 h-auto>
+  <context name="Ana"/>
+  <text text-3xl>Estado y eventos</text>
+  <text text-lg text-muted>La ventana se vuelve a dibujar sola cuando cambia una variable global.</text>
+  <text text-xl text-accent>trama.window</text>
+  <text text-base>trama.window(view, options) abre una ventana y espera a que se cierre. Si view es una función, cada vez que cambia una variable global (en un evento, en un bind o en un observador) la función se vuelve a llamar y el documento se reconstruye. El foco y el desplazamiento se conservan. Si view es un objeto de Trama, el documento es fijo.</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-40 h-auto><text text-sm text-muted>Opción</text></column>
+      <column h-auto><text text-sm text-muted>Qué hace</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-40 h-auto><text text-sm text-accent select-text>title</text></column>
+      <column h-auto><text text-sm>El título de la ventana.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-40 h-auto><text text-sm text-accent select-text>width, height</text></column>
+      <column h-auto><text text-sm>El tamaño en píxeles; sin ellos se abre maximizada.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-40 h-auto><text text-sm text-accent select-text>x, y</text></column>
+      <column h-auto><text text-sm>Dónde se abre (si no, centrada).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-40 h-auto><text text-sm text-accent select-text>theme</text></column>
+      <column h-auto><text text-sm>El tema de la app: un preset ("nord", "light"...) o un archivo .conf. El tema del usuario manda sobre él.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-40 h-auto><text text-sm text-accent select-text>onframe</text></column>
+      <column h-auto><text text-sm>Una función que se llama en cada fotograma con {time, dt, frame, x, y, width, height...}.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-40 h-auto><text text-sm text-accent select-text>fps, max_fps, vsync</text></column>
+      <column h-auto><text text-sm>El visor de fotogramas (también F3) y el límite de fotogramas por segundo. vsync: false no espera al monitor.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-40 h-auto><text text-sm text-accent select-text>widget, class</text></column>
+      <column h-auto><text text-sm>widget: true o {anchor: "top right", margin: 20}: un widget de escritorio. Por ahora en Hyprland: flotante, en todos los escritorios, sin borde ni foco y en esa esquina; en otro escritorio, una ventana normal. class: la clase de la ventana para las reglas del escritorio (Trama/examples/interfaces/system-widget.pz).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-40 h-auto><text text-sm text-accent select-text>transparent</text></column>
+      <column h-auto><text text-sm>transparent: true deja ver el escritorio donde la vista no pinta nada o pinta con opacidad (&lt;ui bg-canvas/60&gt;). El desenfoque de lo de detrás lo pone el escritorio: Hyprland lo hace si tiene decoration:blur; en otros puede haber solo transparencia. Trama no sabe qué hay detrás: deja el fondo de un texto a 60 o más para que se lea (Trama/examples/interfaces/glass.pz).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-40 h-auto><text text-sm text-accent select-text>menu</text></column>
+      <column h-auto><text text-sm>El menú del clic derecho: una lista de {label, onselect, enabled} y "-" para una línea, o una función que la devuelve (se llama al abrir el menú, con {id}). Una etiqueta con menu={...} bajo el ratón pone el suyo en vez del de la ventana; sin opciones no se abre nada. onselect recibe {label, id} (Trama/examples/interfaces/context-menu.pz).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-40 h-auto><text text-sm text-accent select-text>frames, capture</text></column>
+      <column h-auto><text text-sm>Cierra después de N frames y guarda el último en un PNG (pruebas con SDL_VIDEODRIVER=dummy).</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-xl text-accent>Eventos</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="result-state-filter" p-6 gap-4 h-auto>
+      <column w-auto h-auto gap-3>
+        <row h-auto gap-2>
+          <button w-auto p-2 rounded-md bg-primary>all</button>
+          <button w-auto p-2 rounded-md bg-surface>pending</button>
+        </row>
+        <text>Milk</text>
+        <text>Bread</text>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="script-state-filter" text-sm select-text>!# import "trama"
+var filter = "all";
+var items = [{name: "Milk", done: true}, {name: "Bread", done: false}];
+
+function Tab({value}) {
+    return &lt;button w-auto p-2 rounded-md bg-primary={filter == value} bg-surface={filter != value}
+                   onClick={() =&gt; { filter = value; }}&gt;{value}&lt;/button&gt;;
+}
+
+function App() {
+    var shown = items.filter(i =&gt; filter == "all" || !i.done);
+    return &lt;column p-6 gap-3&gt;
+        &lt;row h-auto gap-2&gt;&lt;Tab value="all"/&gt;&lt;Tab value="pending"/&gt;&lt;/row&gt;
+        {shown.map(i =&gt; &lt;text&gt;{i.name}&lt;/text&gt;)}
+    &lt;/column&gt;;
+}
+
+trama.window(App, {width: 320, height: 200});</text>
+    </column>
+  </column>
+  <text text-base>Un evento recibe una función, un closure (que recuerda value) o el nombre de una función: onClick="save". La función recibe {event: "onClick", id: "..."}, que puede ignorar. Eventos: onClick, onhover, onwheel, onmousedown, onmouseup, onkeydown, onkeyup, onkey y onresize (en &lt;ui&gt;); en un campo, onChange (cambió) y onSubmit (Intro en un &lt;input&gt;), con {value}; los de teclas traen además {key, text, ctrl, shift, alt, field}: onkey llega con cada tecla (también al mantenerla) y con lo escrito, field dice si un campo tiene el foco y, con Ctrl+V, paste es el texto del portapapeles; onwheel trae {dx, dy}; para arrastrar y soltar, ondragstart, ondragend, ondragenter, ondragleave y ondrop (mira Arrastrar y soltar).</text>
+  <text text-base>Un evento puede esperar con await sin congelar la ventana: la función se para, la ventana se sigue dibujando y, cuando la espera termina, sigue donde estaba (Trama/examples/interfaces/loading.pz).</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>function load() {
+    status = "Loading...";
+    var text = await open_file("data.txt");   // la ventana sigue respondiendo
+    status = "Read " + text.length + " characters";
+}</text>
+  </column>
+  <text text-xl text-accent>bind</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="result-state-bind" p-6 gap-4 h-auto>
+      <column w-auto h-auto gap-3>
+        <input bind="name" placeholder="Your name" w-64/>
+        <text>Hello, Ana!</text>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="script-state-bind" text-sm select-text>!# import "trama"
+var name = "Ana";
+
+function App() {
+    return &lt;column p-6 gap-3&gt;
+        &lt;input bind={name} placeholder="Your name" w-64/&gt;
+        &lt;text&gt;Hello, {name}!&lt;/text&gt;
+    &lt;/column&gt;;
+}
+
+trama.window(App, {width: 320, height: 140});</text>
+    </column>
+  </column>
+  <column gap-2 h-auto>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>bind={variable} enlaza con una variable global: &lt;text&gt; la muestra e &lt;input&gt; la cambia. También el campo de un objeto: bind={form.name}, o bind={task.title} dentro de un map.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Las llaves pasan la variable, no su valor: solo admiten un nombre o un campo (bind={a + 1} es un error al compilar). En un script, bind="name" también es un error; las comillas solo valen en los documentos .trama, donde las variables son las del &lt;context&gt;.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Si la variable era un número y se escribe un número, sigue siendo un número.</text></column>
+    </row>
+  </column>
+  <text text-xl text-accent>Observadores</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>!# import "trama"
+trama.watch("name", (now, before) =&gt; {
+    console.log("name changed from", before, "to", now);
+});</text>
+  </column>
+  <text text-base>Se comprueban en cada frame, así que solo se ejecutan mientras hay una ventana abierta. Vigilan variables del programa principal: dentro de un archivo importado sus variables tienen un nombre oculto.</text>
+  <text text-xl text-accent>Marcado desde un texto</text>
+  <text text-base>trama.parse(texto) convierte marcado .trama en un objeto de Trama, el mismo que escribirlo en el código: se usa como cualquier vista. Se comprueba igual que un documento (etiquetas, utilidades, &lt;context&gt;, acciones); si algo no vale, devuelve {error, line}. Sin &lt;ui&gt; de raíz, devuelve lo que hay dentro (uno o un arreglo). El segundo argumento, opcional, es la ruta del documento para sus rutas relativas (&lt;image src&gt;).</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-state-parse" text-sm select-text>!# import "trama"
+var view = trama.parse("&lt;column p-4 gap-2&gt;&lt;text&gt;Hi&lt;/text&gt;&lt;/column&gt;");
+console.log(view.trama, view.attrs.padding, view.children.length);
+var bad = trama.parse("&lt;column&gt;\n  &lt;txt/&gt;\n&lt;/column&gt;");
+console.log("line", bad.line + ":", bad.error);</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-state-parse" text-sm text-success select-text>column 16 1
+line 2: unknown tag: &lt;txt&gt;</text>
+    </column>
+  </column>
+  <text text-base>Con un &lt;textarea&gt; se escribe una interfaz y se ve al momento:</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="result-state-live" p-6 gap-4 h-auto>
+      <row h-auto gap-4>
+        <column w-80 h-auto p-2 bg-surface border rounded-lg>
+          <text text-sm>&lt;column p-4 gap-2&gt;</text>
+          <text text-sm>    &lt;text text-2xl&gt;Hello&lt;/text&gt;</text>
+          <text text-sm>&lt;/column&gt;</text>
+        </column>
+        <column p-4 gap-2 h-auto><text text-2xl>Hello</text></column>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="script-state-live" text-sm select-text>!# import "trama"
+var code = "&lt;column p-4 gap-2&gt;\n    &lt;text text-2xl&gt;Hello&lt;/text&gt;\n&lt;/column&gt;";
+function App() {
+    var view = trama.parse(code);
+    var result = view.error == null ? view
+        : &lt;text text-danger&gt;{"line " + view.line + ": " + view.error}&lt;/text&gt;;
+    return &lt;row p-4 gap-4&gt;
+        &lt;textarea bind={code} w-80 h-48/&gt;
+        &lt;column w-full gap-2&gt;{result}&lt;/column&gt;
+    &lt;/row&gt;;
+}
+trama.window(App, {title: "Live markup", width: 720, height: 280});</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Para depurar</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-muted>Función</text></column>
+      <column h-auto><text text-sm text-muted>Devuelve</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>trama.markup(view)</text></column>
+      <column h-auto><text text-sm>El documento como texto .trama.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>trama.check(view)</text></column>
+      <column h-auto><text text-sm>true si es válido; si no, false y el motivo en stderr.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>trama.parse(text, path)</text></column>
+      <column h-auto><text text-sm>Lo contrario de markup: un texto .trama como objeto de Trama, o {error, line}.</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-base>El clic derecho abre el menú que pone la app (opción menu y atributo menu={...}). F3 muestra el visor de fotogramas.</text>
+</ui>

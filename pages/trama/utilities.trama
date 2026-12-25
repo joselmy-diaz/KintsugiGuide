@@ -1,0 +1,120 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Utilidades de estilo</text>
+  <text text-lg text-muted>Los estilos se escriben como en Tailwind CSS, con atributos sin valor.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-utilities-intro" p-6 gap-4 h-auto>
+      <row w-auto h-auto p-4 gap-3 bg-surface rounded-xl items-center border>
+        <rect size-10 rounded-full bg-primary/>
+        <text text-lg text-muted>Hello</text>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-utilities-intro" text-sm select-text>&lt;row w-auto h-auto p-4 gap-3 bg-surface rounded-xl items-center border&gt;
+  &lt;rect size-10 rounded-full bg-primary/&gt;
+  &lt;text text-lg text-muted&gt;Hello&lt;/text&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-base>Cada utilidad se convierte, al crear el nodo, en el atributo de siempre: p-4 es padding="16", bg-surface es background="surface". El ejemplo de arriba es lo mismo que el de abajo. Valen en los scripts, en los documentos .trama y en TramaWeb.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-utilities-attributes" p-6 gap-4 h-auto>
+      <row width="auto" height="auto" padding="16" gap="12" background="surface" radius="12" valign="center" border="border">
+        <rect width="40" height="40" radius="9999" color="primary"/>
+        <text size="18" color="muted">Hello</text>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-utilities-attributes" text-sm select-text>&lt;row width="auto" height="auto" padding="16" gap="12" background="surface" radius="12" valign="center" border="border"&gt;
+  &lt;rect width="40" height="40" radius="9999" color="primary"/&gt;
+  &lt;text size="18" color="muted"&gt;Hello&lt;/text&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-xl text-accent>Por familias</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-muted>Página</text></column>
+      <column h-auto><text text-sm text-muted>Utilidades</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>Espaciado</text></column>
+      <column h-auto><text text-sm>p-N, px-N, py-N, pt/pr/pb/pl-N, gap-N</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>Tamaño</text></column>
+      <column h-auto><text text-sm>w-N, h-N, size-N, w-full, h-auto</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>w-full text-center</text></column>
+      <column h-auto><text text-sm>Un &lt;text&gt; mide lo que su texto; con w-full, h-full o size-full ocupa todo el espacio. Dentro, text-left, text-center o text-right (o items-*) lo ponen a lo ancho y justify-center o justify-end, a lo alto.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>Colores</text></column>
+      <column h-auto><text text-sm>bg-COLOR, text-COLOR, bg-primary/50, bg-[#ff8800]</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>Tipografía</text></column>
+      <column h-auto><text text-sm>text-xs ... text-9xl, text-[20], underline, select-text</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>Bordes</text></column>
+      <column h-auto><text text-sm>border, border-COLOR, border-N, border-none, rounded-*</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>Layout</text></column>
+      <column h-auto><text text-sm>flex-row, flex-col, items-*, justify-* (también between), center, min-w-N, max-w-N, min-h-N, max-h-N, grid-cols-N, object-*</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>Efectos</text></column>
+      <column h-auto><text text-sm>opacity-N, shadow-*, shadow-COLOR</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>Estados y transiciones</text></column>
+      <column h-auto><text text-sm>hover:, active:, focus:, transition, duration-N, delay-N, ease-*, translate-*, scale-*, rotate-*, animate-*</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>Diseño adaptable</text></column>
+      <column h-auto><text text-sm>sm: md: lg: xl: 2xl: delante de cualquiera</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-xl text-accent>Reglas</text>
+  <column gap-2 h-auto>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Un atributo escrito con su nombre (padding="8") gana a la utilidad; entre utilidades gana la última. Un lado (px-4) o un tamaño de pantalla (md:p-6) no los quita un p-1 de después: se cambian con su nombre (px-1, md:p-1).</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>En un script se aplican o no con un booleano: &lt;button bg-primary={active} bg-surface={!active}&gt;.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Los prefijos sm: md: lg: xl: 2xl: (diseño adaptable) y hover: active: focus: (estados) van delante: md:flex-col, hover:bg-primary, focus:border-0.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Una utilidad que no existe o que la etiqueta no acepta es un error con su nombre: this utility does not apply to &lt;text&gt;: 'p-4'.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Los colores del tema se resuelven al dibujar, así que cambian con el tema.</text></column>
+    </row>
+  </column>
+  <row bg-primary/15 border-primary rounded-lg p-3 gap-3 h-auto>
+    <column w-auto h-auto><text text-sm text-primary>Nota</text></column>
+    <column h-auto><text text-sm>La extensión de VS Code autocompleta las utilidades y, al pasar el ratón por una, muestra el atributo que da en esa etiqueta.</text></column>
+  </row>
+  <text text-xl text-accent>Reutilizar una lista: class</text>
+  <text text-base>class lleva las utilidades en un texto, así que se pueden guardar en una variable: var card = "p-4 bg-surface rounded-lg"; y luego &lt;column class={card} gap-2&gt;. Lo que va detrás gana.</text>
+</ui>

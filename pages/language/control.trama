@@ -1,0 +1,116 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Control de flujo</text>
+  <text text-lg text-muted>if, switch, while, for de C, for-in y break/continue.</text>
+  <text text-xl text-accent>if y else</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-control-if" text-sm select-text>function size(n) {
+    if (n &gt; 5) {
+        return "big";
+    } else if (n &gt; 2) {
+        return "medium";
+    } else {
+        return "small";
+    }
+}
+console.log(size(9), size(3), size(1));</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-control-if" text-sm text-success select-text>big medium small</text>
+    </column>
+  </column>
+  <text text-xl text-accent>switch</text>
+  <text text-base>Compara el valor con cada case, en orden y como ==. Varios case seguidos comparten el mismo código, y default vale si no encaja ninguno, esté donde esté.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-control-switch" text-sm select-text>function label(status) {
+    switch (status) {
+        case "ok":
+        case "done": return "ready";
+        case "error": return "failed";
+        default: return "unknown";
+    }
+}
+console.log(label("done"), label("error"), label(3));
+
+for (n in 4) {
+    switch (n) {
+        case 0: continue;
+        case 1: console.log("one"); break;
+        default: console.log("many", n);
+    }
+}</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-control-switch" text-sm text-success select-text>ready failed unknown
+one
+many 2
+many 3</text>
+    </column>
+  </column>
+  <text text-sm text-muted>A diferencia de JavaScript, un case no sigue en el siguiente: acaba solo y el break sobra (aunque se puede poner). break sale del switch; continue sigue con el bucle de fuera.</text>
+  <text text-xl text-accent>while y for</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-control-loops" text-sm select-text>var i = 0;
+while (i &lt; 3) { i += 1; }
+console.log("while:", i);
+
+var squares = [];
+for (var k = 1; k &lt;= 4; k = k + 1) { squares.push(k * k); }
+console.log("for:", squares);</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-control-loops" text-sm text-success select-text>while: 3
+for: [1, 4, 9, 16]</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Cualquiera de las tres partes del for de C puede faltar.</text>
+  <text text-xl text-accent>for-in</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-control-forin" text-sm select-text>for (x in [10, 20]) { console.log("value", x); }
+for (k in {a: 1, b: 2}) { console.log("key", k); }
+for (c in "año") { console.log("letter", c); }
+for i in 3 { console.log("number", i); }</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-control-forin" text-sm text-success select-text>value 10
+value 20
+key a
+key b
+letter a
+letter ñ
+letter o
+number 0
+number 1
+number 2</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Sobre un arreglo da los valores; sobre un objeto, las claves; sobre un texto, las letras; sobre un número n, de 0 a n - 1 (los paréntesis son opcionales).</text>
+  <text text-xl text-accent>break y continue</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-control-break" text-sm select-text>var found = [];
+for (n in 10) {
+    if (n % 2 == 0) { continue; }
+    if (n &gt; 7) { break; }
+    found.push(n);
+}
+console.log(found);</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-control-break" text-sm text-success select-text>[1, 3, 5, 7]</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Valen en todos los bucles y solo afectan al más interno. Dentro de un switch, break sale del switch.</text>
+  <row bg-primary/15 border-primary rounded-lg p-3 gap-3 h-auto>
+    <column w-auto h-auto><text text-sm text-primary>Nota</text></column>
+    <column h-auto><text text-sm>Con una sola sentencia, if, else, while y for no necesitan llaves: if (n == 0) return; No hay try/catch: comprueba == null.</text></column>
+  </row>
+</ui>

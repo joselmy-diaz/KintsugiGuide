@@ -1,0 +1,90 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Terminal (terminal)</text>
+  <text text-lg text-muted>Un emulador de terminal: una shell o cualquier programa en un pseudo-terminal, y su pantalla con colores.</text>
+  <text text-base>El plugin entiende lo que usan las shells y los programas a pantalla completa (vim, htop, less): mover el cursor, borrar, insertar y quitar líneas, región de desplazamiento, pantalla alternativa, colores de 16, 256 y 24 bits, inverso y título. Lo que el programa escribe se lee, sin esperar, cada vez que se pide la pantalla o la info, así que en una ventana basta con pedirla en onframe.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="result-terminal-window" p-6 gap-2 h-auto bg-[#0f1115]>
+      <text text-sm text-muted>terminal</text>
+      <row h-auto gap-0><text text-sm text-success font-mono>user@host</text><text text-sm font-mono>:</text><text text-sm text-primary font-mono>~</text><text text-sm font-mono>$ ls</text></row>
+      <text text-sm text-primary font-mono>bin  docs  src</text>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="script-terminal-window" text-sm select-text>!# import "trama"
+!# import "terminal"
+var t = terminal.open({command: "ls --color=always /usr", cols: 70, rows: 12});
+var screen = "";
+
+// En cada fotograma, lo nuevo que escribió el programa.
+function tick() {
+    if (terminal.info(t).changed) { screen = terminal.screen(t); }
+}
+
+function App() {
+    // onkey trae cada tecla; terminal.key la traduce para el programa.
+    return &lt;ui onkey={e =&gt; terminal.key(t, e)} bg-[#0f1115] p-3&gt;
+        &lt;text bind={screen} ansi font-mono text-sm/&gt;
+    &lt;/ui&gt;;
+}
+
+trama.window(App, {width: 640, height: 280, onframe: tick});
+terminal.close(t);</text>
+    </column>
+  </column>
+  <text text-sm text-muted>&lt;text ansi&gt; dibuja los colores con los del tema (31 es danger, 32 success...), los fondos y el inverso; font-mono usa la fuente monoespaciada, para que las columnas cuadren (se carga la primera vez que se usa; font_mono en el tema la elige). Un ejemplo completo, con historial: examples/interfaces/terminal.pz de Trama.</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-muted>Función</text></column>
+      <column h-auto><text text-sm text-muted>Hace</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>terminal.open({command, cols, rows, cwd, history})</text></column>
+      <column h-auto><text text-sm>El id de la sesión, o null. Sin command, la shell del usuario ($SHELL); con él, sh -c command.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>terminal.write(id, texto)</text></column>
+      <column h-auto><text text-sm>true o false. Manda los bytes tal cual, como si se escribieran.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>terminal.key(id, evento)</text></column>
+      <column h-auto><text text-sm>El evento de onkey ({key, text, ctrl, shift, alt}) o el nombre de una tecla (&quot;Return&quot;, &quot;Up&quot;, &quot;F5&quot;). Ctrl+letra da su carácter de control.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>terminal.paste(id, texto)</text></column>
+      <column h-auto><text text-sm>Pega el texto (marcado como pegado si el programa lo pidió).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>terminal.screen(id, {scroll})</text></column>
+      <column h-auto><text text-sm>La pantalla como texto con colores SGR, una línea por fila y el cursor en inverso. scroll: líneas hacia atrás en el historial.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>terminal.info(id)</text></column>
+      <column h-auto><text text-sm>{alive, exit_code, title, cols, rows, cursor_row, cursor_col, history, changed}.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>terminal.resize(id, cols, rows)</text></column>
+      <column h-auto><text text-sm>true o false. El programa se entera del tamaño nuevo.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>terminal.close(id)</text></column>
+      <column h-auto><text text-sm>Termina el programa y libera la sesión.</text></column>
+    </row>
+  </column>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>!# import "terminal"
+var t = terminal.open({command: "make", cwd: "/home/me/project"});
+var info = terminal.info(t);
+while (info.alive) { await wait(0.1); info = terminal.info(t); }
+console.log("make ended with", info.exit_code);
+console.log(terminal.screen(t));
+terminal.close(t);</text>
+  </column>
+  <text text-sm text-muted>Hay que importarlo (!# import "terminal"): es un plugin de KintsugiPlugins, un proyecto aparte. No vale en los scripts instalados en el demonio, porque podrían ejecutar cualquier cosa. Cada carácter ocupa una celda: los de doble ancho (CJK, algunos emoji) no se alinean.</text>
+</ui>

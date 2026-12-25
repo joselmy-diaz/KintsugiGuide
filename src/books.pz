@@ -1,0 +1,138 @@
+// Los libros: qué apartados hay, cuál está abierto, el buscador y lo que se
+// recuerda de una vez para otra.
+!# import "fs"
+!# import "trama"
+
+function user_folder(variable, folder) {
+    return (env(variable) ?? (env("HOME") ?? "/tmp") + "/" + folder) + "/kintsugi-guide";
+}
+var STATE = user_folder("XDG_CONFIG_HOME", ".config") + "/state.json";
+
+var book = 0;            // libro abierto (índice en books)
+var current = 0;         // apartado abierto dentro del libro
+var positions = guide.books.map(b => 0);   // el último apartado abierto de cada libro
+var query = "";          // lo que se escribe en el buscador
+var narrow = false;      // ventana estrecha: la barra lateral es un menú
+var menu = false;        // ese menú, abierto
+
+// --- El texto de las páginas, para buscar ---------------------------------
+
+// Sin mayúsculas ni acentos: "funcion" encuentra "Función". No cambia el
+// largo, así que las posiciones valen también en el texto original.
+var FOLDS = {"á": "a", "é": "e", "í": "i", "ó": "o", "ú": "u", "ü": "u", "ñ": "n",
+             "Á": "a", "É": "e", "Í": "i", "Ó": "o", "Ú": "u", "Ü": "u", "Ñ": "n"};
+function fold(text) {
+    for (letter in FOLDS) { text = text.replaceAll(letter, FOLDS[letter]); }
+    return text.toLowerCase();
+}
+
+// Lo que se lee en un .trama: sin las etiquetas ni sus atributos.
+function plain(source) {
+    var text = source.split("<").map(part => part.slice(part.indexOf(">") + 1).trim()).filter(part => part != "").join(" ");
+    text = text.replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&quot;", "\"").replaceAll("&amp;", "&");
+    return text.replaceAll("\n", " ");
+}
+
+var books = guide.books.map((b, at) => ({
+    id: b.id, title: b.title, tagline: b.tagline, groups: b.groups,
+    sections: b.sections.map((s, i) => {
+        var text = plain(fs.read("pages/" + b.id + "/" + s.file + ".trama") ?? "");
+        return {file: s.file, title: s.title, group: s.group, book: at, index: i, text, folded: fold(text), name: fold(s.title + " " + s.file)};
+    })
+}));
+
+function sections() { return books[book].sections; }
+
+function groupTitle(id) {
+    var g = books[book].groups.find(g => g.id == id);
+    return g == null ? id : g.title;
+}
+
+// --- Buscar, en todos los libros ------------------------------------------
+
+function query_words() { return fold(query).split(" ").filter(w => w != ""); }
+
+// Los apartados con todas las palabras; primero, los que las llevan en el título.
+function search() {
+    var words = query_words();
+    if (words.length == 0) { return []; }
+    var titled = [];
+    var others = [];
+    for (b in books) {
+        for (s in b.sections) {
+            if (words.every(w => s.name.includes(w))) {
+                titled.push(s);
+            } else if (words.every(w => s.name.includes(w) || s.folded.includes(w))) {
+                others.push(s);
+            }
+        }
+    }
+    return titled.concat(others);
+}
+
+// Un trozo de la página alrededor de la primera palabra buscada.
+function excerpt(section) {
+    var words = query_words();
+    var at = words.length == 0 ? -1 : section.folded.indexOf(words[0]);
+    if (at < 0) { return ""; }
+    var from = math.max(0, at - 24);
+    return (from > 0 ? "…" : "") + section.text.slice(from, at + 56).trim() + "…";
+}
+
+// --- Moverse --------------------------------------------------------------
+
+function remember() {
+    positions[book] = current;
+    var folder = STATE.slice(0, STATE.length - "/state.json".length);
+    if (fs.mkdir(folder)) { fs.write(STATE, {book: books[book].id, pages: books.map((b, i) => b.sections[positions[i]].file)}); }
+}
+
+var moved = false;       // ya se abrió el primer apartado
+
+// Cada apartado es una ruta: /trama/colors.
+function go(to_book, to_section) { trama.go([books[to_book].id, books[to_book].sections[to_section].file]); }
+function open(i) { if (i >= 0 && i < sections().length) { go(book, i); } }
+function openBook(i) { if (i != book) { go(i, positions[i]); } }
+
+function openFirst() {
+    var found = search();
+    if (found.length > 0) { go(found[0].book, found[0].index); }
+}
+
+// "/trama/colors" o solo "/colors". null si no existe.
+function find_page(parts) {
+    for (b in books) {
+        for (s in b.sections) {
+            if (parts.length == 1 && s.file == parts[0]) { return s; }
+            if (parts.length == 2 && b.id == parts[0] && s.file == parts[1]) { return s; }
+        }
+    }
+    return null;
+}
+
+// Cada vez que cambia la ruta, y al empezar: abre su apartado.
+function routed(route) {
+    var page = find_page(route.parts);
+    if (page == null) {
+        if (route.parts.length > 0) { console.stderr("There is no page \"" + route.parts.join("/") + "\""); }
+        trama.go([books[book].id, sections()[current].file], {replace: true});
+        return;
+    }
+    if (route.parts.length == 1) { trama.go([books[page.book].id, page.file], {replace: true}); return; }
+    positions[book] = current;
+    book = page.book;
+    current = page.index;
+    menu = false;
+    // Abrir la guía en un apartado no cambia lo recordado; moverse, sí.
+    if (moved) { remember(); }
+    moved = true;
+}
+
+// Lo que estaba abierto la última vez.
+function restore() {
+    var saved = fs.exists(STATE) ? fs.json(STATE) : null;
+    if (type(saved) != "object" || type(saved.pages) != "array") { return; }
+    books.forEach((b, i) => { positions[i] = math.max(0, b.sections.findIndex(s => s.file == saved.pages[i])); });
+    book = math.max(0, books.findIndex(b => b.id == saved.book));
+    current = positions[book];
+}

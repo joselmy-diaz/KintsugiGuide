@@ -1,0 +1,59 @@
+<ui gap-4 h-auto>
+  <text text-3xl>HTTP (http)</text>
+  <text text-lg text-muted>Peticiones a servidores y API de Internet, sin parar el programa.</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>!# import &quot;http&quot;
+var r = await http.get(&quot;https://example.com/data.json&quot;, {timeout: 10});
+if (r.ok) {
+    var data = from_json(r.body);
+} else {
+    console.log(&quot;no:&quot;, r.status, r.error);
+}</text>
+  </column>
+  <text text-base>El resultado es {ok, status, headers, body, url, error, seconds}. ok es true si hubo respuesta y es un 2xx: un 404 es una respuesta, con ok false y error null. Si no la hubo (sin red, plazo, certificado que no vale), status es 0 y error dice por qué.</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-muted>Función</text></column>
+      <column h-auto><text text-sm text-muted>Hace</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>http.get(url, options)</text></column>
+      <column h-auto><text text-sm>GET. Se espera con await, como las demás salvo http.query.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>http.post(url, body, options)</text></column>
+      <column h-auto><text text-sm>POST de un texto. Un objeto, con to_json(objeto).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>http.request(url, {method, body, ...})</text></column>
+      <column h-auto><text text-sm>Cualquier otro método: PUT, DELETE, HEAD...</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>http.download(url, path, options)</text></column>
+      <column h-auto><text text-sm>GET a un archivo. Aparece entero al terminar; si algo falla, el que había no cambia.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>http.query(objeto)</text></column>
+      <column h-auto><text text-sm>El objeto como parámetros de una url.</text></column>
+    </row>
+  </column>
+  <text text-base>Las opciones: headers (un objeto), timeout (segundos en total; 30), max_size (bytes de la respuesta; 64 MB) y follow (seguir las redirecciones; true). Las cabeceras de la respuesta tienen el nombre en minúsculas.</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text id="code-http-query" text-sm select-text>!# import &quot;http&quot;
+console.log(&quot;https://example.com/search?&quot; + http.query({q: &quot;casa azul&quot;, page: 2}));</text>
+  </column>
+  <text id="output-http-query" text-sm text-muted select-text>https://example.com/search?page=2&amp;q=casa%20azul</text>
+  <text text-base>Varias a la vez: se empiezan todas y luego se esperan. cancel(espera) corta una.</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>var a = http.get(url1);
+var b = http.get(url2);
+var first = await a;
+var second = await b;</text>
+  </column>
+  <text text-sm text-muted>Los certificados se comprueban siempre, y solo valen http:// y https://. Es un plugin de KintsugiPlugins, un proyecto aparte: hay que instalarlo e importarlo. No vale en los scripts instalados en el demonio.</text>
+</ui>

@@ -1,0 +1,74 @@
+<ui gap-4 h-auto>
+  <text text-3xl>En paralelo (parallel)</text>
+  <text text-lg text-muted>Repartir el trabajo pesado entre los núcleos de la máquina, sin otro proceso.</text>
+  <text text-base>Un script se ejecuta en un núcleo. Con parallel, una función del script se ejecuta en otros a la vez: parallel.map la llama con cada elemento de una lista y parallel.run una sola vez. Las dos devuelven una espera: con await llega el resultado, y mientras tanto el script (y su ventana) siguen.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-parallel-map" text-sm select-text>!# import "parallel"
+
+function work(n) {
+    var s = 0;
+    for (var i = 0; i &lt; 100000; i += 1) { s = (s + i * n) % 1000003; }
+    return s;
+}
+
+var results = await parallel.map([1, 2, 3, 4], work);
+console.log(results.length, results[0] == work(1));
+var one = await parallel.run(work, [5]);
+console.log(one == work(5));</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-parallel-map" text-sm text-success select-text>4 true
+true</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Los resultados llegan en el orden de la lista, aunque terminen en otro. Con 8 elementos de 2 segundos cada uno, en una máquina de 8 núcleos tarda unos 3 segundos en vez de 16.</text>
+
+  <text text-xl text-accent>Qué llega a otro núcleo</text>
+  <grid grid-cols-2 h-auto gap-3>
+    <column border rounded-xl p-4 gap-1 h-auto>
+      <text text-sm text-accent>Sí</text>
+      <text text-xs text-muted>Funciones del script (con nombre o flechas), lo que captura un closure, los argumentos, las demás funciones del script y las variables globales que son datos: números, textos, arreglos y objetos. Los módulos (fs, math, console...) también.</text>
+    </column>
+    <column border rounded-xl p-4 gap-1 h-auto>
+      <text text-sm text-accent>No</text>
+      <text text-xs text-muted>Lo que el trabajo cambia no vuelve: cada uno tiene su copia de las globales. Tampoco ventanas: Trama solo en el script principal. Un argumento que es una función o un módulo da error.</text>
+    </column>
+  </grid>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-parallel-data" text-sm select-text>!# import "parallel"
+var base = 100;
+var added = await parallel.map([1, 2, 3], (x) =&gt; x + base);
+console.log(added.join(","));
+for (p in await parallel.map(["a", "b"], (x, i) =&gt; ({x: x, at: i}))) {
+    console.log(p.x, p.at);
+}
+var counter = 0;
+await parallel.run(() =&gt; { counter = 99; return counter; });
+console.log(counter);
+added.push(4);
+console.log(added.length);</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-parallel-data" text-sm text-success select-text>101,102,103
+a 0
+b 1
+0
+4</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Con dos parámetros, la función recibe también la posición. El resultado es del script: se puede cambiar (push, nuevos campos). counter sigue en 0: el trabajo cambió su copia.</text>
+
+  <text text-xl text-accent>Con una ventana</text>
+  <text text-base>Un evento que hace un cálculo largo congela la ventana mientras dura. Con parallel.run y await, la ventana sigue dibujándose y el resultado llega cuando está:</text>
+  <column bg-surface rounded-xl p-4 gap-0 h-auto>
+    <text text-sm select-text>&lt;button onClick={() =&gt; { result = await parallel.run(heavy, [input]); }}&gt;Compute&lt;/button&gt;</text>
+  </column>
+
+  <text text-xl text-accent>Cómo funciona</text>
+  <text text-base>parallel tiene un hilo por núcleo (parallel.cores() dice cuántos, hasta 64). Cada hilo lleva su propia VM con una copia del programa: la función se busca en esa copia y los datos llegan copiados y congelados (solo se leen). Un parallel.map reparte los elementos: cada hilo coge el siguiente libre. Dentro de un trabajo, parallel.map y parallel.run se ejecutan en el mismo hilo. cancel(w) sobre la espera deja sin hacer lo que falte.</text>
+  <text text-sm text-muted>Compensa cuando cada elemento cuesta más que copiarlo: cálculos, procesar archivos, buscar en datos grandes. Para sumar una lista corta, el map de siempre es más rápido. No vale en los scripts instalados en el demonio.</text>
+</ui>

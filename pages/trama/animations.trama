@@ -1,0 +1,275 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Animaciones</text>
+  <text text-lg text-muted>Cómo pasa Trama de un estilo a otro sin saltos, explicado con dibujos.</text>
+
+  <text text-xl text-accent>La idea</text>
+  <text text-base>Sin animación, un elemento cambia de golpe: en un fotograma es gris y en el siguiente es azul. Con transition, Trama pinta los pasos intermedios durante un tiempo, y el ojo lo ve como un movimiento suave.</text>
+  <column border rounded-xl p-6 gap-4 h-auto>
+    <text text-sm text-muted>Sin transition</text>
+    <row h-auto gap-3 items-center>
+      <column w-auto h-auto gap-1><column size-12 rounded-lg bg-surface border/><text text-xs text-muted>antes</text></column>
+      <text text-2xl text-muted>→</text>
+      <column w-auto h-auto gap-1><rect size-12 rounded-lg bg-primary/><text text-xs text-muted>después</text></column>
+    </row>
+    <separator/>
+    <text text-sm text-muted>Con transition</text>
+    <row h-auto gap-3 items-center>
+      <column w-auto h-auto gap-1><column size-12 rounded-lg bg-surface border/><text text-xs text-muted>antes</text></column>
+      <text text-2xl text-muted>→</text>
+      <rect size-12 rounded-lg bg-primary/20/>
+      <rect size-12 rounded-lg bg-primary/40/>
+      <rect size-12 rounded-lg bg-primary/60/>
+      <rect size-12 rounded-lg bg-primary/80/>
+      <text text-2xl text-muted>→</text>
+      <column w-auto h-auto gap-1><rect size-12 rounded-lg bg-primary/><text text-xs text-muted>después</text></column>
+    </row>
+    <text text-xs text-muted>Los cuadros del medio son fotogramas: el color se mezcla poco a poco.</text>
+  </column>
+
+  <text text-xl text-accent>Cuatro preguntas</text>
+  <text text-base>Toda animación responde a cuatro preguntas. Solo la primera es obligatoria; las otras tienen un valor por defecto.</text>
+  <grid grid-cols-2 h-auto gap-3>
+    <column border rounded-xl p-4 gap-1 h-auto>
+      <text text-lg text-accent>¿Qué se anima?</text>
+      <text text-sm select-text>transition</text>
+      <text text-xs text-muted>all (todo), colors, opacity o transform. transition-none la apaga.</text>
+    </column>
+    <column border rounded-xl p-4 gap-1 h-auto>
+      <text text-lg text-accent>¿Cuánto dura?</text>
+      <text text-sm select-text>duration-300</text>
+      <text text-xs text-muted>En milisegundos. Sin ella, 150 ms.</text>
+    </column>
+    <column border rounded-xl p-4 gap-1 h-auto>
+      <text text-lg text-accent>¿Cuánto espera antes?</text>
+      <text text-sm select-text>delay-200</text>
+      <text text-xs text-muted>En milisegundos. Sin ella, 0.</text>
+    </column>
+    <column border rounded-xl p-4 gap-1 h-auto>
+      <text text-lg text-accent>¿Con qué ritmo?</text>
+      <text text-sm select-text>ease-out</text>
+      <text text-xs text-muted>linear, in, out, in-out o emphasized; o un muelle: spring, snappy, bouncy. Sin ella, in-out.</text>
+    </column>
+  </grid>
+  <text text-base>Y falta lo que dispara el cambio: hover: (el ratón encima), active: (pulsado) o un script que cambia una variable. Pasa el ratón por el botón:</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-animations-first" p-6 gap-4 h-auto>
+      <button w-auto p-3 rounded-lg bg-surface border hover:bg-primary hover:text-white transition duration-300>Hover me</button>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-animations-first" text-sm select-text>&lt;button w-auto p-3 rounded-lg bg-surface border hover:bg-primary hover:text-white transition duration-300&gt;Hover me&lt;/button&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Se lee así: «fondo surface; con el ratón encima, fondo primary; el cambio dura 300 ms».</text>
+
+  <text text-xl text-accent>La línea de tiempo</text>
+  <text text-base>delay y duration se suman uno detrás de otro. Con delay-300 duration-700, el elemento espera 300 ms sin moverse y luego tarda 700 ms en llegar:</text>
+  <column border rounded-xl p-6 gap-2 h-auto>
+    <row h-auto gap-0>
+      <column w-[120] h-auto><text text-xs text-muted>▼ entra el ratón</text></column>
+      <column w-[280] h-auto><text text-xs text-muted>▼ empieza a moverse</text></column>
+    </row>
+    <row h-auto gap-0>
+      <row w-[120] h-10 bg-muted/30 center><text text-xs>delay 300</text></row>
+      <row w-[280] h-10 bg-primary center><text text-xs text-white>duration 700</text></row>
+    </row>
+    <row h-auto gap-0>
+      <column w-[120] h-auto><text text-xs text-muted>0 ms</text></column>
+      <column w-[280] h-auto><text text-xs text-muted>300 ms</text></column>
+      <column w-auto h-auto><text text-xs text-muted>1000 ms ✓ llegó</text></column>
+    </row>
+  </column>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-animations-timeline" p-6 gap-4 h-auto>
+      <rect w-[400] h-10 rounded-lg bg-secondary hover:bg-primary transition duration-700 delay-300/>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-animations-timeline" text-sm select-text>&lt;rect w-[400] h-10 rounded-lg bg-secondary hover:bg-primary transition duration-700 delay-300/&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Al quitar el ratón pasa lo mismo al revés: espera 300 ms y vuelve en 700.</text>
+
+  <text text-xl text-accent>El ritmo: las curvas</text>
+  <text text-base>La duración dice cuánto tarda; la curva dice cómo reparte el camino en ese tiempo. Cada barra es un instante (de izquierda a derecha, del 10 % al 100 % del tiempo) y su altura es cuánto camino lleva recorrido.</text>
+  <grid grid-cols-4 h-auto gap-3>
+    <column border rounded-xl p-3 gap-2 h-auto>
+      <row h-[64] items-end gap-1>
+        <rect w-2 h-[6] rounded-sm bg-primary/><rect w-2 h-[13] rounded-sm bg-primary/><rect w-2 h-[19] rounded-sm bg-primary/><rect w-2 h-[26] rounded-sm bg-primary/><rect w-2 h-[32] rounded-sm bg-primary/><rect w-2 h-[38] rounded-sm bg-primary/><rect w-2 h-[45] rounded-sm bg-primary/><rect w-2 h-[51] rounded-sm bg-primary/><rect w-2 h-[58] rounded-sm bg-primary/><rect w-2 h-[64] rounded-sm bg-primary/>
+      </row>
+      <text text-sm text-accent>ease-linear</text>
+      <text text-xs text-muted>Siempre a la misma velocidad. Mecánico.</text>
+    </column>
+    <column border rounded-xl p-3 gap-2 h-auto>
+      <row h-[64] items-end gap-1>
+        <rect w-2 h-[2] rounded-sm bg-primary/><rect w-2 h-[4] rounded-sm bg-primary/><rect w-2 h-[9] rounded-sm bg-primary/><rect w-2 h-[14] rounded-sm bg-primary/><rect w-2 h-[21] rounded-sm bg-primary/><rect w-2 h-[28] rounded-sm bg-primary/><rect w-2 h-[36] rounded-sm bg-primary/><rect w-2 h-[45] rounded-sm bg-primary/><rect w-2 h-[54] rounded-sm bg-primary/><rect w-2 h-[64] rounded-sm bg-primary/>
+      </row>
+      <text text-sm text-accent>ease-in</text>
+      <text text-xs text-muted>Arranca despacio y acelera. Para lo que se va.</text>
+    </column>
+    <column border rounded-xl p-3 gap-2 h-auto>
+      <row h-[64] items-end gap-1>
+        <rect w-2 h-[19] rounded-sm bg-primary/><rect w-2 h-[32] rounded-sm bg-primary/><rect w-2 h-[41] rounded-sm bg-primary/><rect w-2 h-[48] rounded-sm bg-primary/><rect w-2 h-[54] rounded-sm bg-primary/><rect w-2 h-[58] rounded-sm bg-primary/><rect w-2 h-[61] rounded-sm bg-primary/><rect w-2 h-[63] rounded-sm bg-primary/><rect w-2 h-[64] rounded-sm bg-primary/><rect w-2 h-[64] rounded-sm bg-primary/>
+      </row>
+      <text text-sm text-accent>ease-out</text>
+      <text text-xs text-muted>Sale rápido y frena al llegar. Para lo que aparece.</text>
+    </column>
+    <column border rounded-xl p-3 gap-2 h-auto>
+      <row h-[64] items-end gap-1>
+        <rect w-2 h-[2] rounded-sm bg-primary/><rect w-2 h-[9] rounded-sm bg-primary/><rect w-2 h-[24] rounded-sm bg-primary/><rect w-2 h-[39] rounded-sm bg-primary/><rect w-2 h-[50] rounded-sm bg-primary/><rect w-2 h-[56] rounded-sm bg-primary/><rect w-2 h-[60] rounded-sm bg-primary/><rect w-2 h-[62] rounded-sm bg-primary/><rect w-2 h-[64] rounded-sm bg-primary/><rect w-2 h-[64] rounded-sm bg-primary/>
+      </row>
+      <text text-sm text-accent>ease-in-out</text>
+      <text text-xs text-muted>Despacio, rápido, despacio. La de por defecto.</text>
+    </column>
+  </grid>
+  <text text-base>Con una duración larga se nota la diferencia. Pasa el ratón por cada cuadro:</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-animations-curves" p-6 gap-4 h-auto>
+      <row h-auto gap-4>
+        <rect size-16 rounded-lg bg-secondary hover:bg-success transition duration-1500 ease-linear/>
+        <rect size-16 rounded-lg bg-secondary hover:bg-success transition duration-1500 ease-in/>
+        <rect size-16 rounded-lg bg-secondary hover:bg-success transition duration-1500 ease-out/>
+        <rect size-16 rounded-lg bg-secondary hover:bg-success transition duration-1500 ease-in-out/>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-animations-curves" text-sm select-text>&lt;row h-auto gap-4&gt;
+  &lt;rect size-16 rounded-lg bg-secondary hover:bg-success transition duration-1500 ease-linear/&gt;
+  &lt;rect size-16 rounded-lg bg-secondary hover:bg-success transition duration-1500 ease-in/&gt;
+  &lt;rect size-16 rounded-lg bg-secondary hover:bg-success transition duration-1500 ease-out/&gt;
+  &lt;rect size-16 rounded-lg bg-secondary hover:bg-success transition duration-1500 ease-in-out/&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Son las mismas curvas que en CSS (cubic-bezier), así que en TramaWeb se ven igual.</text>
+
+  <text text-xl text-accent>Qué se puede animar</text>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-muted>Propiedad</text></column>
+      <column w-32 h-auto><text text-sm text-muted>¿Se anima?</text></column>
+      <column h-auto><text text-sm text-muted>Con</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm>Fondo</text></column>
+      <column w-32 h-auto><text text-sm text-success>sí</text></column>
+      <column h-auto><text text-sm text-accent select-text>bg-..., transition-colors</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm>Color del texto</text></column>
+      <column w-32 h-auto><text text-sm text-success>sí</text></column>
+      <column h-auto><text text-sm text-accent select-text>text-..., transition-colors</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm>Color del borde</text></column>
+      <column w-32 h-auto><text text-sm text-success>sí</text></column>
+      <column h-auto><text text-sm text-accent select-text>border-..., transition-colors</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm>Opacidad</text></column>
+      <column w-32 h-auto><text text-sm text-success>sí</text></column>
+      <column h-auto><text text-sm text-accent select-text>opacity-..., transition-opacity</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm>Mover, escalar, girar</text></column>
+      <column w-32 h-auto><text text-sm text-success>sí</text></column>
+      <column h-auto><text text-sm text-accent select-text>translate-*, scale-*, rotate-*, transition-transform (Movimiento)</text></column>
+    </row>
+    <separator/>
+  </column>
+  <text text-base>transition (o transition="all") anima las cinco primeras. Si solo quieres una familia, transition-colors o transition-opacity:</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="preview-animations-what" p-6 gap-4 h-auto>
+      <row h-auto gap-4>
+        <rect size-16 rounded-lg bg-accent opacity-30 hover:opacity-100 hover:bg-primary transition-opacity duration-700/>
+        <rect size-16 rounded-lg bg-accent opacity-30 hover:opacity-100 hover:bg-primary transition-colors duration-700/>
+        <rect size-16 rounded-lg bg-accent opacity-30 hover:opacity-100 hover:bg-primary transition duration-700/>
+      </row>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-animations-what" text-sm select-text>&lt;row h-auto gap-4&gt;
+  &lt;rect size-16 rounded-lg bg-accent opacity-30 hover:opacity-100 hover:bg-primary transition-opacity duration-700/&gt;
+  &lt;rect size-16 rounded-lg bg-accent opacity-30 hover:opacity-100 hover:bg-primary transition-colors duration-700/&gt;
+  &lt;rect size-16 rounded-lg bg-accent opacity-30 hover:opacity-100 hover:bg-primary transition duration-700/&gt;
+&lt;/row&gt;</text>
+    </column>
+  </column>
+  <text text-sm text-muted>El primero funde la opacidad pero cambia el color de golpe; el segundo, al revés; el tercero anima los dos. El tamaño en el layout y las esquinas cambian de golpe. Para mover, escalar y girar, y para animate-spin, animate-fade-in y las demás, mira Movimiento.</text>
+
+  <text text-xl text-accent>Si cambias de idea a mitad</text>
+  <text text-base>Si el ratón sale antes de que la animación termine, Trama no salta al principio ni al final: vuelve desde donde está en ese momento. Cada barra es un fotograma y su altura, cuánto color lleva:</text>
+  <column border rounded-xl p-6 gap-2 h-auto>
+    <row h-[64] items-end gap-1>
+      <rect w-4 h-[2] rounded-sm bg-primary/><rect w-4 h-[10] rounded-sm bg-primary/><rect w-4 h-[22] rounded-sm bg-primary/><rect w-4 h-[34] rounded-sm bg-primary/><rect w-4 h-[40] rounded-sm bg-primary/>
+      <rect w-4 h-[38] rounded-sm bg-secondary/><rect w-4 h-[30] rounded-sm bg-secondary/><rect w-4 h-[18] rounded-sm bg-secondary/><rect w-4 h-[8] rounded-sm bg-secondary/><rect w-4 h-[2] rounded-sm bg-secondary/>
+    </row>
+    <row h-auto gap-4>
+      <text text-xs text-primary>■ entra el ratón: sube hacia primary</text>
+      <text text-xs text-secondary>■ sale a mitad: baja desde ahí</text>
+    </row>
+  </column>
+  <text text-sm text-muted>Por eso un botón que se roza deprisa no parpadea.</text>
+
+  <text text-xl text-accent>Desde un script</text>
+  <text text-base>hover: y active: no son lo único que dispara una animación. Si un atributo depende de una variable ({on}) y el elemento lleva transition, cuando la variable cambia el elemento se anima hacia el nuevo valor.</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="result-animations-script" p-6 gap-4 h-auto>
+      <column w-auto h-auto gap-3>
+        <button w-auto p-2 rounded-md bg-surface border>Toggle</button>
+        <rect size-16 rounded-lg bg-secondary/>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="script-animations-script" text-sm select-text>!# import "trama"
+var on = false;
+
+function App() {
+    return &lt;column p-6 gap-3&gt;
+        &lt;button w-auto p-2 rounded-md bg-surface border onClick={() =&gt; { on = !on; }}&gt;Toggle&lt;/button&gt;
+        &lt;rect size-16 rounded-lg bg-primary={on} bg-secondary={!on} transition duration-500/&gt;
+    &lt;/column&gt;;
+}
+
+trama.window(App, {width: 320, height: 200});</text>
+    </column>
+  </column>
+  <text text-sm text-muted>El script no calcula ningún paso intermedio: solo cambia on. Los fotogramas del medio los pone Trama.</text>
+  <text text-sm text-muted>Para repetir una animación sin cambiar nada (animate-fade-in, enter-*), trama.replay("id") la vuelve a empezar: en Movimiento, Volver a empezar.</text>
+
+  <text text-sm text-muted>Los muelles (ease-spring, ease-snappy, ease-bouncy), las ventanas que se abren, se arrastran y crecen, lo que entra y sale, y el layout que se mueve solo: en Ventanas y capas.</text>
+
+  <text text-xl text-accent>Cómo lo hace por dentro</text>
+  <text text-base>No hace falta saberlo para usarlas, pero explica por qué funcionan solas. En cada fotograma, para cada propiedad animable de cada elemento:</text>
+  <column border rounded-xl p-6 gap-2 h-auto>
+    <row h-auto gap-2 items-center>
+      <column w-auto h-auto p-3 rounded-lg bg-surface border><text text-sm>1. ¿Qué valor quiere ahora?</text></column>
+      <text text-xl text-muted>→</text>
+      <column w-auto h-auto p-3 rounded-lg bg-surface border><text text-sm>2. ¿Es otro que el del fotograma anterior?</text></column>
+    </row>
+    <row h-auto gap-2 items-center>
+      <column w-auto h-auto p-3 rounded-lg bg-primary/15 border-primary border><text text-sm>sí: empieza una transición desde lo que se ve</text></column>
+      <column w-auto h-auto p-3 rounded-lg bg-surface border><text text-sm>no: sigue la que había</text></column>
+    </row>
+    <row h-auto gap-2 items-center>
+      <text text-xl text-muted>→</text>
+      <column w-auto h-auto p-3 rounded-lg bg-surface border><text text-sm>3. Dibuja el valor del instante actual, según la curva</text></column>
+    </row>
+  </column>
+  <text text-base>Trama reconoce cada elemento entre fotogramas por su sitio en el árbol (su padre, su posición y su etiqueta) o por su id. Lo que deja de dibujarse se olvida, así que no hay nada que limpiar. Los colores se mezclan sin pasar por negro: de transparent a primary se ve primary cada vez más opaco. El movimiento del layout lo calcula Clay (el motor de layout) con el muelle de Trama: con cada tamaño intermedio vuelve a colocar lo de dentro.</text>
+
+  <text text-xl text-accent>Ventana y navegador</text>
+  <grid grid-cols-2 h-auto gap-3>
+    <column border rounded-xl p-4 gap-1 h-auto>
+      <text text-lg>Ventana</text>
+      <text text-sm text-muted>El motor de animaciones de Trama. Para limitar los fotogramas por segundo: max_fps en trama.window, --max-fps en kintsugictl o TRAMA_MAX_FPS.</text>
+    </column>
+    <column border rounded-xl p-4 gap-1 h-auto>
+      <text text-lg>TramaWeb</text>
+      <text text-sm text-muted>Las mismas utilidades se convierten en transition, translate, rotate, scale y @keyframes de CSS, y reglas :hover y :active. Un muelle es un linear(...) de CSS con su recorrido.</text>
+    </column>
+  </grid>
+  <text text-sm text-muted>La lista completa de utilidades está en Estados y transiciones.</text>
+</ui>

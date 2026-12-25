@@ -1,0 +1,156 @@
+// Los ejemplos dentro de la página.
+// Un clic en una vista previa (preview-X o result-X) la reinicia: sus
+// animaciones (animate-*, enter-*) empiezan otra vez, con trama.replay.
+// En una página con <context> (bind="x", onClick="inc x"), trama.load quita
+// el <context> y esas variables no existirían en la vista del programa: sus
+// preview-X y result-X se dibujan como documentos, cada uno en su outlet y
+// con el <context> de la página (cada ejemplo tiene su copia de las variables).
+!# import "fs"
+!# import "trama"
+
+// --- Ejemplos en la página -------------------------------------------------
+// live(nodo) copia el árbol de la página cambiando cada ejemplo por su versión
+// editable; lo demás queda igual.
+
+function live(node, p) {
+    if (node.trama == null) { return node; }   // un texto
+    var id = node.attrs.id;
+    if (id != null) {
+        var dash = id.indexOf("-");
+        var kind = dash > 0 ? id.slice(0, dash) : "";
+        var e = dash > 0 ? p.byName[id.slice(dash + 1)] : null;
+        if (e != null) {
+            if (kind == "code" || kind == "script") { return <ExampleCode example={e}/>; }
+            if (kind == "output") { return <ExampleOutput example={e} original={node}/>; }
+            if (kind == "preview" && (textFor(e) != e.code || p.context != "")) {
+                return <ExamplePreview example={e} frame={replayable(node)} context={p.context}/>;
+            }
+            if (kind == "result") { return <ExampleResult example={e} original={replayable(node)} context={p.context}/>; }
+            if (kind == "preview") { node = replayable(node); }
+        }
+    }
+    return trama.element(node.trama, node.attrs, node.children.map(c => live(c, p)), node.order);
+}
+
+// El mismo nodo con onClick: reinicia las animaciones de lo que tiene dentro.
+function replayable(node) {
+    var attrs = {};
+    for (k in node.attrs) { attrs[k] = node.attrs[k]; }
+    var id = node.attrs.id;
+    attrs.onClick = () => { trama.replay(id); };
+    return {trama: node.trama, attrs: attrs, children: node.children};
+}
+
+// El código de un ejemplo, con sus botones; al editarlo, un <textarea>.
+function ExampleCode({example}) {
+    var e = example;
+    var changed = textFor(e) != e.code;
+    var runs = e.type != "trama";
+    var buttons = <row gap-2 h-auto items-center>
+        <parts.Label>{e.type == "trama" ? "Trama" : (e.type == "script" ? "Script · the preview is a picture: Open window to try it" : "Kintsugi") +
+                      (changed ? " · changed" : "")}</parts.Label>
+        <spacer w-full/>
+        {changed ? <parts.Chip onClick={() => reset(e)}>Reset</parts.Chip> : null}
+        {editing == e.key ? <parts.Chip onClick={done}>Done</parts.Chip> :
+                            <parts.Chip onClick={() => edit(e)}>Edit</parts.Chip>}
+        {runs ? <parts.Chip tone="primary" hover="accent" onClick={() => run(e)}>
+                    {running == e.key ? "Running…" : "Run"}
+                </parts.Chip> : null}
+        {e.type == "script" ? <parts.Chip tone="primary" hover="accent" onClick={() => openWindow(e)}>
+                                  {opened[e.key] == true ? "Window open…" : "Open window"}
+                              </parts.Chip> : null}
+    </row>;
+    if (editing == e.key) {
+        return <column gap-2 h-auto>
+            {buttons}
+            <textarea id="editor" bind={draft} w-full text-sm font-mono/>
+        </column>;
+    }
+    return <column gap-2 h-auto>
+        {buttons}
+        <text text-sm font-mono select-text>{textFor(e)}</text>
+    </column>;
+}
+
+// La salida de un ejemplo de Kintsugi: la de la página o la de Run.
+function ExampleOutput({example, original}) {
+    var e = example;
+    var r = results[e.key];
+    if (running == e.key) { return <text text-sm text-muted>Running…</text>; }
+    if (r == null) { return original; }
+    var printed = r.output.replaceAll("\r", "");   // console.progress
+    var output = printed == "" ? "(no output)" : printed;
+    var same = e.expected != null && printed.trim() == e.expected.trim();
+    var label = r.timed_out ? "stopped: it took too long" :
+                same ? "same as the page" : (r.ok ? "different from the page" : "exit code " + r.code);
+    return <column gap-1 h-auto>
+        <text text-xs text-success={same} text-warning={!same}>{label}</text>
+        <text text-sm select-text text-success={same}>{output}</text>
+    </column>;
+}
+
+// Marcado de Trama dibujado como documento: se comprueba y se escribe en un
+// .trama de CACHE (con el <context> de la página) y un outlet lo
+// muestra dentro de `frame` (el elemento de la página que lo tenía).
+function DocumentFrame({name, text, frame, context}) {
+    var file = CACHE + "/preview-" + books[book].id + "-" + name + ".trama";
+    var source = text.trim().startsWith("<ui") ? text : "<ui h-auto>" + context + text + "</ui>";
+    source = source.replaceAll("\"../../", "\"" + relative(CACHE, ROOT) + "/");   // las imágenes de la guía
+    var parsed = trama.parse(source, file);
+    if (parsed != null && parsed.error != null) {
+        return <column gap-1 h-auto p-4 bg-danger/20>
+            <parts.Label>ERROR</parts.Label>
+            <text text-sm select-text>{(parsed.line > 0 ? "line " + parsed.line + ": " : "") + parsed.error}</text>
+        </column>;
+    }
+    if (written[file] != source) {
+        fs.mkdir(CACHE);
+        fs.write(file, source);
+        written[file] = source;
+    }
+    return trama.element(frame.trama, frame.attrs,
+                         [<outlet id={"live-" + name} src={relative(ROOT, file)} bg-transparent h-auto/>], frame.order);
+}
+
+// El marcado de un nodo de la página (sin el <ui> que pone trama.markup).
+function markupOf(node) {
+    if (node.trama == null) { return escapeAttr(node); }
+    var text = trama.markup(node);
+    if (text == null) { return ""; }
+    text = text.trim();
+    if (text.startsWith("<ui>") && text.endsWith("</ui>")) { text = text.slice(4, text.length - 5); }
+    return text;
+}
+
+// Un ejemplo de Trama: el cambiado (o el de una página con <context>), en el
+// sitio del original.
+function ExamplePreview({example, frame, context}) {
+    return <DocumentFrame name={example.name} text={textFor(example)} frame={frame} context={context}/>;
+}
+
+// Lo que dibuja un script: lo de la página o la captura de su ventana al ejecutarlo.
+function ExampleResult({example, original, context}) {
+    var e = example;
+    var r = results[e.key];
+    if (running == e.key) { return <column p-6 h-auto><text text-sm text-muted>Running…</text></column>; }
+    if (opened[e.key] == true) {
+        return <column p-6 h-auto><text text-sm text-muted>Open in its own window: close it to see its output here.</text></column>;
+    }
+    if (r == null && context != "") {
+        var inner = original.children.map(c => markupOf(c)).join("");
+        return <DocumentFrame name={"result-" + e.name} text={inner} frame={original} context={context}/>;
+    }
+    if (r == null) {
+        // Es un dibujo de lo que hace: un clic abre el script de verdad.
+        var attrs = {};
+        for (k in original.attrs) { attrs[k] = original.attrs[k]; }
+        attrs.onClick = () => { openWindow(e); };
+        return trama.element(original.trama, attrs, original.children.map(c => live(c, {byName: {}})),
+                             original.order);
+    }
+    return <column p-4 gap-2 h-auto>
+        {shots[e.key] == null ? null : <image src={shots[e.key]} width="560" height="280" fit="contain"/>}
+        <parts.Label>{r.ok ? (shots[e.key] == null ? "OUTPUT" : "WINDOW (captured) AND OUTPUT") : "OUTPUT (exit code " + r.code + ")"}</parts.Label>
+        <text text-sm select-text>{r.output == "" ? "(no output)" : r.output}</text>
+    </column>;
+}
