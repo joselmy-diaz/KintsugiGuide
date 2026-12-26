@@ -78,6 +78,6 @@ console.log(pending.length + " pending:", pending.join(", "));</text>
   </column>
   <row bg-primary/15 border-primary rounded-lg p-3 gap-3 h-auto>
     <column w-auto h-auto><text text-sm text-primary>Nota</text></column>
-    <column h-auto><text text-sm>Todo lo que ve quien usa Kintsugi (órdenes, mensajes, API de los scripts) está en inglés. Los nombres en español de antes siguen valiendo como alias: estado, instalar, !# permiso, demonio.leer...</text></column>
+    <column h-auto><text text-sm>Todo lo que ve quien usa Kintsugi (órdenes, mensajes, API de los scripts) está en inglés.</text></column>
   </row>
 </ui>

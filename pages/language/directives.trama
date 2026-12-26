@@ -73,7 +73,7 @@
     </row>
     <separator/>
   </column>
-  <text text-base>Todas las rutas son relativas al archivo que las escribe, así que el programa funciona lo ejecutes desde donde lo ejecutes. Los nombres en español de antes siguen valiendo: !# importar, !# conectar, !# permiso, !# exportar.</text>
+  <text text-base>Todas las rutas son relativas al archivo que las escribe, así que el programa funciona lo ejecutes desde donde lo ejecutes. Una directiva que no existe es un error: el programa no se compila ni se instala.</text>
   <column bg-surface border rounded-lg p-4 gap-0 h-auto>
     <text text-sm select-text>!# import "./lib/format.pz" in fmt
 !# charget "./data/config.json" in config
