@@ -1,30 +1,26 @@
 <ui gap-4 h-auto>
-  <text text-3xl>TramaWeb</text>
-  <text text-lg text-muted>La misma interfaz en el navegador, cambiando solo el import.</text>
+  <text text-3xl>En el navegador</text>
+  <text text-lg text-muted>La misma interfaz en una página, sin cambiar el programa.</text>
   <column bg-surface border rounded-lg p-4 gap-0 h-auto>
-    <text text-sm select-text>!# import "tramaweb"     // antes: !# import "trama"
-
-var clics = 0;
-trama.window(App);              // el resto del programa no cambia</text>
+    <text text-sm select-text>kintsugi-web app.pz --open</text>
   </column>
-  <text text-base>Un programa elige qué Trama usa con su import. Con !# import "trama" se abre una ventana; con !# import "tramaweb" se usa la del navegador. En los dos casos el código escribe trama.window, trama.state y las demás funciones de siempre.</text>
+  <text text-base>kintsugi-web (del proyecto KintsugiWed) sirve el programa: la VM y Trama en JavaScript lo ejecutan dentro del navegador, con HTML y CSS. El código escribe trama.window, trama.state y las demás funciones de siempre.</text>
   <column gap-2 h-auto>
     <row gap-3 h-auto>
       <column w-3 h-auto><text text-base text-accent>•</text></column>
-      <column h-auto><text text-base>TramaWeb es un proyecto aparte: instala libtramaweb.so en la carpeta de plugins. Sin él, el programa dice qué falta y no se ejecuta.</text></column>
+      <column h-auto><text text-base>Las utilidades, los temas y las animaciones son los mismos en la ventana y en el navegador.</text></column>
     </row>
     <row gap-3 h-auto>
       <column w-3 h-auto><text text-base text-accent>•</text></column>
-      <column h-auto><text text-base>La elección va en el bytecode: vale también para un .kbc y para una app instalada.</text></column>
+      <column h-auto><text text-base>Una página no lee tus archivos ni abre programas. Lo que necesite tu equipo va en un módulo, con !# connect.</text></column>
     </row>
     <row gap-3 h-auto>
       <column w-3 h-auto><text text-base text-accent>•</text></column>
-      <column h-auto><text text-base>Un archivo que importa "trama" (una biblioteca de componentes) usa la Trama que elija el programa. Dos variantes distintas en un mismo programa son un error.</text></column>
+      <column h-auto><text text-base>Los documentos .trama sueltos todavía no se abren en el navegador; los programas .pz, sí.</text></column>
     </row>
     <row gap-3 h-auto>
       <column w-3 h-auto><text text-base text-accent>•</text></column>
-      <column h-auto><text text-base>--trama NOMBRE y KINTSUGI_TRAMA mandan sobre el import: kintsugictl --trama trama app.pz abre en una ventana un programa hecho para el navegador.</text></column>
+      <column h-auto><text text-base>Lo que el navegador no puede hacer da null y un error que lo dice.</text></column>
     </row>
   </column>
-  <text text-base>Las utilidades, los temas y las animaciones son los mismos en la ventana y en el navegador. Lo que el navegador no puede hacer (trama.screen, por ejemplo) da null y un error que lo dice.</text>
 </ui>

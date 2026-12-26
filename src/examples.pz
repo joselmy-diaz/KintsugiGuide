@@ -6,21 +6,12 @@
 //   - scripts con ventana (script-X + result-X): Run lo ejecuta sin abrir
 //     ninguna ventana y lo que dibujó (una captura) queda en lugar de
 //     result-X; Open window lo abre en una ventana de verdad.
-// Los cambios se guardan mientras la guía está abierta. Lo que se escribe en
-// disco (capturas y vistas previas) va a CACHE: la guía instalada no toca
-// sus propios archivos.
-!# import "fs"
+// Los cambios se guardan mientras la guía está abierta. Los archivos y ejecutar, en
+// library.pz: aquí se le pide en los eventos (al dibujar no se puede esperar).
+!# connect "../library.pz" in library
 !# import "trama"
-!# import "vm"
 
-var CACHE = user_folder("XDG_CACHE_HOME", ".cache");
-var ROOT = fs.dir();
-
-// De una carpeta a otra con ../: un documento .trama solo admite rutas relativas.
-function relative(from, to) {
-    var parts = from.split("/").filter(part => part != "");
-    return "../".repeat(parts.length) + to.slice(1);
-}
+var BROWSER = env("HOME") == null;   // abierta en un navegador: allí no hay entorno del usuario
 
 var editing = "";        // clave del ejemplo que se edita ("libro/página/nombre"; "" = ninguno)
 var draft = "";          // su texto
@@ -29,8 +20,8 @@ var results = {};        // lo último que dio Run (por clave)
 var running = "";        // clave del ejemplo que se está ejecutando
 var opened = {};         // ejemplos con su ventana abierta (por clave)
 var shots = {};          // captura de la ventana de cada script ejecutado (por clave)
-var shotCount = 0;       // ThorVG guarda las imágenes por ruta: un nombre nuevo cada vez
-var written = {};        // texto de cada vista previa ya escrito en su archivo
+var drawn = {};          // lo que dio library.preview de cada vista previa, con su texto (source)
+var undrawn = {};        // las que han cambiado: preview_tick las pide
 var pages = {};          // cada página abierta: su árbol y sus ejemplos
 
 // --- Ejemplos de una página ---------------------------------------------
@@ -52,7 +43,7 @@ function collect(node, found) {
     if (node.trama == null) { return; }   // un texto
     if (node.trama == "context") {
         var attrs = [];
-        for (k in node.attrs) { attrs.push(k + "=\"" + escapeAttr(node.attrs[k]) + "\""); }
+        for (k in node.attrs) { found.vars[k] = node.attrs[k]; attrs.push(k + "=\"" + escapeAttr(node.attrs[k]) + "\""); }
         found.context = "<context " + attrs.join(" ") + "/>";
     }
     var id = node.attrs.id;
@@ -72,14 +63,12 @@ function collect(node, found) {
 
 function pageKey() { return books[book].id + "/" + sections()[current].file; }
 
-// La página abierta: su árbol (trama.load) y sus ejemplos por nombre.
-function page() {
-    var key = pageKey();
-    if (pages[key] != null) { return pages[key]; }
-    var path = "pages/" + key + ".trama";
-    var found = {list: [], outputs: {}, previews: {}, context: "", byName: {}, tree: null, error: null};
-    var source = fs.read(path);
-    var parsed = source == null ? null : trama.parse(source, path);
+// Lee una página: su árbol y sus ejemplos por nombre. Queda en `pages`.
+function load_page(key) {
+    if (pages[key] != null) { return; }
+    var found = {list: [], outputs: {}, previews: {}, context: "", vars: {}, byName: {}, tree: null, error: null};
+    var read = library.page(key);
+    var parsed = read?.parsed;
     if (parsed != null && parsed.error == null) { collect(parsed, found); }
     // Tipo de cada uno: "kintsugi" (con salida), "trama" (vista previa) o "script".
     found.list.forEach(e => {
@@ -89,14 +78,22 @@ function page() {
         e.key = key + "/" + e.name;
         found.byName[e.name] = e;
     });
-    var tree = trama.load(path);
-    if (tree == null || tree.error != null) {
-        found.error = tree == null ? "could not load " + path : tree.error;
-    } else {
-        found.tree = tree;
-    }
+    found.tree = read?.tree;
+    found.error = read == null ? "could not read it" : read.error;
     pages[key] = found;
-    return found;
+}
+
+// La página abierta; null mientras se lee.
+function page() { return pages[pageKey()]; }
+
+// En cada fotograma: pide las vistas previas que han cambiado al dibujar.
+function preview_tick() {
+    for (name in undrawn) {
+        var source = undrawn[name];
+        if (source == null) { continue; }
+        undrawn[name] = null;
+        drawn[name] = {...(library.preview(name, source) ?? {error: "could not draw it", line: 0}), source};
+    }
 }
 
 // El texto de un ejemplo: el que se escribe, el cambiado o el de la página.
@@ -129,28 +126,20 @@ function run(e) {
     var key = e.key;
     var code = textFor(e);
     running = key;
-    var options = {timeout: 10};
-    var shot = "";
-    if (e.type == "script") {
-        // Sin abrir ninguna ventana: lo que dibuja queda en una captura.
-        shotCount += 1;
-        fs.mkdir(CACHE);
-        shot = CACHE + "/run-" + shotCount + ".png";
-        options = {timeout: 20, capture: shot};
-    }
-    var r = await vm.run(code, options);
+    var r = library.run(code, e.type == "script", BROWSER);
     results[key] = r == null ? {output: "could not run the example", ok: false, code: 1} : r;
-    shots[key] = shot != "" && fs.exists(shot) ? shot : null;
+    shots[key] = r?.shot;
     running = "";
 }
 
 // Open window: el script en su ventana, para usarlo. La guía sigue
-// mientras tanto (vm.run es una espera); al cerrarla, su salida.
+// mientras tanto (es una espera); al cerrarla, su salida. No en un navegador: se
+// abriría en el otro equipo.
 function openWindow(e) {
     var key = e.key;
-    if (opened[key] == true) { return; }
+    if (opened[key] == true || BROWSER) { return; }
     opened[key] = true;
-    var r = await vm.run(textFor(e), {window: true, timeout: 3600});
+    var r = library.open_window(textFor(e));
     results[key] = r == null ? {output: "could not open the example", ok: false, code: 1} : r;
     shots[key] = null;
     opened[key] = false;

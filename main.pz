@@ -5,7 +5,9 @@
 //
 // Las páginas son documentos .trama (pages/LIBRO/) y sections.json dice en
 // qué orden van. src/books.pz: los libros, el buscador y lo que se recuerda;
-// src/examples.pz: los ejemplos; components/: lo que se ve.
+// src/examples.pz: los ejemplos; components/: lo que se ve; library.pz: lo que hace en el
+// equipo (archivos y ejecutar), también cuando la guía se abre en un navegador:
+//   kintsugictl module allow library.pz && kintsugi-web main.pz --computer --open
 // Alt + arriba o abajo: el apartado anterior o el siguiente. Alt + izquierda o
 // derecha: atrás y adelante por los que se han visto (lo hace Trama).
 !# app
@@ -18,7 +20,8 @@
 
 var NARROW = 860;   // píxeles: por debajo, la barra lateral es un menú
 
-function measure(frame) {
+function tick(frame) {
+    preview_tick();
     if (narrow != (frame.width < NARROW)) {
         narrow = !narrow;
         menu = false;
@@ -42,4 +45,4 @@ function App() {
 
 var asked = args();
 restore();
-trama.window(App, {title: "Kintsugi Guide", width: 1280, height: 800, route: "/" + (asked.length > 0 ? asked[0] : ""), onroute: routed, onframe: measure});
+trama.window(App, {title: "Kintsugi Guide", width: 1280, height: 800, route: "/" + (asked.length > 0 ? asked[0] : ""), onroute: routed, onframe: tick});

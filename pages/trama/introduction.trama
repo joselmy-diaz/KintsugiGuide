@@ -48,7 +48,7 @@
     <separator/>
     <row gap-4 h-auto>
       <column w-56 h-auto><text text-sm text-accent select-text>En el navegador</text></column>
-      <column h-auto><text text-sm>!# import "tramaweb" lleva la misma interfaz al navegador (TramaWeb).</text></column>
+      <column h-auto><text text-sm>La misma interfaz en el navegador, con kintsugi-web.</text></column>
     </row>
     <separator/>
   </column>

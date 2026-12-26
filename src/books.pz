@@ -1,12 +1,7 @@
 // Los libros: qué apartados hay, cuál está abierto, el buscador y lo que se
 // recuerda de una vez para otra.
-!# import "fs"
+!# connect "../library.pz" in library
 !# import "trama"
-
-function user_folder(variable, folder) {
-    return (env(variable) ?? (env("HOME") ?? "/tmp") + "/" + folder) + "/kintsugi-guide";
-}
-var STATE = user_folder("XDG_CONFIG_HOME", ".config") + "/state.json";
 
 var book = 0;            // libro abierto (índice en books)
 var current = 0;         // apartado abierto dentro del libro
@@ -26,17 +21,14 @@ function fold(text) {
     return text.toLowerCase();
 }
 
-// Lo que se lee en un .trama: sin las etiquetas ni sus atributos.
-function plain(source) {
-    var text = source.split("<").map(part => part.slice(part.indexOf(">") + 1).trim()).filter(part => part != "").join(" ");
-    text = text.replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&quot;", "\"").replaceAll("&amp;", "&");
-    return text.replaceAll("\n", " ");
-}
+var page_names = [];
+for (b in guide.books) { for (s in b.sections) { page_names.push(b.id + "/" + s.file); } }
+var texts = library.texts(page_names) ?? {};
 
 var books = guide.books.map((b, at) => ({
     id: b.id, title: b.title, tagline: b.tagline, groups: b.groups,
     sections: b.sections.map((s, i) => {
-        var text = plain(fs.read("pages/" + b.id + "/" + s.file + ".trama") ?? "");
+        var text = texts[b.id + "/" + s.file] ?? "";
         return {file: s.file, title: s.title, group: s.group, book: at, index: i, text, folded: fold(text), name: fold(s.title + " " + s.file)};
     })
 }));
@@ -83,8 +75,7 @@ function excerpt(section) {
 
 function remember() {
     positions[book] = current;
-    var folder = STATE.slice(0, STATE.length - "/state.json".length);
-    if (fs.mkdir(folder)) { fs.write(STATE, {book: books[book].id, pages: books.map((b, i) => b.sections[positions[i]].file)}); }
+    library.remember({book: books[book].id, pages: books.map((b, i) => b.sections[positions[i]].file)});
 }
 
 var moved = false;       // ya se abrió el primer apartado
@@ -119,6 +110,7 @@ function routed(route) {
         return;
     }
     if (route.parts.length == 1) { trama.go([books[page.book].id, page.file], {replace: true}); return; }
+    load_page(books[page.book].id + "/" + page.file);   // src/examples.pz
     positions[book] = current;
     book = page.book;
     current = page.index;
@@ -130,7 +122,7 @@ function routed(route) {
 
 // Lo que estaba abierto la última vez.
 function restore() {
-    var saved = fs.exists(STATE) ? fs.json(STATE) : null;
+    var saved = library.saved();
     if (type(saved) != "object" || type(saved.pages) != "array") { return; }
     books.forEach((b, i) => { positions[i] = math.max(0, b.sections.findIndex(s => s.file == saved.pages[i])); });
     book = math.max(0, books.findIndex(b => b.id == saved.book));

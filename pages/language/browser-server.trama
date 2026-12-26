@@ -35,7 +35,7 @@ trama.window(App, {title: &quot;Files&quot;});</text>
   </column>
   <text text-base>Se abre con el servidor de KintsugiWed, un proyecto aparte:</text>
   <column bg-surface border rounded-lg p-4 gap-0 h-auto>
-    <text text-sm select-text>node KintsugiWed/bin/kintsugi-web.js --site site.pz --open</text>
+    <text text-sm select-text>kintsugi-web --site site.pz --open</text>
   </column>
   <text text-base>La página recibe un número. Ni la lista de archivos ni el código que la lee salen del servidor.</text>
   <text text-xl text-accent>Qué va en cada lado</text>
@@ -47,7 +47,7 @@ trama.window(App, {title: &quot;Files&quot;});</text>
     <separator/>
     <row gap-4 h-auto>
       <column w-64 h-auto><text text-sm text-accent select-text>Navegador (pages)</text></column>
-      <column h-auto><text text-sm>Dibujar y responder a los clics. Tiene trama, http, web, console y math; no tiene fs ni ffi.</text></column>
+      <column h-auto><text text-sm>Dibujar y responder a los clics. Tiene trama, http, web, pick (los archivos que elige el usuario), console y math. No tiene fs ni ffi: importarlos es un error al compilar.</text></column>
     </row>
     <separator/>
     <row gap-4 h-auto>
@@ -74,7 +74,7 @@ trama.window(App, {title: &quot;Files&quot;});</text>
       <column h-auto><text text-base>Las funciones de api van de una en una: una lenta hace esperar a las demás.</text></column>
     </row>
   </column>
-  <text text-base>Para uso propio, --server app.pz corre el programa entero en tu máquina y el navegador solo enseña su interfaz. Quien entra lo usa con tu usuario: no es para publicar.</text>
+  <text text-base>Para uso propio, kintsugi-web app.pz corre el programa en el navegador, y lo que necesita de tu máquina lo hace un módulo (!# connect) con peticiones normales. Las páginas no usan WebSocket.</text>
   <text text-xl text-accent>Un login</text>
   <text text-base>La contraseña se escribe en el navegador y tiene que llegar al servidor para comprobarla; la protege HTTPS. Lo que nunca sale del servidor son los usuarios, los hashes, el código que decide y los datos de los demás. La página solo recibe un token al azar, que no contiene información, y lo que esa persona puede ver.</text>
   <text text-base>auth.pz, en el servidor, comprueba las contraseñas y guarda las sesiones:</text>

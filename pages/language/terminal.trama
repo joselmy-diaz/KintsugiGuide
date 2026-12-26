@@ -44,7 +44,7 @@ terminal.close(t);</text>
     <separator/>
     <row gap-4 h-auto>
       <column w-72 h-auto><text text-sm text-accent select-text>terminal.write(id, texto)</text></column>
-      <column h-auto><text text-sm>true o false. Manda los bytes tal cual, como si se escribieran.</text></column>
+      <column h-auto><text text-sm>true o false. Manda los bytes tal cual, como si se escribieran, sin esperar a que el programa los lea: lo pendiente sale al llamar a terminal.screen o terminal.info.</text></column>
     </row>
     <separator/>
     <row gap-4 h-auto>

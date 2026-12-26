@@ -10,6 +10,13 @@ kintsugictl run 'kintsugi-guide#/trama/colors'   # la instalada, en un apartado:
 kintsugictl install main.pz       # en el menú de aplicaciones, como kintsugi-guide
 ```
 
+En un navegador (los ejemplos se ejecutan en este equipo, así que pide permiso):
+
+```sh
+kintsugictl module allow library.pz
+kintsugi-web main.pz --computer --open
+```
+
 La instalada detecta los cambios de esta carpeta: al abrirla se reinstala sola
 (`!# dev` en `project.pz`).
 
@@ -19,8 +26,9 @@ La instalada detecta los cambios de esta carpeta: al abrirla se reinstala sola
 | `sections.json` | Los apartados de cada libro, en orden y por grupos |
 | `src/books.pz` | Qué está abierto, el buscador y lo que se recuerda |
 | `src/examples.pz` | Leer, editar y ejecutar los ejemplos |
+| `library.pz` | Lo que hace en el equipo: leer las páginas, ejecutar los ejemplos y recordar dónde ibas. En un navegador es un módulo |
 | `components/` | Lo que se ve: `shell.pz` (barras y página) y `examples.pz` |
-| `parts/ui.trama` | Las piezas que se repiten: pestañas, botones, etiquetas |
+| `components/pieces.pz` | Las piezas que se repiten: pestañas, botones, etiquetas |
 
 - **Un apartado nuevo:** su `.trama` en `pages/LIBRO/` y su línea en `sections.json`.
 - **Sus ejemplos:** `<text id="code-X">` con `<text id="output-X">` (lo que imprime), con

@@ -139,7 +139,7 @@
 &lt;/row&gt;</text>
     </column>
   </column>
-  <text text-sm text-muted>Son las mismas curvas que en CSS (cubic-bezier), así que en TramaWeb se ven igual.</text>
+  <text text-sm text-muted>Son las mismas curvas que en CSS (cubic-bezier), así que en el navegador se ven igual.</text>
 
   <text text-xl text-accent>Qué se puede animar</text>
   <column gap-2 h-auto>
@@ -267,7 +267,7 @@ trama.window(App, {width: 320, height: 200});</text>
       <text text-sm text-muted>El motor de animaciones de Trama. Para limitar los fotogramas por segundo: max_fps en trama.window, --max-fps en kintsugictl o TRAMA_MAX_FPS.</text>
     </column>
     <column border rounded-xl p-4 gap-1 h-auto>
-      <text text-lg>TramaWeb</text>
+      <text text-lg>Navegador</text>
       <text text-sm text-muted>Las mismas utilidades se convierten en transition, translate, rotate, scale y @keyframes de CSS, y reglas :hover y :active. Un muelle es un linear(...) de CSS con su recorrido.</text>
     </column>
   </grid>

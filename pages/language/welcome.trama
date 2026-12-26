@@ -39,7 +39,7 @@ console.log(pending.length + " pending:", pending.join(", "));</text>
     <separator/>
     <row gap-4 h-auto>
       <column w-56 h-auto><text text-sm text-accent select-text>Trama</text></column>
-      <column h-auto><text text-sm>Interfaces declarativas dentro del script, documentos .trama sueltos y TramaWeb para el navegador.</text></column>
+      <column h-auto><text text-sm>Interfaces declarativas dentro del script, documentos .trama sueltos y la misma interfaz en el navegador.</text></column>
     </row>
     <separator/>
     <row gap-4 h-auto>

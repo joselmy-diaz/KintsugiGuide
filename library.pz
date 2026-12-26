@@ -1,0 +1,97 @@
+// Lo que la guía hace en el equipo: leer sus páginas, recordar por dónde ibas y
+// ejecutar los ejemplos. En una ventana va dentro del programa; con la guía abierta en
+// un navegador, corre en el equipo que la sirve (kintsugictl module) y la página lo llama.
+// Pide «computer» porque un ejemplo cambiado puede hacer lo que quiera.
+//
+// Lo que se escribe en disco (capturas y vistas previas) va a CACHE: la guía
+// instalada no toca sus propios archivos.
+!# module
+!# export texts, page, preview, run, open_window, saved, remember
+!# permission computer
+!# import "fs"
+!# import "trama"
+!# import "vm"
+
+function user_folder(variable, folder) {
+    return (env(variable) ?? (env("HOME") ?? "/tmp") + "/" + folder) + "/kintsugi-guide";
+}
+var CONFIG = user_folder("XDG_CONFIG_HOME", ".config");
+var STATE = CONFIG + "/state.json";
+var CACHE = user_folder("XDG_CACHE_HOME", ".cache");
+var ROOT = fs.dir();
+var shot_count = 0;       // ThorVG guarda las imágenes por ruta: un nombre nuevo cada vez
+
+// --- Páginas ("trama/colors") ---------------------------------------------
+
+// Lo que se lee en un .trama: sin las etiquetas ni sus atributos.
+function plain(source) {
+    var text = source.split("<").map(part => part.slice(part.indexOf(">") + 1).trim()).filter(part => part != "").join(" ");
+    text = text.replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&quot;", "\"").replaceAll("&amp;", "&");
+    return text.replaceAll("\n", " ");
+}
+
+// El texto de cada página, para buscar: {página: texto}.
+function texts(pages) {
+    var all = {};
+    for (key in pages) { all[key] = plain(fs.read("pages/" + key + ".trama") ?? ""); }
+    return all;
+}
+
+// parsed: la página tal como está escrita (sus ejemplos y su <context>); tree: la que se dibuja.
+function page(key) {
+    var path = "pages/" + key + ".trama";
+    var source = fs.read(path);
+    var tree = trama.load(path);
+    if (tree == null || tree.error != null) {
+        return {parsed: null, tree: null, error: tree == null ? "could not load " + path : tree.error};
+    }
+    return {parsed: source == null ? null : trama.parse(source, path), tree, error: null};
+}
+
+// --- Vistas previas -------------------------------------------------------
+
+// De una carpeta a otra con ../: un documento .trama solo admite rutas relativas.
+function relative(from, to) {
+    var steps = from.split("/").filter(step => step != "");
+    return "../".repeat(steps.length) + to.slice(1);
+}
+
+// Marcado dibujado como documento: se comprueba y se escribe en un .trama de CACHE.
+// {error, line}, o {src, tree}: el archivo, para un <outlet>, y su árbol, para la
+// página de un navegador, que no tiene <outlet>.
+function preview(name, source) {
+    var file = CACHE + "/preview-" + name.replaceAll("/", "-") + ".trama";
+    source = source.replaceAll("\"../../", "\"" + relative(CACHE, ROOT) + "/");   // las imágenes de la guía
+    var parsed = trama.parse(source, file);
+    if (parsed != null && parsed.error != null) { return {error: parsed.error, line: parsed.line}; }
+    fs.mkdir(CACHE);
+    fs.write(file, source);
+    return {src: relative(ROOT, file), tree: env("KINTSUGI_PLACE") == null ? null : trama.load(file)};
+}
+
+// --- Ejemplos -------------------------------------------------------------
+
+// draws: es un script con ventana; no se abre ninguna, y lo que dibuja queda en una
+// captura. inline: la captura, dentro de la respuesta (la página no ve el archivo).
+function run(code, draws, inline) {
+    var options = {timeout: 10};
+    var shot = "";
+    if (draws) {
+        shot_count += 1;
+        fs.mkdir(CACHE);
+        shot = CACHE + "/run-" + shot_count + ".png";
+        options = {timeout: 20, capture: shot};
+    }
+    var r = await vm.run(code, options);
+    if (r == null) { return null; }
+    if (shot == "" || !fs.exists(shot)) { return {...r, shot: null}; }
+    return {...r, shot: inline ? "data:image/png;base64," + fs.read_base64(shot) : shot};
+}
+
+// En su ventana, para usarlo: acaba al cerrarla.
+function open_window(code) { return await vm.run(code, {window: true, timeout: 3600}); }
+
+// --- Lo que se recuerda ---------------------------------------------------
+
+function saved() { return fs.exists(STATE) ? fs.json(STATE) : null; }
+function remember(state) { return fs.mkdir(CONFIG) && fs.write(STATE, state); }

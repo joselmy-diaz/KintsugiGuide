@@ -83,7 +83,7 @@
         {"file": "drag-drop", "title": "Arrastrar y soltar", "group": "utilities"},
         {"file": "media", "title": "Imágenes y video", "group": "targets"},
         {"file": "screen", "title": "Sin escritorio", "group": "targets"},
-        {"file": "web", "title": "TramaWeb", "group": "targets"}
+        {"file": "web", "title": "En el navegador", "group": "targets"}
       ]
     }
   ]

@@ -39,18 +39,18 @@
     </row>
     <separator/>
     <row gap-4 h-auto>
-      <column w-72 h-auto><text text-sm text-accent select-text>theme [set|unset|reset|path]</text></column>
-      <column h-auto><text text-sm>Muestra o cambia tu tema.</text></column>
+      <column w-72 h-auto><text text-sm text-accent select-text>trama theme [set|unset|reset|path]</text></column>
+      <column h-auto><text text-sm>Muestra o cambia tu tema (es una orden de Trama, no de kintsugictl).</text></column>
     </row>
     <separator/>
     <row gap-4 h-auto>
-      <column w-72 h-auto><text text-sm text-accent select-text>trama [use NAME|PATH|reset|path|list]</text></column>
-      <column h-auto><text text-sm>Qué Trama (plugin) se usa: otra versión o variante.</text></column>
+      <column w-72 h-auto><text text-sm text-accent select-text>plugin [MODULE | use MODULE NAME|PATH | reset MODULE | path MODULE]</text></column>
+      <column h-auto><text text-sm>Qué biblioteca da cada módulo: la de siempre u otra versión.</text></column>
     </row>
     <separator/>
     <row gap-4 h-auto>
-      <column w-72 h-auto><text text-sm text-accent select-text>--trama NAME|PATH</text></column>
-      <column h-auto><text text-sm>Otra Trama solo para esta vez (vale con cualquier orden).</text></column>
+      <column w-72 h-auto><text text-sm text-accent select-text>--use MODULE=NAME|PATH</text></column>
+      <column h-auto><text text-sm>Otra biblioteca para un módulo, solo esta vez (vale con cualquier orden).</text></column>
     </row>
     <separator/>
     <row gap-4 h-auto>
@@ -166,8 +166,8 @@
     </row>
     <separator/>
     <row gap-4 h-auto>
-      <column w-80 h-auto><text text-sm text-accent select-text>KINTSUGI_TRAMA=NAME|PATH</text></column>
-      <column h-auto><text text-sm>Qué Trama usar (gana a kintsugictl trama use; --trama gana a esta).</text></column>
+      <column w-80 h-auto><text text-sm text-accent select-text>KINTSUGI_USE=MODULE=NAME|PATH</text></column>
+      <column h-auto><text text-sm>Qué biblioteca da un módulo; varias, separadas con : (gana a kintsugictl plugin use; --use gana a esta).</text></column>
     </row>
     <separator/>
     <row gap-4 h-auto>

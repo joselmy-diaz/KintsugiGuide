@@ -36,6 +36,11 @@
     </row>
     <separator/>
     <row gap-4 h-auto>
+      <column w-40 h-auto><text text-sm text-accent select-text>trama.mouse, trama.copy</text></column>
+      <column h-auto><text text-sm>Con la ventana abierta: trama.mouse() da dónde está el ratón, {x, y, down, shift} (para arrastrar, se mira en onframe), y trama.copy(texto) lo pone en el portapapeles.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
       <column w-40 h-auto><text text-sm text-accent select-text>fps, max_fps, vsync</text></column>
       <column h-auto><text text-sm>El visor de fotogramas (también F3) y el límite de fotogramas por segundo. vsync: false no espera al monitor.</text></column>
     </row>

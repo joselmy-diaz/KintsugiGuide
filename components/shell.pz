@@ -1,23 +1,23 @@
 // Lo que rodea a la página: los libros, la barra lateral con el buscador, y
-// anterior y siguiente. Las piezas que se repiten son de parts/ui.trama.
+// anterior y siguiente. Las piezas que se repiten son de components/pieces.pz.
 !# import "trama"
 
-var parts = trama.components("parts/ui.trama");
+!# import "./pieces.pz" in pieces
 
 // --- Arriba: los libros ---------------------------------------------------
 
 function BookTab({index}) {
     var active = index == book;
-    return <parts.Tab tone={active ? "primary" : "transparent"} hover={active ? "primary" : "primary/40"}
+    return <pieces.Tab tone={active ? "primary" : "transparent"} hover={active ? "primary" : "primary/40"}
                       onClick={() => openBook(index)}>
         {books[index].title}
-    </parts.Tab>;
+    </pieces.Tab>;
 }
 
 function TopBar() {
     var section = sections()[current];
     return <row p-3 gap-2 h-auto items-center bg-surface/40>
-        {narrow && <parts.Tab onClick={() => { menu = !menu; }}>{menu ? "Close" : "Menu"}</parts.Tab>}
+        {narrow && <pieces.Tab onClick={() => { menu = !menu; }}>{menu ? "Close" : "Menu"}</pieces.Tab>}
         {books.map((b, i) => <BookTab index={i}/>)}
         <spacer w-4/>
         {!narrow && <text text-sm text-muted>{groupTitle(section.group) + " /"}</text>}
@@ -31,14 +31,14 @@ function TopBar() {
 
 function Item({section}) {
     var active = section.index == current;
-    return <parts.NavItem tone={active ? "primary" : "transparent"} onClick={() => open(section.index)}>
+    return <pieces.NavItem tone={active ? "primary" : "transparent"} onClick={() => open(section.index)}>
         {section.title}
-    </parts.NavItem>;
+    </pieces.NavItem>;
 }
 
 function Group({group}) {
     return <column gap-1 h-auto>
-        <parts.Label>{group.title.toUpperCase()}</parts.Label>
+        <pieces.Label>{group.title.toUpperCase()}</pieces.Label>
         {sections().filter(s => s.group == group.id).map(s => <Item section={s}/>)}
     </column>;
 }
@@ -61,10 +61,10 @@ function Sidebar() {
     return <column w-72 h-full p-4 gap-4 bg-surface>
         <column gap-1 h-auto>
             <text text-2xl text-accent>{b.title}</text>
-            <parts.Label>{b.tagline}</parts.Label>
+            <pieces.Label>{b.tagline}</pieces.Label>
         </column>
         <input id="search" bind={query} placeholder="Search in every book" w-full rounded-md onSubmit={openFirst}/>
-        <parts.Label>{searching ? found.length + " found" : sections().length + " sections"}</parts.Label>
+        <pieces.Label>{searching ? found.length + " found" : sections().length + " sections"}</pieces.Label>
         <scroll id={searching ? "found" : "sections-" + b.id} w-full h-full gap-4>
             {searching ? found.map(s => <Found section={s}/>) : b.groups.map(g => <Group group={g}/>)}
         </scroll>
@@ -95,7 +95,7 @@ function Content() {
     return <column w-full h-full>
         <TopBar/>
         <scroll id={"page-" + books[book].id + "-" + section.file} w-full h-full p-8 p-4={narrow} gap-8>
-            {opened_page.tree == null ?
+            {opened_page == null ? <text text-muted>Opening…</text> : opened_page.tree == null ?
                 <text text-danger select-text>{path + ": " + opened_page.error}</text> :
                 live(opened_page.tree, opened_page)}
             <separator/>

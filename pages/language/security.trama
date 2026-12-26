@@ -45,11 +45,6 @@
     </row>
     <separator/>
     <row gap-4 h-auto>
-      <column w-40 h-auto><text text-sm text-accent select-text>TramaWeb</text></column>
-      <column h-auto><text text-sm>Escucha en 127.0.0.1 si no se pide otra cosa; sesiones con token aleatorio en una cookie HttpOnly y SameSite=Strict; Content-Security-Policy; solo sirve archivos multimedia de dentro de la carpeta del documento.</text></column>
-    </row>
-    <separator/>
-    <row gap-4 h-auto>
       <column w-40 h-auto><text text-sm text-accent select-text>Binarios</text></column>
       <column h-auto><text text-sm>Lo que se instala (preset system) se compila endurecido: FORTIFY_SOURCE=3, protector de pila, PIE, RELRO completo y pila no ejecutable.</text></column>
     </row>

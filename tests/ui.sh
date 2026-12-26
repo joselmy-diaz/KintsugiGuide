@@ -10,7 +10,7 @@ click() { printf '%s move %s %s\n%s down %s %s\n%s up %s %s\n' "$1" "$2" "$3" $(
 scene() {
     dir=$OUT/$1; state=$dir/cfg/kintsugi-guide/state.json; cache=$dir/cache/kintsugi-guide
     mkdir -p "$dir/app"; printf '%s\n' "$6" > "$dir/input.txt"
-    cp -R "$here/main.pz" "$here/src" "$here/components" "$here/pages" "$here/parts" "$here/assets" "$here/sections.json" "$dir/app"
+    cp -R "$here/main.pz" "$here/library.pz" "$here/src" "$here/components" "$here/pages" "$here/assets" "$here/sections.json" "$dir/app"
     sed -i "s/width: 1280, height: 800/width: $2, height: 800/" "$dir/app/main.pz"
     # Run usa este: deja escrito que se ejecutó un ejemplo.
     printf '#!/bin/sh\ntouch "%s/ran"\nexec "%s" "$@"\n' "$dir" "$ctl" > "$dir/ctl"; chmod +x "$dir/ctl"

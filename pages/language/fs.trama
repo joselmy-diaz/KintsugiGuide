@@ -42,6 +42,11 @@ images.forEach(e =&gt; console.log(e.name, e.size, "bytes"));</text>
     </row>
     <separator/>
     <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>fs.write(path, valor, {mode})</text></column>
+      <column h-auto><text text-sm>Igual, con esos permisos desde que se crea: con mode: 384 (0600) solo lo lee el usuario.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
       <column w-56 h-auto><text text-sm text-accent select-text>fs.append(path, valor)</text></column>
       <column h-auto><text text-sm>true o false. Añade al final.</text></column>
     </row>
@@ -79,6 +84,31 @@ images.forEach(e =&gt; console.log(e.name, e.size, "bytes"));</text>
     <row gap-4 h-auto>
       <column w-56 h-auto><text text-sm text-accent select-text>fs.remove(path)</text></column>
       <column h-auto><text text-sm>Borra un archivo o una carpeta vacía; true si ya no existe.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>fs.info(path)</text></column>
+      <column h-auto><text text-sm>size, modified (texto, para comparar si cambió), dir, link y mode de un archivo; null si no existe.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>fs.real(path)</text></column>
+      <column h-auto><text text-sm>La ruta absoluta sin enlaces, o null si no existe.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>fs.rename(from, to)</text></column>
+      <column h-auto><text text-sm>Mueve o cambia de nombre, de una vez. false si no pudo; entre dos discos no copia.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>fs.temp_dir(prefix)</text></column>
+      <column h-auto><text text-sm>Crea una carpeta temporal que solo ve el usuario y da su ruta.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>fs.remove_all(path)</text></column>
+      <column h-auto><text text-sm>Borra una carpeta con todo, sin seguir enlaces; true si ya no existe. Se niega con la carpeta personal y con /.</text></column>
     </row>
     <separator/>
     <row gap-4 h-auto>

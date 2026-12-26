@@ -30,7 +30,7 @@
     <separator/>
     <row gap-4 h-auto>
       <column w-56 h-auto><text text-sm text-accent select-text>SDL2 (opcional)</text></column>
-      <column h-auto><text text-sm>Las ventanas de Trama. Sin SDL2 solo se compila TramaWeb.</text></column>
+      <column h-auto><text text-sm>Las ventanas de Trama. Sin SDL2 no hay ventanas: solo se compila el núcleo.</text></column>
     </row>
     <separator/>
     <row gap-4 h-auto>

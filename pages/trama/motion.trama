@@ -144,5 +144,5 @@ trama.window(App, {width: 320, height: 200});</text>
   <text text-sm text-muted>Empieza en el fotograma siguiente. Un id que no se está dibujando no hace nada. Las animaciones que no paran (spin, pulse...) vuelven a su primer fotograma.</text>
 
   <text text-xl text-accent>Cómo lo hace por dentro</text>
-  <text text-base>En la ventana, cada elemento con transformación o animate se dibuja, con todo lo que lleva dentro, en una capa aparte con su matriz (mover, girar y escalar alrededor del centro). La animación empieza el primer fotograma en que se dibuja el elemento, y Trama sigue pintando fotogramas mientras alguna esté en marcha. En TramaWeb son las propiedades translate, rotate y scale de CSS y una animation con sus @keyframes: se ve igual en el navegador.</text>
+  <text text-base>En la ventana, cada elemento con transformación o animate se dibuja, con todo lo que lleva dentro, en una capa aparte con su matriz (mover, girar y escalar alrededor del centro). La animación empieza el primer fotograma en que se dibuja el elemento, y Trama sigue pintando fotogramas mientras alguna esté en marcha. En el navegador son las propiedades translate, rotate y scale de CSS y una animation con sus @keyframes: se ve igual en el navegador.</text>
 </ui>

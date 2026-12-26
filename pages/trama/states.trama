@@ -174,7 +174,7 @@
   </column>
   <text text-xl text-accent>Desde un script</text>
   <text text-base>Lo que cambia un script también se anima si el elemento lleva transition: &lt;button bg-primary={active} bg-surface={!active} transition&gt; pasa de un color a otro cuando cambia active.</text>
-  <text text-base>En la ventana lo hace el motor de animaciones de Trama; en TramaWeb, las transiciones de CSS. Para limitar los fotogramas por segundo de una ventana: max_fps en trama.window, --max-fps en kintsugictl o TRAMA_MAX_FPS.</text>
+  <text text-base>En la ventana lo hace el motor de animaciones de Trama; en el navegador, las transiciones de CSS. Para limitar los fotogramas por segundo de una ventana: max_fps en trama.window, --max-fps en kintsugictl o TRAMA_MAX_FPS.</text>
   <text text-xl text-accent>disabled, teclado y cursor</text>
   <column gap-2 h-auto>
     <row gap-3 h-auto>
