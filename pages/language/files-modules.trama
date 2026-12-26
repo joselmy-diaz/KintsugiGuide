@@ -166,6 +166,11 @@ console.log(clock.pad(5, 2));</text>
       <column h-auto><text text-sm>Guardar y abrir esas redes en ONNX, el formato de PyTorch, onnxruntime o Netron: save(net, ruta), load(ruta) (null si no se puede) y error(), el motivo. Abre redes de una capa detrás de otra.</text></column>
     </row>
     <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>accounts</text></column>
+      <column h-auto><text text-sm>Cuentas de una app, solo en un módulo: create, login, logout y user. Lo cuenta la página Navegador y servidor.</text></column>
+    </row>
+    <separator/>
   </column>
   <text text-sm text-muted>Están escritos en Kintsugi, en lib/ del proyecto. Para cambiarlos sin recompilar: KINTSUGI_LIB=/ruta/a/lib.</text>
   <text text-xl text-accent>!# connect</text>
@@ -197,6 +202,7 @@ global.add("Write the guide");       // la función corre dentro del módulo</te
       <column h-auto><text text-base>En un evento de Trama (onClick...), global.add(x) espera sin congelar la ventana. Un módulo atiende las llamadas de una en una; si dos módulos se llamarían en círculo, la llamada da null en el acto.</text></column>
     </row>
   </column>
+  <text text-base>Un módulo con !# permission files.read, files.write o computer, o con !# export ... for users, no es del demonio: es la parte de la app que corre donde están los datos. Lo cuenta la página Navegador y servidor.</text>
   <text text-xl text-accent>project.pz</text>
   <text text-base>Un project.pz en la carpeta del script, o en una de arriba hasta la que tiene .git, declara !# connect y !# permission para todos los .pz del proyecto, el nombre y el icono de la app en el menú (!# name, !# icon) y los archivos que se instalan con ella (!# files). kintsugictl -d program.pz muestra qué project.pz se aplicó y de dónde viene cada nombre.</text>
 </ui>

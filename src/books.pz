@@ -75,7 +75,7 @@ function excerpt(section) {
 
 function remember() {
     positions[book] = current;
-    library.remember({book: books[book].id, pages: books.map((b, i) => b.sections[positions[i]].file)});
+    reach(() => library.remember({book: books[book].id, pages: books.map((b, i) => b.sections[positions[i]].file)}));
 }
 
 var moved = false;       // ya se abrió el primer apartado

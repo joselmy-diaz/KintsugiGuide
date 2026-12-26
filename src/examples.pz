@@ -13,6 +13,13 @@
 
 var BROWSER = env("HOME") == null;   // abierta en un navegador: allí no hay entorno del usuario
 
+// En un navegador lo que se pide a library.pz puede fallar porque no haya conexión: se dice y
+// se sigue con `otherwise`. En una ventana un fallo es del programa, y sale con su línea.
+function reach(work, otherwise = null) {
+    if (!BROWSER) { return work(); }
+    try { return work(); } catch (e) { console.stderr(e.message); return otherwise; }
+}
+
 var editing = "";        // clave del ejemplo que se edita ("libro/página/nombre"; "" = ninguno)
 var draft = "";          // su texto
 var edits = {};          // textos cambiados de cada ejemplo (por clave)
@@ -65,9 +72,9 @@ function pageKey() { return books[book].id + "/" + sections()[current].file; }
 
 // Lee una página: su árbol y sus ejemplos por nombre. Queda en `pages`.
 function load_page(key) {
-    if (pages[key] != null) { return; }
+    if (pages[key] != null && !pages[key].lost) { return; }
     var found = {list: [], outputs: {}, previews: {}, context: "", vars: {}, byName: {}, tree: null, error: null};
-    var read = library.page(key);
+    var read = reach(() => library.page(key));
     var parsed = read?.parsed;
     if (parsed != null && parsed.error == null) { collect(parsed, found); }
     // Tipo de cada uno: "kintsugi" (con salida), "trama" (vista previa) o "script".
@@ -79,6 +86,7 @@ function load_page(key) {
         found.byName[e.name] = e;
     });
     found.tree = read?.tree;
+    found.lost = read == null;           // al volver a ella se lee otra vez
     found.error = read == null ? "could not read it" : read.error;
     pages[key] = found;
 }
@@ -92,7 +100,7 @@ function preview_tick() {
         var source = undrawn[name];
         if (source == null) { continue; }
         undrawn[name] = null;
-        drawn[name] = {...(library.preview(name, source) ?? {error: "could not draw it", line: 0}), source};
+        drawn[name] = {...(reach(() => library.preview(name, source)) ?? {error: "could not draw it", line: 0}), source};
     }
 }
 
@@ -126,7 +134,7 @@ function run(e) {
     var key = e.key;
     var code = textFor(e);
     running = key;
-    var r = library.run(code, e.type == "script", BROWSER);
+    var r = reach(() => library.run(code, e.type == "script", BROWSER));
     results[key] = r == null ? {output: "could not run the example", ok: false, code: 1} : r;
     shots[key] = r?.shot;
     running = "";
