@@ -57,7 +57,7 @@
     <separator/>
     <row gap-4 h-auto>
       <column w-40 h-auto><text text-sm text-accent select-text>menu</text></column>
-      <column h-auto><text text-sm>El menú del clic derecho: una lista de {label, onselect, enabled} y "-" para una línea, o una función que la devuelve (se llama al abrir el menú, con {id}). Una etiqueta con menu={...} bajo el ratón pone el suyo en vez del de la ventana; sin opciones no se abre nada. onselect recibe {label, id} (Trama/examples/interfaces/context-menu.pz).</text></column>
+      <column h-auto><text text-sm>El menú del clic derecho: una lista de {label, onselect, enabled} y "-" para una línea, o una función que la devuelve (se llama al abrir el menú, con {id}). Una etiqueta con menu={...} bajo el ratón pone el suyo en vez del de la ventana; sin opciones no se abre nada. onselect recibe {label, id}.</text></column>
     </row>
     <separator/>
     <row gap-4 h-auto>

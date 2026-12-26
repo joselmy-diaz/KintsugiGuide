@@ -93,7 +93,7 @@
     </row>
     <separator/>
     <row gap-4 h-auto>
-      <column w-72 h-auto><text text-sm text-accent select-text>daemon stop</text></column>
+      <column w-72 h-auto><text text-sm text-accent select-text>shutdown</text></column>
       <column h-auto><text text-sm>Detiene el demonio.</text></column>
     </row>
     <separator/>

@@ -33,5 +33,4 @@
     </row>
     <separator/>
   </column>
-  <text text-base>Las metas que aún no funcionan están en examples/por-lograr/, cada una con lo que le falta.</text>
 </ui>

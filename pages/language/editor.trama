@@ -3,7 +3,7 @@
   <text text-lg text-muted>Colores, autocompletado, ayudas y la conexión con el demonio.</text>
   <text text-base>La extensión es un proyecto aparte de Kintsugi: se empaqueta allí y se instala con:</text>
   <column bg-surface border rounded-lg p-4 gap-0 h-auto>
-    <text text-sm select-text>code --install-extension kintsugi-0.3.0.vsix</text>
+    <text text-sm select-text>code --install-extension kintsugi-0.4.1.vsix</text>
   </column>
   <text text-xl text-accent>Qué da</text>
   <column gap-2 h-auto>

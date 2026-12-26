@@ -1,5 +1,5 @@
 // Las piezas que se repiten: pestañas, botones y etiquetas.
-!# export Tab, NavItem, Chip, Label, Pane, Box
+!# export Tab, NavItem, Chip, Label, Box
 !# import "trama"
 
 function Tab({tone = "transparent", hover = "primary/40", onClick, children}) {
@@ -12,5 +12,4 @@ function Chip({tone = "secondary/40", hover = "primary/40", onClick, children}) 
     return <button w-auto p-2 rounded-md text-xs transition background={tone} hover:background={hover} onClick={onClick}>{children}</button>;
 }
 function Label({children}) { return <text text-xs text-muted>{children}</text>; }
-function Pane({width = 420, children}) { return <column width={width} h-full p-4 gap-3 bg-surface>{children}</column>; }
 function Box({children}) { return <scroll p-3 rounded-md bg-canvas>{children}</scroll>; }

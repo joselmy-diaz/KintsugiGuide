@@ -176,7 +176,7 @@ console.log(trama.markup(page));</text>
 &lt;/ui&gt;</text>
     </column>
   </column>
-  <text text-base>Trama/examples/interfaces/notes.pz es una app completa: trama.window("notes/app.trama"), una página por archivo en notes/pages/ (trama.load) y sus piezas en notes/parts/ui.trama (trama.components).</text>
+  <text text-base>Una app entera se puede repartir así: trama.window("notes/app.trama") abre el documento principal, cada página va en su archivo (trama.load) y las piezas comunes, en otro (trama.components).</text>
   <row bg-primary/15 border-primary rounded-lg p-3 gap-3 h-auto>
     <column w-auto h-auto><text text-sm text-primary>Nota</text></column>
     <column h-auto><text text-sm>Si el programa usa trama.window, trama.load o trama.components, todas sus funciones quedan con nombre: una página las puede nombrar (onClick="guardar", &lt;Reloj/&gt;) sin que el código lo sepa. Una página con piezas del programa (&lt;ui.Card&gt;) no se abre sola: se abre desde él.</text></column>

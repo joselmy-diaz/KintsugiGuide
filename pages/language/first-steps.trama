@@ -10,7 +10,7 @@ kintsugictl page.trama        # abre un documento de Trama, sin la VM
 kintsugictl                   # la shell interactiva
 kintsugictl --help</text>
   </column>
-  <text text-base>kintsugictl guarda el bytecode compilado (.kbc) en la carpeta desde la que se ejecuta: añade *.kbc a tu .gitignore. La VM se inicia con el primer script.</text>
+  <text text-base>Al ejecutar no se escribe nada en tu carpeta: el bytecode (.kbc) solo se guarda con -i u -o.</text>
   <text text-xl text-accent>Hola</text>
   <column border rounded-xl gap-0 h-auto>
     <column bg-surface rounded-xl p-4 gap-0 h-auto>

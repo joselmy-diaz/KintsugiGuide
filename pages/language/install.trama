@@ -20,7 +20,7 @@
     <separator/>
     <row gap-4 h-auto>
       <column w-56 h-auto><text text-sm text-accent select-text>lemon</text></column>
-      <column h-auto><text text-sm>Generar los analizadores del lenguaje y de Trama.</text></column>
+      <column h-auto><text text-sm>Generar el analizador del lenguaje.</text></column>
     </row>
     <separator/>
     <row gap-4 h-auto>
@@ -30,12 +30,12 @@
     <separator/>
     <row gap-4 h-auto>
       <column w-56 h-auto><text text-sm text-accent select-text>SDL2 (opcional)</text></column>
-      <column h-auto><text text-sm>Las ventanas de Trama. Sin SDL2 no hay ventanas: solo se compila el núcleo.</text></column>
+      <column h-auto><text text-sm>Para compilar Trama: sus ventanas. Sin SDL2 solo se compila su núcleo.</text></column>
     </row>
     <separator/>
     <row gap-4 h-auto>
       <column w-56 h-auto><text text-sm text-accent select-text>FFmpeg (opcional)</text></column>
-      <column h-auto><text text-sm>La etiqueta video (libavformat, libavcodec, libswscale, libswresample).</text></column>
+      <column h-auto><text text-sm>Para compilar Trama: la etiqueta video (libavformat, libavcodec, libswscale, libswresample).</text></column>
     </row>
     <separator/>
     <row gap-4 h-auto>
@@ -54,7 +54,7 @@
     </row>
     <separator/>
   </column>
-  <text text-base>ThorVG, que dibuja las interfaces, se usa del sistema si está instalado; si no, CMake lo descarga y lo compila.</text>
+  <text text-base>Trama es un proyecto aparte, que se compila después de Kintsugi. ThorVG, con el que dibuja, se usa del sistema si está instalado; si no, CMake lo descarga y lo compila.</text>
   <column bg-surface border rounded-lg p-4 gap-0 h-auto>
     <text text-sm select-text># Debian / Ubuntu
 sudo apt install cmake clang lemon git libssl-dev libsdl2-dev libdbus-1-dev \
