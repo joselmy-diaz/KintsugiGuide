@@ -24,7 +24,7 @@
     </row>
     <separator/>
     <row gap-4 h-auto>
-      <column w-56 h-auto><text text-sm text-accent select-text>OpenSSL (libcrypto)</text></column>
+      <column w-56 h-auto><text text-sm text-accent select-text>OpenSSL 3.5 o posterior (libssl y libcrypto)</text></column>
       <column h-auto><text text-sm>Firmas Ed25519 y SHA-256 de los tokens.</text></column>
     </row>
     <separator/>

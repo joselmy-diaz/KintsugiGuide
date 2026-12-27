@@ -34,12 +34,27 @@ var next = daemon.wait("sensors.temp", 30);   // hasta que cambie (null a los 30
     <separator/>
     <row gap-4 h-auto>
       <column w-56 h-auto><text text-sm text-accent select-text>scripts.view</text></column>
-      <column h-auto><text text-sm>Ver el estado de los demás scripts.</text></column>
+      <column h-auto><text text-sm>Ver el estado, el registro y los permisos de los demás scripts.</text></column>
     </row>
     <separator/>
     <row gap-4 h-auto>
       <column w-56 h-auto><text text-sm text-accent select-text>scripts.control "nombres"</text></column>
-      <column h-auto><text text-sm>Recargar o detener otros scripts.</text></column>
+      <column h-auto><text text-sm>Arrancar, recargar o detener otros scripts.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>system.view</text></column>
+      <column h-auto><text text-sm>Ver la memoria, los discos, los procesos y los servicios del equipo.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>shares.read "carpeta"</text></column>
+      <column h-auto><text text-sm>Ver los archivos de una carpeta compartida ("*": de todas las compartidas).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>shares.write "carpeta"</text></column>
+      <column h-auto><text text-sm>Cambiar los archivos de una carpeta compartida.</text></column>
     </row>
     <separator/>
     <row gap-4 h-auto>
@@ -119,6 +134,41 @@ var next = daemon.wait("sensors.temp", 30);   // hasta que cambie (null a los 30
     </row>
     <separator/>
     <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-accent select-text>logs(name, lines)</text></column>
+      <column h-auto><text text-sm>Las últimas líneas que escribió un script (scripts.view).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-accent select-text>permissions()</text></column>
+      <column h-auto><text text-sm>Los permisos de los scripts instalados (scripts.view).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-accent select-text>start, stop, reload(name)</text></column>
+      <column h-auto><text text-sm>Arranca, para o recarga un script (scripts.control).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-accent select-text>system(what)</text></column>
+      <column h-auto><text text-sm>Cómo está el equipo: "summary", "processes" o "services" (system.view).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-accent select-text>files({op, path, ...})</text></column>
+      <column h-auto><text text-sm>En un script instalado: los archivos de las carpetas compartidas (shares.read y shares.write).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-accent select-text>caller()</text></column>
+      <column h-auto><text text-sm>En un módulo: quién llama, {name, kind} (kind: "remote", "user" o "script"). null fuera de una llamada.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-48 h-auto><text text-sm text-accent select-text>allowed(permission, target)</text></column>
+      <column h-auto><text text-sm>En un script instalado: true si pueden él y quien lo llama.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
       <column w-48 h-auto><text text-sm text-accent select-text>namespace()</text></column>
       <column h-auto><text text-sm>El prefijo propio: el nombre o tmp.PID.</text></column>
     </row>
@@ -134,6 +184,20 @@ var next = daemon.wait("sensors.temp", 30);   // hasta que cambie (null a los 30
 kintsugictl permissions grant app state.read "home.*"
 kintsugictl permissions revoke app
 kintsugictl permissions verify</text>
+  </column>
+  <text text-xl text-accent>Un módulo no presta sus permisos</text>
+  <text text-base>Para ver o controlar otros scripts (scripts.view y scripts.control), cómo está el equipo (system.view) y los archivos compartidos (shares.*) tienen que poder el módulo y quien lo llama. Si laptop no tiene scripts.control, no para nada aunque el módulo sí pueda, y el error dice qué permiso le falta.</text>
+  <text text-base>Con las claves (state.*) y otros módulos (modules.use) no es así: basta con lo que pueda el módulo. Si una clave no la debe ver cualquiera que lo use, el módulo lo mira antes:</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>!# module
+!# export light
+!# permission state.read "home.*"
+!# import "daemon"
+
+function light() {
+    if (!daemon.allowed("state.read", "home.light")) { return null; }
+    return daemon.read("home.light");
+}</text>
   </column>
   <text text-base>Usar una clave sin permiso es un error que dice qué línea !# permission falta. Declarar un permiso no lo concede: solo dice qué se va a pedir.</text>
 </ui>
