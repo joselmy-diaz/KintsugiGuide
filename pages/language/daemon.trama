@@ -94,8 +94,8 @@ kintsugictl memory set app speed 2   # cambia una mientras corre</text>
   <text text-xl text-accent>La memoria de los scripts</text>
   <text text-base>Con la contraseña de administrador se ven y se cambian las variables globales de cualquier script que corre en el demonio, también lo que un módulo no exporta. kintsugictl memory lista los scripts y lo que hay en root; kintsugictl memory app da sus variables con su tipo; kintsugictl memory app config, una entera; y kintsugictl memory set app config '{"speed":2}' la cambia (el valor va en JSON). El demonio toma la VM entre dos pasos, así que nunca la lee a medias.</text>
   <text text-base>Desde un script sin instalar: daemon.memory() da {root, scripts}, daemon.memory("app") sus variables {nombre: {type, value}}, daemon.memory("app", "config") una, y daemon.memory_set("app", "config", valor) la cambia. Necesitan !# permission memory.read "app" y memory.write "app", que también piden la contraseña de administrador.</text>
-  <text text-xl text-accent>Desde una página web</text>
-  <text text-base>Un programa que corre en el navegador (con la VM web) usa el demonio de otra máquina a través de kintsugi-gateway, con un token remoto que solo deja hacer lo que pongas. El administrador lo crea con kintsugictl remote add, que lo imprime una sola vez:</text>
+  <text text-xl text-accent>Desde otro equipo</text>
+  <text text-base>Un programa usa el demonio de otra máquina a través de kintsugi-gateway, con un token remoto que solo deja hacer lo que pongas. El administrador lo crea con kintsugictl remote add, que lo imprime una sola vez:</text>
   <column bg-surface border rounded-lg p-4 gap-0 h-auto>
     <text text-sm select-text>kintsugictl remote add phone --allow "state.read home.*" --allow "state.write home.light" --expires 30d
 kintsugictl remote list             # nombre, permisos y caducidad (nunca el token)
@@ -135,6 +135,13 @@ export KINTSUGI_REMOTE_TOKEN=TOKEN
 KINTSUGI_REMOTE=wss://casa:7443/ kintsugictl app.pz    # el script no cambia</text>
   </column>
   <text text-base>Con KINTSUGI_REMOTE, daemon.read, write, delete, wait, modules y los módulos de !# connect van a ese demonio, con los permisos del token, y no se pide nada al demonio de esta máquina. También se elige desde el script con daemon.connect("wss://casa:7443/") (el token, de KINTSUGI_REMOTE_TOKEN, mejor que escrito en el script); daemon.info() dice el nombre, los permisos y la caducidad del token, y daemon.close() vuelve al demonio de esta máquina. Si la pasarela usa un certificado propio, KINTSUGI_REMOTE_CA=cert.pem. ws:// solo vale con la propia máquina (por ejemplo con un túnel SSH): por la red, el token iría en claro.</text>
+  <text text-xl text-accent>Renovar el certificado</text>
+  <text text-base>El certificado de la pasarela dura un año. Se renueva desde cualquiera de los dos equipos, también si ya caducó, y nadie tiene que emparejarse otra vez ni pierde la conexión:</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>kintsugictl gateway renew        # en el equipo que tiene la pasarela
+kintsugictl remote renew casa    # desde otro, para la conexión guardada como casa</text>
+  </column>
+  <text text-base>Para hacerlo desde el otro, ese equipo tiene que dejar que lo administren: el permiso admin y kintsugictl access admin on. kintsugictl gateway status dice hasta cuándo vale, y avisa si le quedan menos de 30 días. Con gateway renew --new-key se cambia también la clave, por si alguien pudo verla: entonces sí hay que emparejar otra vez.</text>
   <text text-xl text-accent>Qué puede cada equipo</text>
   <text text-base>Cada equipo emparejado tiene su lista de permisos y puede estar en grupos, que tienen la suya: puede lo de todas juntas. Los grupos los creas tú. Se cambia cuando quieras y vale al momento, también en las conexiones abiertas, sin otro código:</text>
   <column bg-surface border rounded-lg p-4 gap-0 h-auto>

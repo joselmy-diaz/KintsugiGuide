@@ -16,7 +16,7 @@
     <separator/>
     <row gap-4 h-auto>
       <column w-40 h-auto><text text-sm text-accent select-text>Desde la red</text></column>
-      <column h-auto><text text-sm>El demonio no abre puertos. kintsugi-gateway (usuario propio, sin permisos) pasa WebSockets al socket, y cada conexión necesita un token remoto firmado: solo estado global y módulos, con caducidad, y se revoca al momento con kintsugictl remote remove. Sin TLS solo escucha en esta máquina. El demonio solo acepta tokens remotos si se arranca con --gateway-user.</text></column>
+      <column h-auto><text text-sm>El demonio no abre puertos. kintsugi-gateway (usuario propio, sin permisos) pasa WebSockets al socket, y cada conexión necesita un token remoto firmado, que caduca y solo puede lo que diga la lista de ese equipo (kintsugictl access). Se revoca al momento con kintsugictl remote remove. Sin TLS solo escucha en esta máquina. El demonio solo acepta tokens remotos si se arranca con --gateway-user.</text></column>
     </row>
     <separator/>
     <row gap-4 h-auto>
