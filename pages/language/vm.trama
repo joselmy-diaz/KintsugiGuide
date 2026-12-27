@@ -152,5 +152,5 @@ guide true</text>
   </column>
   <text text-sm text-muted>vm.memory("nombre") da el mismo objeto, no una copia. En un script instalado no vale: la memoria de los scripts del demonio se ve con daemon.memory, que pide la contraseña de administrador.</text>
   <text text-xl text-accent>Plugins</text>
-  <text text-base>Los plugins son bibliotecas .so en plugins/ con funciones kfn_. Al arrancar solo se leen sus nombres; cada uno se abre la primera vez que el script usa su nombre. KINTSUGI_PLUGINS=eager los abre todos al empezar. La guía para escribir uno está en docs/vm/PLUGIN_AUTOLOAD_GUIDE.md.</text>
+  <text text-base>Los plugins son bibliotecas .so en plugins/ con funciones kfn_. Al arrancar solo se leen sus nombres; cada uno se abre la primera vez que el script usa su nombre. Cada plugin es de una versión del SDK: si no es la de este Kintsugi no se abre, y el mensaje dice que hay que compilarlo otra vez. Para escribir uno, kintsugictl init --plugin y docs/vm/SDK.md.</text>
 </ui>

@@ -171,11 +171,6 @@
     </row>
     <separator/>
     <row gap-4 h-auto>
-      <column w-80 h-auto><text text-sm text-accent select-text>KINTSUGI_PLUGINS=eager</text></column>
-      <column h-auto><text text-sm>Abrir todos los plugins al empezar.</text></column>
-    </row>
-    <separator/>
-    <row gap-4 h-auto>
       <column w-80 h-auto><text text-sm text-accent select-text>KINTSUGI_LIB=DIR</text></column>
       <column h-auto><text text-sm>Leer los módulos de la biblioteca (import "time"...) de esa carpeta en vez de la de dentro de kintsugictl.</text></column>
     </row>
