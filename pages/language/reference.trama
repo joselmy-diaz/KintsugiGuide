@@ -39,7 +39,7 @@
     </row>
     <separator/>
     <row gap-4 h-auto>
-      <column w-72 h-auto><text text-sm text-accent select-text>trama theme [set|unset|reset|path]</text></column>
+      <column w-72 h-auto><text text-sm text-accent select-text>kintsugictl theme [set|unset|reset|path]</text></column>
       <column h-auto><text text-sm>Muestra o cambia tu tema (es una orden de Trama, no de kintsugictl).</text></column>
     </row>
     <separator/>

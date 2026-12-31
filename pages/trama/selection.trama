@@ -1,0 +1,81 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Seleccionar elementos</text>
+  <text text-lg text-muted>Dibujar un rectángulo con el ratón y quedarse con lo que toca, como en un gestor de archivos.</text>
+
+  <text text-xl text-accent>Las tres piezas</text>
+  <grid grid-cols-3 h-auto gap-3>
+    <column border rounded-xl p-4 gap-1 h-auto>
+      <text text-lg text-accent>La zona</text>
+      <text text-sm select-text>&lt;selection&gt;</text>
+      <text text-xs text-muted>Coloca lo de dentro como un column. El botón derecho, al moverse, dibuja el rectángulo.</text>
+    </column>
+    <column border rounded-xl p-4 gap-1 h-auto>
+      <text text-lg text-accent>Lo que se selecciona</text>
+      <text text-sm select-text>select-data="..."</text>
+      <text text-xs text-muted>Lo que llega al script. Vacío, llega su id. Lo que no lo lleva no se selecciona.</text>
+    </column>
+    <column border rounded-xl p-4 gap-1 h-auto>
+      <text text-lg text-accent>Cómo se ve</text>
+      <text text-sm select-text>selected:</text>
+      <text text-xs text-muted>Cambia el fondo, el borde, la escala... Sin ninguno, el color de selección del tema.</text>
+    </column>
+  </grid>
+  <text text-base>Con Mayúsculas se añade a lo que ya estaba; un clic en un hueco lo quita todo. Un clic derecho sin moverse abre el menú, como siempre. Dentro de un scroll, al llegar al borde se desplaza solo.</text>
+
+  <text text-xl text-accent>Los eventos</text>
+  <grid grid-cols-2 h-auto gap-3>
+    <column border rounded-xl p-4 gap-1 h-auto>
+      <text text-sm text-accent>En la zona</text>
+      <text text-xs text-muted>onselection, al soltar y solo si algo cambió: items es la lista de los select-data, en orden.</text>
+    </column>
+    <column border rounded-xl p-4 gap-1 h-auto>
+      <text text-sm text-accent>En cada elemento</text>
+      <text text-xs text-muted>onselect y onunselect, en cuanto el rectángulo lo toca o lo deja: data es su select-data.</text>
+    </column>
+  </grid>
+
+  <text text-xl text-accent>Borrar varias a la vez</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column id="result-selection-grid" p-6 gap-4 h-auto>
+      <column w-96 h-auto gap-4>
+        <text text-sm>2 selected</text>
+        <grid grid-cols-3 h-auto gap-3>
+          <row h-20 center rounded-lg border border-primary bg-primary/25><text text-sm>Photo 1</text></row>
+          <row h-20 center rounded-lg border border-primary bg-primary/25><text text-sm>Photo 2</text></row>
+          <row h-20 center rounded-lg border bg-surface><text text-sm>Photo 3</text></row>
+          <row h-20 center rounded-lg border bg-surface><text text-sm>Photo 4</text></row>
+          <row h-20 center rounded-lg border bg-surface><text text-sm>Photo 5</text></row>
+          <row h-20 center rounded-lg border bg-surface><text text-sm>Photo 6</text></row>
+        </grid>
+      </column>
+    </column>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="script-selection-grid" text-sm select-text>!# import "trama"
+var files = ["Photo 1", "Photo 2", "Photo 3", "Photo 4", "Photo 5", "Photo 6"];
+var picked = [];
+
+function remove() {
+    files = files.filter((name) =&gt; picked.indexOf(name) &lt; 0);
+    picked = [];
+}
+
+function App() {
+    return &lt;column p-6 gap-4&gt;
+        &lt;text text-sm&gt;{picked.length} selected&lt;/text&gt;
+        &lt;selection onselection={(e) =&gt; { picked = e.items; }}
+                   menu={[{label: "Delete selected", onselect: remove}]}&gt;
+            &lt;grid grid-cols-3 h-auto gap-3&gt;
+                {files.map((name) =&gt; &lt;row id={name} select-data={name} h-20 center rounded-lg border bg-surface
+                                          selected:bg-primary/25 selected:border-primary transition&gt;
+                    &lt;text text-sm&gt;{name}&lt;/text&gt;
+                &lt;/row&gt;)}
+            &lt;/grid&gt;
+        &lt;/selection&gt;
+    &lt;/column&gt;;
+}
+
+trama.window(App, {width: 480, height: 360});</text>
+    </column>
+  </column>
+  <text text-sm text-muted>Con un id, cada elemento sigue seleccionado aunque cambie de sitio. En el navegador todavía no hay selection. Otro ejemplo: Trama/examples/interfaces/selection.pz.</text>
+</ui>

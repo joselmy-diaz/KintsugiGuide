@@ -33,6 +33,7 @@
         {"file": "vm", "title": "La VM y los waiters", "group": "libraries"},
         {"file": "parallel", "title": "En paralelo (parallel)", "group": "libraries"},
         {"file": "http", "title": "HTTP (http)", "group": "libraries"},
+        {"file": "watch", "title": "Archivos que cambian (watch)", "group": "libraries"},
         {"file": "dbus", "title": "Servicios del sistema (dbus)", "group": "libraries"},
         {"file": "terminal", "title": "Terminal (terminal)", "group": "libraries"},
         {"file": "karakuri", "title": "Juegos 2D (karakuri)", "group": "libraries"},
@@ -81,6 +82,7 @@
         {"file": "motion", "title": "Movimiento", "group": "utilities"},
         {"file": "windows", "title": "Ventanas y capas", "group": "utilities"},
         {"file": "drag-drop", "title": "Arrastrar y soltar", "group": "utilities"},
+        {"file": "selection", "title": "Seleccionar elementos", "group": "utilities"},
         {"file": "media", "title": "Imágenes y video", "group": "targets"},
         {"file": "screen", "title": "Sin escritorio", "group": "targets"},
         {"file": "web", "title": "En el navegador", "group": "targets"}

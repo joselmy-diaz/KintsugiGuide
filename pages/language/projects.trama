@@ -4,6 +4,7 @@
   <column bg-surface border rounded-lg p-4 gap-0 h-auto>
     <text text-sm select-text>kintsugictl init my-app            # crea la carpeta con la estructura base
 kintsugictl init my-app --module   # también modules/notes.pz
+kintsugictl init my-app --template window   # una app con ventana
 kintsugictl init                   # en la carpeta actual
 
 cd my-app
@@ -19,7 +20,7 @@ kintsugictl main.pz                # una ventana con una lista de tareas</text>
     <separator/>
     <row gap-4 h-auto>
       <column w-48 h-auto><text text-sm text-accent select-text>main.pz</text></column>
-      <column h-auto><text text-sm>El punto de entrada: una app con ventana.</text></column>
+      <column h-auto><text text-sm>El punto de entrada: un programa de terminal o, con --template window, una app con ventana.</text></column>
     </row>
     <separator/>
     <row gap-4 h-auto>
@@ -34,7 +35,7 @@ kintsugictl main.pz                # una ventana con una lista de tareas</text>
     <separator/>
     <row gap-4 h-auto>
       <column w-48 h-auto><text text-sm text-accent select-text>components/</text></column>
-      <column h-auto><text text-sm>Componentes de Trama: !# import "./components/cards.pz" in ui.</text></column>
+      <column h-auto><text text-sm>Con --template window. Componentes de Trama: !# import "./components/cards.pz" in ui.</text></column>
     </row>
     <separator/>
     <row gap-4 h-auto>

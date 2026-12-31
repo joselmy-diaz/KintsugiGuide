@@ -31,8 +31,13 @@
     </row>
     <separator/>
     <row gap-4 h-auto>
+      <column w-40 h-auto><text text-sm text-accent select-text>font_mono</text></column>
+      <column h-auto><text text-sm>La fuente (TTF u OTF) de font-mono en esta ventana, en lugar de la del tema.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
       <column w-40 h-auto><text text-sm text-accent select-text>onframe</text></column>
-      <column h-auto><text text-sm>Una función que se llama en cada fotograma con {time, dt, frame, x, y, width, height...}.</text></column>
+      <column h-auto><text text-sm>Una función que se llama en cada fotograma con {time, dt, frame, x, y, width, height, focused...}; focused dice si la ventana tiene el teclado.</text></column>
     </row>
     <separator/>
     <row gap-4 h-auto>
@@ -99,7 +104,7 @@ function App() {
 trama.window(App, {width: 320, height: 200});</text>
     </column>
   </column>
-  <text text-base>Un evento recibe una función, un closure (que recuerda value) o el nombre de una función: onClick="save". La función recibe {event: "onClick", id: "..."}, que puede ignorar. Eventos: onClick, onhover, onwheel, onmousedown, onmouseup, onkeydown, onkeyup, onkey y onresize (en &lt;ui&gt;); en un campo, onChange (cambió) y onSubmit (Intro en un &lt;input&gt;), con {value}; los de teclas traen además {key, text, ctrl, shift, alt, field}: onkey llega con cada tecla (también al mantenerla) y con lo escrito, field dice si un campo tiene el foco y, con Ctrl+V, paste es el texto del portapapeles; onwheel trae {dx, dy}; para arrastrar y soltar, ondragstart, ondragend, ondragenter, ondragleave y ondrop (mira Arrastrar y soltar).</text>
+  <text text-base>Un evento recibe una función, un closure (que recuerda value) o el nombre de una función: onClick="save". La función recibe {event: "onClick", id: "..."}, que puede ignorar. Eventos: onClick, onhover, onwheel, onmousedown, onmouseup, onmousemove, onkeydown, onkeyup, onkey y onresize (en &lt;ui&gt;); en un campo, onChange (cambió) y onSubmit (Intro en un &lt;input&gt;), con {value}; los de teclas traen además {key, text, ctrl, shift, alt, field}: onkey llega con cada tecla (también al mantenerla) y con lo escrito, field dice si un campo tiene el foco y, con Ctrl+V, paste es el texto del portapapeles; onwheel trae {dx, dy, x, y, ctrl, shift, alt}; onmousedown, onmouseup y onmousemove traen {x, y, button, ctrl, shift, alt}, con button "left", "middle", "right" o "" al mover sin ninguno: pulsar y soltar llegan con el izquierdo, y con los tres si el elemento tiene también onmousemove; al arrastrar, también fuera del elemento que se pulsó; para arrastrar y soltar, ondragstart, ondragend, ondragenter, ondragleave y ondrop (mira Arrastrar y soltar).</text>
   <text text-base>Un evento puede esperar con await sin congelar la ventana: la función se para, la ventana se sigue dibujando y, cuando la espera termina, sigue donde estaba (Trama/examples/interfaces/loading.pz).</text>
   <column bg-surface border rounded-lg p-4 gap-0 h-auto>
     <text text-sm select-text>function load() {
@@ -133,7 +138,7 @@ trama.window(App, {width: 320, height: 140});</text>
   <column gap-2 h-auto>
     <row gap-3 h-auto>
       <column w-3 h-auto><text text-base text-accent>•</text></column>
-      <column h-auto><text text-base>bind={variable} enlaza con una variable global: &lt;text&gt; la muestra e &lt;input&gt; la cambia. También el campo de un objeto: bind={form.name}, o bind={task.title} dentro de un map.</text></column>
+      <column h-auto><text text-base>bind={variable} enlaza con una variable global: &lt;text&gt; la muestra e &lt;input&gt; la cambia. También el campo de un objeto: bind={form.name}, o bind={task.title} dentro de un map. Si el programa rehace los objetos mientras se escribe (tasks = tasks.map(...)), pon un id propio a cada campo, como id={task.key}: así no pierde el foco.</text></column>
     </row>
     <row gap-3 h-auto>
       <column w-3 h-auto><text text-base text-accent>•</text></column>

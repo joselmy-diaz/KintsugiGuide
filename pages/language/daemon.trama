@@ -120,7 +120,14 @@ kintsugictl remote pair laptop --allow "state.read home.*"    # enseña algo com
     <text text-sm select-text>kintsugictl remote connect casa --name casa
 KINTSUGI_REMOTE=casa kintsugictl app.pz    # el script no cambia</text>
   </column>
-  <text text-base>El código vale una vez y durante 10 minutos, y no viaja por la red: cada lado demuestra que lo conoce. Con él se consiguen el token y el certificado de la pasarela, que se guardan en ~/.config/kintsugi/remotes y solo lee tu usuario. Sin --name, el nombre es el de la dirección. Con --json (para otros programas) lee el código de la entrada. Se revoca como cualquier token: kintsugictl remote remove laptop.</text>
+  <text text-base>El código vale una vez y durante 10 minutos, y no viaja por la red: cada lado demuestra que lo conoce. Con él se consiguen el token y el certificado de la pasarela, que se guardan en ~/.config/kintsugi/remotes y solo lee tu usuario. Sin --name, el nombre es el de esa máquina: el de host, o el que se le dé allí con kintsugictl access name o en Kintsugi Settings. Con --json (para otros programas) lee el código de la entrada. Se revoca como cualquier token: kintsugictl remote remove laptop.</text>
+  <text text-base>En la misma red no hace falta saber la dirección: kintsugictl remote search enseña los equipos que esperan emparejarse. Y un módulo puede enseñar el código en su pantalla cuando se lo piden, si allí se enciende una vez:</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>kintsugictl remote offer castrelay --allow "modules.use castrelay"    # allí; --off lo apaga
+kintsugictl remote search
+kintsugictl remote ask 192.168.1.20    # sale un código en su pantalla, y se escribe aquí</text>
+  </column>
+  <text text-base>El módulo exporta pair_show(asked): recibe name, host, code, seconds y computer (cómo se llama este equipo), o null cuando el código ya no vale, y devuelve true o un objeto con error. Debe comprobar que quien llama es el demonio: daemon.caller() con kind "script" y name "daemon".</text>
   <text text-base>Se empareja una vez y vale para todos tus programas (kitFiles, kitSettings o los tuyos), que lo usan por su nombre sin conocer la clave. daemon.remotes() dice cuáles hay: name, url, expires y usable (false si caducó).</text>
   <column bg-surface border rounded-lg p-4 gap-0 h-auto>
     <text text-sm select-text>!# import "daemon"
@@ -159,6 +166,13 @@ kintsugictl access group support --remove
 
 kintsugictl access admin on                     # quien tiene admin cambia todo esto desde su equipo (reinicia el demonio)
 kintsugictl access admin off
+
+kintsugictl access screen on                    # en un equipo sin escritorio, los módulos abren apps en su pantalla (reinicia el demonio)
+kintsugictl access allow laptop "screen.show board"
+
+kintsugictl access terminal on --user ana       # quien tenga terminal.open abre una terminal como ana (reinicia el demonio)
+kintsugictl access allow laptop terminal.open
+kintsugictl remote terminal den                  # en el otro equipo: den es el nombre con que emparejó a este
 
 kintsugictl access share ~/Documents             # para mirar; con --write, también cambiar
 kintsugictl access allow laptop "shares.read /home/ana/Documents"

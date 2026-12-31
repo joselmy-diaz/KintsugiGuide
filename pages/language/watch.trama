@@ -1,0 +1,32 @@
+<ui gap-4 h-auto>
+  <text text-3xl>Archivos que cambian (watch)</text>
+  <text text-lg text-muted>Esperar a que cambien unos archivos o carpetas, sin mirar cada poco.</text>
+  <column bg-surface border rounded-lg p-4 gap-0 h-auto>
+    <text text-sm select-text>!# import &quot;watch&quot;
+var seen = watch.now();
+while (true) {
+    var changed = await watch.changes([&quot;app.pz&quot;, &quot;themes&quot;], {since: seen, timeout: 60});
+    seen = watch.now();
+    if (changed == null) { console.log(&quot;cannot watch them&quot;); break; }
+    changed.map(path =&gt; console.log(&quot;changed:&quot;, path));
+}</text>
+  </column>
+  <column gap-2 h-auto>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-muted>Función</text></column>
+      <column h-auto><text text-sm text-muted>Hace</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>watch.changes(paths, {since, timeout})</text></column>
+      <column h-auto><text text-sm>Se espera con await. Da las rutas que cambiaron; [] si pasó timeout (segundos), y null si no se pueden mirar.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>watch.now()</text></column>
+      <column h-auto><text text-sm>La hora de los archivos, para since: así cuenta también lo que cambió antes de preguntar.</text></column>
+    </row>
+  </column>
+  <text text-base>Cambiar es guardar, crear, borrar, poner otro encima o cambiar la fecha o los permisos. De una carpeta cuenta lo que tiene dentro, sin entrar en las de más abajo.</text>
+  <text text-sm text-muted>Es un plugin de KintsugiPlugins, un proyecto aparte: hay que instalarlo. No está en el navegador ni en los scripts del demonio.</text>
+</ui>

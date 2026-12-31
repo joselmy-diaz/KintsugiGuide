@@ -7,7 +7,7 @@
 // qué orden van. src/books.pz: los libros, el buscador y lo que se recuerda;
 // src/examples.pz: los ejemplos; components/: lo que se ve; library.pz: lo que hace en el
 // equipo (archivos y ejecutar), también cuando la guía se abre en un navegador:
-//   kintsugictl module allow library.pz && kintsugi-web main.pz --computer --open
+//   kintsugictl module allow library.pz && kintsugictl server main.pz --computer --open
 // Alt + arriba o abajo: el apartado anterior o el siguiente. Alt + izquierda o
 // derecha: atrás y adelante por los que se han visto (lo hace Trama).
 !# app

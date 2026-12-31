@@ -58,8 +58,13 @@ true true
     </row>
     <separator/>
     <row gap-4 h-auto>
+      <column w-64 h-auto><text text-sm text-accent select-text>objects</text></column>
+      <column h-auto><text text-sm>Objetos vivos del programa. Si sube sin parar, algo no se suelta.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
       <column w-64 h-auto><text text-sm text-accent select-text>jit_loops</text></column>
-      <column h-auto><text text-sm>Bucles de este programa que ya van en código máquina (JIT).</text></column>
+      <column h-auto><text text-sm>Bucles y funciones de este programa que ya van en código máquina (JIT).</text></column>
     </row>
     <separator/>
   </column>

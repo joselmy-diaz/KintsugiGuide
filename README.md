@@ -1,5 +1,7 @@
 # KintsugiGuide
 
+![KintsugiGuide](docs/preview.png)
+
 La guía de Kintsugi y Trama en una ventana: los ejemplos se cambian y se
 ejecutan en la misma página. Escrita en Kintsugi.
 
@@ -14,7 +16,7 @@ En un navegador (los ejemplos se ejecutan en este equipo, así que pide permiso)
 
 ```sh
 kintsugictl module allow library.pz
-kintsugi-web main.pz --computer --open
+kintsugictl server main.pz --computer --open
 ```
 
 La instalada detecta los cambios de esta carpeta: al abrirla se reinstala sola
@@ -39,3 +41,8 @@ La instalada detecta los cambios de esta carpeta: al abrirla se reinstala sola
   con la de la página; `tests/ui.sh` usa la ventana con ratón y teclado grabados. Las dos aceptan
   la ruta de otro `kintsugictl`. En Trama son las pruebas `TramaGuide_pages` y `TramaGuide_ui`.
 - Hace falta un `kintsugictl` con las bibliotecas `neural` y `karakuri` para sus ejemplos.
+
+## Licencia
+
+Gratis para uso personal, estudio y organizaciones sin ánimo de lucro ([PolyForm Noncommercial 1.0.0](LICENSE)). Una
+empresa, o cualquier uso comercial, necesita una [licencia de pago](COMMERCIAL-LICENSE.md).

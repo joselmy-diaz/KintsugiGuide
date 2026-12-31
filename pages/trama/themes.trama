@@ -33,7 +33,7 @@
 &lt;/row&gt;</text>
     </column>
   </column>
-  <text text-sm text-muted>El tema que tienes ahora. Cámbialo con trama theme set nord y esta página se actualiza sola.</text>
+  <text text-sm text-muted>El tema que tienes ahora. Cámbialo con kintsugictl theme set nord y esta página se actualiza sola.</text>
   <text text-xl text-accent>Capas</text>
   <column gap-2 h-auto>
     <row gap-3 h-auto>
@@ -49,14 +49,14 @@
       <column h-auto><text text-base>3. El del usuario, que manda sobre la app: --theme, si no TRAMA_THEME, si no ~/.config/trama/theme.conf.</text></column>
     </row>
   </column>
-  <text text-xl text-accent>trama theme</text>
+  <text text-xl text-accent>kintsugictl theme</text>
   <column bg-surface border rounded-lg p-4 gap-0 h-auto>
-    <text text-sm select-text>trama theme                        # el tema actual y los presets
-trama theme set light              # un preset
-trama theme set primary "#ff8800"  # un color (o un tamaño: text_size 20)
-trama theme unset primary          # vuelve al del preset
-trama theme reset                  # borra el tema del usuario
-trama theme path                   # dónde está el archivo</text>
+    <text text-sm select-text>kintsugictl theme                        # el tema actual y los presets
+kintsugictl theme set light              # un preset
+kintsugictl theme set primary "#ff8800"  # un color (o un tamaño: text_size 20)
+kintsugictl theme unset primary          # vuelve al del preset
+kintsugictl theme reset                  # borra el tema del usuario
+kintsugictl theme path                   # dónde está el archivo</text>
   </column>
   <text text-base>Las ventanas abiertas aplican el cambio al momento: revisan el archivo cada medio segundo y, si a medio guardar no vale, se quedan con el de antes. La fuente no cambia en una ventana ya abierta.</text>
   <text text-xl text-accent>Presets</text>

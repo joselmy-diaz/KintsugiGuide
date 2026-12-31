@@ -152,6 +152,11 @@ console.log(clock.pad(5, 2));</text>
     </row>
     <separator/>
     <row gap-4 h-auto>
+      <column w-56 h-auto><text text-sm text-accent select-text>qr</text></column>
+      <column h-auto><text text-sm>Códigos QR de un texto ASCII de hasta 180 bytes: matrix(texto) da sus filas, true lo negro, y terminal(texto) las líneas para imprimirlo. null si no cabe.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
       <column w-56 h-auto><text text-sm text-accent select-text>test</text></column>
       <column h-auto><text text-sm>Pruebas para kintsugictl test: test(nombre, función), equal(valor, esperado), not_equal, ok(valor) y near(número, esperado) para decimales. Ver Proyectos.</text></column>
     </row>

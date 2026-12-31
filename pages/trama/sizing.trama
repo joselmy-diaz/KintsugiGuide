@@ -99,7 +99,7 @@
     </column>
   </column>
   <text text-xl text-accent>Topes: min y max</text>
-  <text text-base>min-w-N, max-w-N, min-h-N y max-h-N limitan lo que crece. max-w también tiene nombres: xs (320 px), sm (384), md (448), lg (512), xl (576), 2xl (672) … 7xl (1280) y none.</text>
+  <text text-base>min-w-N, max-w-N, min-h-N y max-h-N limitan lo que crece. max-w también tiene nombres: xs (320 px), sm (384), md (448), lg (512), xl (576), 2xl (672) … 7xl (1280) y none. Una caja w-full o h-full no baja de lo que mide su contenido, salvo que lleve min-w-0 o min-h-0.</text>
   <column border rounded-xl gap-0 h-auto>
     <column id="preview-sizing-limits" p-6 gap-4 h-auto>
       <column h-auto max-w-xs p-4 bg-surface border rounded-lg>

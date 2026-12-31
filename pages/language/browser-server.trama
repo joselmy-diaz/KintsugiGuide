@@ -43,10 +43,11 @@ function add() {
   <column bg-surface border rounded-lg p-4 gap-0 h-auto>
     <text text-sm select-text>kintsugictl app.pz                    // en una ventana
 kintsugictl module allow notes.pz     // una vez: enseña qué carpetas pide
-kintsugi-web app.pz --open            // en el navegador, para ti
-kintsugi-web --site site.pz           // una web pública</text>
+kintsugictl web app.pz --open            // en el navegador, para ti
+kintsugictl server --site site.pz        // una web pública
+kintsugictl web app.pz --export folder   // sin módulos: archivos para cualquier servidor</text>
   </column>
-  <text text-base>kintsugi-web es de KintsugiWed, un proyecto aparte. La app entera, con su formulario y site.pz, está en su carpeta site/notes/.</text>
+  <text text-base>kintsugictl web es de KintsugiWed, y kintsugictl server, de KintsugiServer: dos proyectos aparte. La app entera, con su formulario y site.pz, está en KintsugiServer, en la carpeta site/notes/.</text>
   <text text-xl text-accent>Quién puede llamar</text>
   <column gap-2 h-auto>
     <row gap-4 h-auto>

@@ -34,7 +34,7 @@
     <separator/>
     <row gap-4 h-auto>
       <column w-56 h-auto><text text-sm text-accent select-text>select-text</text></column>
-      <column h-auto><text text-sm>selectable="true": se puede seleccionar y copiar (Ctrl+A, Ctrl+C).</text></column>
+      <column h-auto><text text-sm>selectable="true": se puede seleccionar y copiar (Ctrl+A, Ctrl+C), también de un texto a otro. Doble clic, la palabra; triple, la línea; Mayúsculas y clic, hasta ahí.</text></column>
     </row>
     <separator/>
   </column>

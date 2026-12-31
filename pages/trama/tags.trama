@@ -29,6 +29,11 @@
     </row>
     <separator/>
     <row gap-4 h-auto>
+      <column w-36 h-auto><text text-sm text-accent select-text>selection</text></column>
+      <column h-auto><text text-sm>Un column en el que se seleccionan elementos con un rectángulo, con el botón derecho.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
       <column w-36 h-auto><text text-sm text-accent select-text>text</text></column>
       <column h-auto><text text-sm>Texto: size, color, underline, selectable y bind.</text></column>
     </row>
@@ -60,7 +65,7 @@
     <separator/>
     <row gap-4 h-auto>
       <column w-36 h-auto><text text-sm text-accent select-text>canvas</text></column>
-      <column h-auto><text text-sm>Puntos que da el script: points={[x, y, radio, color 0xRRGGBB, opacidad, ...]}.</text></column>
+      <column h-auto><text text-sm>Dibujos que da el script: points={[x, y, radio, color 0xRRGGBB, opacidad, ...]} y, debajo, lines={[x1, y1, x2, y2, grosor, color, opacidad, ...]}.</text></column>
     </row>
     <separator/>
     <row gap-4 h-auto>
@@ -187,7 +192,7 @@
 &lt;/column&gt;</text>
     </column>
   </column>
-  <text text-sm text-muted>Enter escribe un salto de línea con la sangría de la línea de arriba y Tab cuatro espacios. Las flechas se mueven por líneas (Home y End van al principio y al final de la línea; con Ctrl, del texto), Shift selecciona, Ctrl+A/C/X/V y el ratón también. Sin h, crece con el texto (al menos tres líneas); con un alto fijo, se desplaza para que el cursor siempre se vea. En un script, bind={variable} no tiene límite de tamaño; en un .trama, las variables de &lt;context&gt; guardan hasta 255 bytes.</text>
+  <text text-sm text-muted>Enter escribe un salto de línea con la sangría de la línea de arriba y Tab cuatro espacios. Las flechas se mueven por líneas (Home y End van al principio y al final de la línea; con Ctrl, del texto), Shift selecciona, Ctrl+A/C/X/V y el ratón también. Sin h, crece con el texto (al menos tres líneas); con un alto fijo, se desplaza para que el cursor siempre se vea. Una línea larga sigue en la de abajo; con wrap="false" se desplaza a lo ancho. Con colors no se parte, salvo con wrap="true". En un script, bind={variable} no tiene límite de tamaño; en un .trama, las variables de &lt;context&gt; guardan hasta 255 bytes.</text>
   <text text-lg text-accent>Colores y texto virtual</text>
   <text text-base>Para colorear un &lt;textarea&gt; (colores de sintaxis), colors={variable} da el mismo texto con colores como los de una terminal: \e[31m ... \e[39m. El texto del campo (bind) no lleva secuencias, así que se puede guardar tal cual. Al escribir, el campo cambia un fotograma antes de que el programa recalcule colors. Mientras tanto, lo que no cambió conserva sus colores y lo nuevo toma el del sitio donde se escribe, así que no parpadea.</text>
   <column border rounded-xl gap-0 h-auto>
@@ -236,7 +241,7 @@ trama.window(App, {width: 460, height: 280});</text>
   </column>
   <text text-base>Los colores son los del tema: 30 muted, 31 danger, 32 success, 33 warning, 34 primary, 35 secondary, 36 accent, 37 text (90 a 97, más claros); 39 vuelve al del campo. También 38;5;N y 38;2;R;G;B.</text>
   <text text-base>Lo que va entre \e[?8800h y \e[?8800l es texto virtual: se ve, pero no está en el texto. Sirve para las pistas de un plugin, un error al final de la línea o una línea entera encima, si acaba en \n. El cursor no entra en él y no se selecciona ni se copia.</text>
-  <text text-base>&lt;text bind={out} ansi/&gt; muestra la salida de una terminal con sus colores, también los fondos (\e[41m) y el inverso (\e[7m); con select-text, lo que se copia sale sin las secuencias. font-mono usa la fuente monoespaciada (se carga la primera vez que se usa), para que las columnas cuadren. Ejemplo completo: Trama/examples/interfaces/code-colors.pz; un emulador de terminal, con el plugin terminal: Trama/examples/interfaces/terminal.pz.</text>
+  <text text-base>&lt;text bind={out} ansi/&gt; muestra la salida de una terminal con sus colores, también los fondos (\e[41m) el inverso (\e[7m) y los estilos: negrita (\e[1m), tenue (2), cursiva (3), subrayado (4) y tachado (9); con select-text, lo que se copia sale sin las secuencias. font-mono usa la fuente monoespaciada (se carga la primera vez que se usa), para que las columnas cuadren: cada carácter ocupa una, los anchos (日) dos, y las cajas (┌─┐) se unen. Ejemplo completo: Trama/examples/interfaces/code-colors.pz; un emulador de terminal, con el plugin terminal: Trama/examples/interfaces/terminal.pz.</text>
   <text text-xl text-accent>scroll</text>
   <column border rounded-xl gap-0 h-auto>
     <column id="preview-tags-scroll" p-6 gap-4 h-auto>
@@ -262,7 +267,7 @@ trama.window(App, {width: 460, height: 280});</text>
 &lt;/scroll&gt;</text>
     </column>
   </column>
-  <text text-sm text-muted>Con la rueda, arrastrando o con su barra.</text>
+  <text text-sm text-muted>Con la rueda, arrastrando o con su barra. Desde un script, trama.scroll("id", "top"), "bottom" o unos píxeles lo mueve tras el dibujo siguiente. En un chat, stick="bottom" sigue lo nuevo, salvo que la persona haya subido a leer. En una lista larga, onend avisa al acercarse al final (para añadir más) y lazy deja sin pintar en la web lo que está lejos.</text>
   <text text-xl text-accent>Separadores y espacio</text>
   <column border rounded-xl gap-0 h-auto>
     <column id="preview-tags-separator" p-6 gap-4 h-auto>

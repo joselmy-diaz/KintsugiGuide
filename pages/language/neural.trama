@@ -169,6 +169,44 @@ console.log(neural.tick(clock, 0.01));</text>
       <column h-auto><text text-sm>{nombre: fórmula} de las funciones conocidas.</text></column>
     </row>
     <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>set_block(net, capa, código), is_block(net, capa)</text></column>
+      <column h-auto><text text-sm>El código de un bloque, y si una capa lo es.</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>weight_at(net, capa, neurona, k)</text></column>
+      <column h-auto><text text-sm>Dónde está en net.weights el peso de la entrada k (-1: el sesgo).</text></column>
+    </row>
+    <separator/>
+    <row gap-4 h-auto>
+      <column w-72 h-auto><text text-sm text-accent select-text>pack(net), unpack(datos)</text></column>
+      <column h-auto><text text-sm>La red sin funciones, para un JSON o un trabajo de parallel; y otra vez la red: {net, error}.</text></column>
+    </row>
+    <separator/>
   </column>
-  <text text-sm text-muted>El ejemplo grande es Karakuri/examples/worm.pz, del repositorio de Kintsugi: ocho familias de gusanos con redes que aprenden mientras miras. Un clic en una neurona abre su código. Es para redes pequeñas: calcula neurona a neurona, sin GPU.</text>
+  <text text-xl text-accent>Añadir partes y poner código dentro</text>
+  <text text-base>neural/edit añade y quita neuronas, capas y bloques (add_neuron, add_layer, add_block, remove_neuron, remove). Lo nuevo no cambia lo que da la red. Un bloque es una capa sin pesos: unas líneas que reciben todos los valores de la anterior, in[0], in[1]..., y dan los suyos, out[0], out[1]...</text>
+  <column border rounded-xl gap-0 h-auto>
+    <column bg-surface rounded-xl p-4 gap-0 h-auto>
+      <text id="code-neural-block" text-sm select-text>!# import "neural" in neural
+!# import "neural/edit" in edit
+var net = neural.create([2, 2], {code: "linear"});
+net.weights = [0, 1, 0, 0, 0, 1];
+edit.add_block(net, 2);
+console.log(net.sizes, neural.run(net, [3, 4]));
+
+neural.set_block(net, 2, "far = max(in[0], in[1])\nout[0] = far &gt; 3 ? 1 : 0\nout[1] = far * 2");
+console.log(neural.run(net, [3, 4]));
+console.log(neural.set_block(net, 2, "out[5] = 1"));</text>
+    </column>
+    <column p-4 gap-1 h-auto>
+      <text text-xs text-muted>SALIDA</text>
+      <text id="output-neural-block" text-sm text-success select-text>[2, 2, 2] [3, 4]
+[1, 8]
+line 1: there is no out[5]: they go from 0 to 1</text>
+    </column>
+  </column>
+  <text text-base>Para verlo y cambiarlo todo con el ratón, también en un programa en marcha (neural/link), está partinIde: Neural Networks, en la barra de la izquierda.</text>
+  <text text-sm text-muted>El ejemplo grande es Karakuri/examples/worm.pz, del repositorio de Kintsugi: ocho familias de gusanos con redes que aprenden mientras miras. Sus redes se cambian desde partinIde mientras juegan. Es para redes pequeñas: calcula neurona a neurona, sin GPU.</text>
 </ui>

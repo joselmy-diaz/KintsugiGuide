@@ -2,7 +2,7 @@
   <text text-3xl>En el navegador</text>
   <text text-lg text-muted>La misma interfaz en una página, sin cambiar el programa.</text>
   <column bg-surface border rounded-lg p-4 gap-0 h-auto>
-    <text text-sm select-text>kintsugi-web app.pz --open</text>
+    <text text-sm select-text>kintsugictl web app.pz --open</text>
   </column>
   <text text-base>kintsugi-web (del proyecto KintsugiWed) sirve el programa: la VM y Trama en JavaScript lo ejecutan dentro del navegador, con HTML y CSS. El código escribe trama.window, trama.watch y las demás funciones de siempre.</text>
   <column gap-2 h-auto>
@@ -12,7 +12,15 @@
     </row>
     <row gap-3 h-auto>
       <column w-3 h-auto><text text-base text-accent>•</text></column>
-      <column h-auto><text text-base>Una página no lee tus archivos ni abre programas. Lo que necesite tu equipo va en un módulo, con !# connect.</text></column>
+      <column h-auto><text text-base>Una página no lee tus archivos ni abre programas. Lo que necesite tu equipo va en un módulo, con !# connect, y se abre con kintsugictl server (KintsugiServer): kintsugictl web es solo para probar.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Al guardar un .pz, la página abierta se carga otra vez sola y sigue en la misma ruta; si no compila, enseña el error hasta que se arregla. En un sitio público solo con kintsugictl server --site site.pz --reload, para trabajar en él.</text></column>
+    </row>
+    <row gap-3 h-auto>
+      <column w-3 h-auto><text text-base text-accent>•</text></column>
+      <column h-auto><text text-base>Un programa sin módulos se publica en cualquier servidor de archivos, como GitHub Pages: kintsugictl web app.pz --export folder. Lleva los archivos que nombra el programa; --with images añade una carpeta. Todo lo que va dentro es público.</text></column>
     </row>
     <row gap-3 h-auto>
       <column w-3 h-auto><text text-base text-accent>•</text></column>
