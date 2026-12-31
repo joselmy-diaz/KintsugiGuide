@@ -3,11 +3,12 @@
 ![KintsugiGuide](docs/preview.png)
 
 La guía de Kintsugi y Trama en una ventana: los ejemplos se cambian y se
-ejecutan en la misma página. Escrita en Kintsugi.
+ejecutan en la misma página. Escrita en Kintsugi. Cómo instalarlo todo: el README de
+[Kintsugi](https://github.com/joselmy-diaz/Kintsugi#instalar).
 
 ```sh
-./kintsugi-guide                  # o: kintsugictl main.pz
-./kintsugi-guide neural           # abre en un apartado (o trama/colors)
+kintsugictl main.pz               # hace falta Trama
+kintsugictl main.pz -- neural     # abre en un apartado (o trama/colors)
 kintsugictl run 'kintsugi-guide#/trama/colors'   # la instalada, en un apartado: para dar un enlace
 kintsugictl install main.pz       # en el menú de aplicaciones, como kintsugi-guide
 ```
